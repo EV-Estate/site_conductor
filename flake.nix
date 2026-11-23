@@ -123,13 +123,14 @@
             exec playwright test -c tests "$@"
           '';
         };
+        oldestSupportedVersion = "nightly-2026-06-29";
         github = v_flakes.github {
           inherit pkgs pname rs js;
           enable = true;
           # No `cache`: the default lean cache stays inside GitHub Actions. This
           # repo is private and the frontend image bakes private content, so a
           # public Cachix would publish both.
-          lastSupportedVersion = "nightly-2026-05-12";
+          inherit oldestSupportedVersion;
           # The frontend image bakes private inputs (blog, whitepaper),
           # so the release runner needs read access to each — one read-only deploy key
           # per repo (provision: `git_ops init-deploy-key EV-Main/<repo>`).
@@ -192,7 +193,7 @@
         readme = v_flakes.readme-fw {
           inherit pkgs pname;
           defaults = true;
-          lastSupportedVersion = "nightly-1.92";
+          inherit oldestSupportedVersion;
           rootDir = ./.;
           # No crate is published, so keep only the badge that always resolves.
           badges = [ "msrv" ];
