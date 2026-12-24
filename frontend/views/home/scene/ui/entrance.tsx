@@ -3,11 +3,18 @@
 import { inView } from "motion";
 import { useEffect, useRef, type FC, type ReactNode } from "react";
 
-import { heading, rise, rules, type Cleanup } from "@/shared/ui/motion";
+import {
+  heading,
+  reducedMotion,
+  rise,
+  rules,
+  type Cleanup,
+} from "@/shared/ui/motion";
 
 /**
  * Plays the sheet's entrance when the block scrolls into view. A block that is
  * on screen at mount stays as it is: its text is never hidden after it was read.
+ * Under reduced motion nothing is ever hidden.
  */
 export const Entrance: FC<{ children: ReactNode; className?: string }> = ({
   children,
@@ -16,7 +23,12 @@ export const Entrance: FC<{ children: ReactNode; className?: string }> = ({
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const node = ref.current;
-    if (!node || node.getBoundingClientRect().top < window.innerHeight) return;
+    if (
+      !node ||
+      reducedMotion() ||
+      node.getBoundingClientRect().top < window.innerHeight
+    )
+      return;
     let running: Cleanup[] = [];
     const parts = [...node.querySelectorAll<HTMLElement>("h2, [data-rise]")];
     parts.forEach(part => (part.style.opacity = "0"));

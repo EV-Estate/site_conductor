@@ -89,13 +89,10 @@ async function neverShown(page: Page) {
   return texts.filter((t, i) => t.laidOut && !seen.has(i)).map(t => t.name);
 }
 
-// Known defect: blocks below the fold start transparent and fade in on scroll,
-// also under reduced motion; the approved prototype shows them from the start.
-// Remove `test.fail` when it is fixed.
 test.describe("reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
 
-  test.fail("no heading waits for a scroll to appear", async ({ page }) => {
+  test("no heading waits for a scroll to appear", async ({ page }) => {
     await openHome(page);
 
     await expect(page.locator("#figures h2")).toHaveCSS("opacity", "1", {

@@ -3,13 +3,20 @@
 import { inView } from "motion";
 import { useEffect, useRef, type ReactNode } from "react";
 
-import { countUp, heading, rise, rules } from "@/shared/ui/motion";
+import {
+  countUp,
+  heading,
+  reducedMotion,
+  rise,
+  rules,
+} from "@/shared/ui/motion";
 
 /**
  * Plays the survey sheet's entrance once, when the block scrolls into view:
  * headings by line, hairlines, `[data-rise]` parts, `[data-count]` figures.
  * The markup stays visible until this hides it, so nothing is lost without JS,
- * and a block that is already on screen at mount is left alone.
+ * and a block that is already on screen at mount is left alone. Under reduced
+ * motion nothing is ever hidden.
  */
 export function SheetEntrance({
   className,
@@ -21,7 +28,11 @@ export function SheetEntrance({
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const root = ref.current;
-    if (!root || root.getBoundingClientRect().top < window.innerHeight * 0.86)
+    if (
+      !root ||
+      reducedMotion() ||
+      root.getBoundingClientRect().top < window.innerHeight * 0.86
+    )
       return;
     const all = (selector: string) =>
       Array.from(root.querySelectorAll<HTMLElement>(selector));
