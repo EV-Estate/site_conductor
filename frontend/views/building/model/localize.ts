@@ -3,7 +3,7 @@ import type { Locale } from "@evinvest/i18n";
 import type { Building, BuildingSlug } from "@/entities/building";
 import { translate } from "@/shared/config/i18n";
 
-import { BUILDING_COPY } from "./copy";
+import { buildingCopy } from "./copy";
 
 /**
  * The API speaks English only. A string is translated while it still equals the
@@ -14,8 +14,8 @@ export function localizeBuilding(
   slug: BuildingSlug,
   locale: Locale
 ): Building {
-  const english = BUILDING_COPY[slug](translate("en"));
-  const local = BUILDING_COPY[slug](translate(locale));
+  const english = buildingCopy(slug, translate("en"));
+  const local = buildingCopy(slug, translate(locale));
   const pick = (live: string, source?: string, translated?: string) =>
     live === source && translated !== undefined ? translated : live;
 
@@ -29,8 +29,8 @@ export function localizeBuilding(
       pick(text, english.about[i], local.about[i])
     ),
     images: building.images.map(image => {
-      const from = english.images[image.id];
-      const to = local.images[image.id];
+      const from = english.image(image.id);
+      const to = local.image(image.id);
       return {
         ...image,
         alt: pick(image.alt, from?.alt, to?.alt),

@@ -2,24 +2,17 @@ import type { Translate } from "@evinvest/i18n";
 
 import type { BuildingSlug } from "@/entities/building";
 
-import { tms } from "./tms";
-import { q1 } from "./q1";
-import { melody } from "./melody";
-import { triton } from "./triton";
-import { calla } from "./calla";
-import { ecolife } from "./ecolife";
-import { vina2 } from "./vina2";
+import { pictures } from "./pictures";
+import { addresses, descriptions, types } from "./text";
 import type { BuildingCopy } from "./types";
 
-export const BUILDING_COPY: Record<
-  BuildingSlug,
-  (t: Translate) => BuildingCopy
-> = {
-  tms,
-  q1,
-  melody,
-  triton,
-  calla,
-  ecolife,
-  vina2,
-};
+export function buildingCopy(slug: BuildingSlug, t: Translate): BuildingCopy {
+  const typed: Partial<Record<BuildingSlug, string>> = types(t);
+  const all = pictures(t);
+  return {
+    address: addresses(t)[slug],
+    type: typed[slug],
+    about: descriptions(t)[slug],
+    image: id => all[`${slug}/${id}`],
+  };
+}
