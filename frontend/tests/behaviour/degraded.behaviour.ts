@@ -130,12 +130,10 @@ async function backdropContrast(page: Page, selector: string) {
   }, png.toString("base64"));
 }
 
-// Known defect: without WebGL the poster's towers run under the headline; in the
-// approved prototype they stay clear of it. Remove `test.fail` when it is fixed.
 test.describe("poster at 1280x720", () => {
   test.use({ viewport: { width: 1280, height: 720 } });
 
-  test.fail("leaves the headline on plain paper", async ({ page }) => {
+  test("leaves the headline on plain paper", async ({ page }) => {
     await disableWebgl(page);
     await openHome(page);
 

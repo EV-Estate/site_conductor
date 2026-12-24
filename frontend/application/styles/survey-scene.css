@@ -5,7 +5,8 @@
  */
 @layer components {
   .survey {
-    --sv-bar: 5rem;
+    /* The header bar as the design draws it; the desktop value is below. */
+    --sv-bar: 4rem;
     --sv-out: cubic-bezier(0.16, 1, 0.3, 1);
     /* The canvas is fixed behind the sheet and must not cover the page footer:
        clip-path clips it to the wrapper without becoming its containing block. */
@@ -313,7 +314,7 @@
   }
 
   .sv-hero-text .sv-lead {
-    margin: 26px 0 30px;
+    margin: 18px 0 20px;
   }
 
   .sv-hero-text .sv-quiet {
@@ -895,6 +896,10 @@
   }
 
   @media (min-width: 900px) {
+    .survey {
+      --sv-bar: 4.5rem;
+    }
+
     .sv-hero {
       padding-top: calc(var(--sv-bar) + clamp(40px, 10vh, 112px));
     }
@@ -1067,13 +1072,20 @@
   }
 
   .survey[data-scene="flat"] .sv-hero {
-    background: url("../../assets/survey-poster.webp") 72% 100% / cover
+    background: url("../../assets/survey-poster-phone.webp") 50% 100% / cover
       no-repeat;
+  }
+
+  @media (min-width: 900px) {
+    .survey[data-scene="flat"] .sv-hero {
+      background-image: url("../../assets/survey-poster.webp");
+      background-position: 100% 100%;
+    }
   }
 
   @media (scripting: none) {
     .sv-hero {
-      background: url("../../assets/survey-poster.webp") 72% 100% / cover
+      background: url("../../assets/survey-poster-phone.webp") 50% 100% / cover
         no-repeat;
     }
 
@@ -1083,12 +1095,10 @@
     }
   }
 
-  /* On a phone the print sits under the hero text, not behind it. */
-  @media (max-width: 899px) {
-    .survey[data-scene="flat"] .sv-hero {
-      background-size: auto 56%;
-      background-position: 72% calc(100% - 60px);
-      background-repeat: no-repeat;
+  @media (scripting: none) and (min-width: 900px) {
+    .sv-hero {
+      background-image: url("../../assets/survey-poster.webp");
+      background-position: 100% 100%;
     }
   }
 
