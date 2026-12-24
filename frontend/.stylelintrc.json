@@ -5,10 +5,12 @@
       true,
       {
         "importFrom": [
+          "node_modules/@evinvest/uikit/styles/theme.css",
+          "node_modules/@evinvest/uikit/styles/ev.css",
+          "application/styles/survey.css",
           {
             "customProperties": {
-              "--font-inter": "Inter, sans-serif",
-              "--font-playfair": "Playfair Display, serif"
+              "--font-inter": "Inter, sans-serif"
             }
           }
         ]

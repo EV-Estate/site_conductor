@@ -1,0 +1,720 @@
+/* The building sheet (views/building). The wrapper carries `survey light bld`. */
+
+/* The header is fixed and takes no space. */
+.bld {
+  padding-top: 5.5rem;
+}
+.bld :is(dd, .count) {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.bld .band {
+  position: relative;
+  padding: var(--band) var(--px);
+}
+.bld .lighter {
+  background: var(--sheet);
+}
+.bld .hr {
+  --rule: var(--ink);
+  top: 0;
+  bottom: auto;
+}
+
+/* Defaults only: each drawing and print sets its own size inline. */
+.bld :is(.elev, .print) {
+  --w: 600;
+  --r: 1;
+}
+
+/* Title block */
+.bld .b-hero {
+  padding: 0.75rem var(--px) 3.5rem;
+}
+.bld .crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.bld .crumb svg {
+  width: 1rem;
+  height: 1rem;
+}
+.bld .crumb span {
+  border-bottom: 1px solid;
+}
+.bld h1 {
+  margin: 0.625rem 0 1.75rem;
+}
+.bld .sheet-grid {
+  display: grid;
+  gap: 2.5rem 1.25rem;
+  grid-template-columns: minmax(84px, 26%) minmax(0, 1fr);
+  align-items: end;
+}
+.bld .sheet-grid > .print,
+.bld .no-print .facts {
+  grid-column: 1 / -1;
+}
+.bld .facts {
+  position: relative;
+  margin: 0;
+}
+.bld .facts > div {
+  position: relative;
+  padding: 0.6875rem 0 0.75rem;
+}
+.bld .facts dt {
+  font-size: var(--label);
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.bld .facts dd {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Drawings */
+.bld .elev svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.bld .elev :is(.scale, .zone) {
+  display: none;
+}
+.bld .ink {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.bld .ink .body {
+  fill: var(--card);
+  stroke-width: 1.5;
+}
+.bld .ink .win {
+  fill: color-mix(in srgb, var(--ink) 12%, transparent);
+  stroke: color-mix(in srgb, var(--ink) 61%, transparent);
+  stroke-width: 0.6;
+}
+.bld .ink .slab {
+  stroke-width: 0.9;
+}
+.bld .ink .hatch {
+  stroke: color-mix(in srgb, var(--ink) 45%, transparent);
+  stroke-width: 0.7;
+}
+.bld .ink .rule {
+  stroke: var(--primary);
+}
+.bld .ink text {
+  font-weight: 500;
+  fill: var(--primary-ink);
+  stroke: none;
+  font-variant-numeric: tabular-nums;
+}
+.bld .ink .zone text {
+  fill: var(--ink);
+}
+.bld .ink .zone path {
+  stroke-width: 0.8;
+}
+.bld .drawn .frame {
+  display: grid;
+  place-items: center;
+  padding: 1.75rem 1rem 1.125rem;
+}
+.bld .drawn .elev {
+  width: min(100%, calc(var(--w) * 1px));
+}
+.bld .drawn .elev .scale {
+  display: block;
+}
+
+/* A print pinned on the sheet: ink frame, registration ticks, a dimension line with the image kind */
+.bld figure {
+  margin: 0;
+  min-width: 0;
+}
+.bld .dim {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.875rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.bld .dim::before,
+.bld .dim::after {
+  content: "";
+  flex: 1;
+  height: 9px;
+  background: linear-gradient(var(--ink), var(--ink)) 0 50% / 100% 1px no-repeat;
+}
+.bld .dim::before {
+  border-left: 1px solid var(--ink);
+}
+.bld .dim::after {
+  border-right: 1px solid var(--ink);
+}
+.bld .frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  border: 1px solid var(--ink);
+  background: var(--card);
+  padding: 7px;
+}
+.bld button.frame {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.bld .frame::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  pointer-events: none;
+  --c: var(--ink);
+  background:
+    linear-gradient(var(--c), var(--c)) 0 9px / 6px 1px,
+    linear-gradient(var(--c), var(--c)) 9px 0 / 1px 6px,
+    linear-gradient(var(--c), var(--c)) 100% 9px / 6px 1px,
+    linear-gradient(var(--c), var(--c)) calc(100% - 9px) 0 / 1px 6px,
+    linear-gradient(var(--c), var(--c)) 0 calc(100% - 9px) / 6px 1px,
+    linear-gradient(var(--c), var(--c)) 9px 100% / 1px 6px,
+    linear-gradient(var(--c), var(--c)) 100% calc(100% - 9px) / 6px 1px,
+    linear-gradient(var(--c), var(--c)) calc(100% - 9px) 100% / 1px 6px;
+  background-repeat: no-repeat;
+}
+.bld .view {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 9px,
+    color-mix(in srgb, var(--ink) 7%, transparent) 9px 10px
+  );
+}
+.bld .view img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.bld :is(.wipe, .drift, .still) {
+  display: block;
+}
+/* A picture that did not load (sheet-image.tsx). */
+.bld .lost,
+.bld-box .lost {
+  display: grid;
+  place-content: center;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+}
+.bld .view .lost {
+  aspect-ratio: var(--lost, 4 / 3);
+}
+.bld .desk .lost,
+.bld-box .lost {
+  position: absolute;
+  inset: 0;
+}
+.bld .frame:has(.lost) :is(.zoom, .mk) {
+  display: none;
+}
+.bld .zoom {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  background: var(--card);
+  border: 1px solid var(--ink);
+  border-width: 1px 0 0 1px;
+}
+.bld .zoom svg {
+  width: 1rem;
+  height: 1rem;
+}
+.bld .cap {
+  margin: 1rem 0 0;
+  max-width: 36rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.bld .cap b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.bld-box .cap .credit,
+.bld .cap .credit {
+  display: block;
+  font-size: 0.8125rem;
+}
+.bld .mk {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.bld .mk::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 2.75rem;
+  background: var(--card);
+}
+.bld .mk::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: -3px;
+  width: 5px;
+  height: 5px;
+  background: var(--card);
+}
+.bld .mk b {
+  position: absolute;
+  left: 0;
+  bottom: 2.5rem;
+  background: var(--card);
+  color: var(--ink);
+  padding: 3px 8px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.bld .mk.l b {
+  left: auto;
+  right: -1px;
+}
+
+/* Pictures and plans */
+.bld :is(.pics, .floorplan) h2 {
+  max-width: 17em;
+}
+.bld .pics .grid {
+  display: grid;
+  gap: 3.25rem var(--gap);
+  margin-top: 2.5rem;
+}
+.bld .plans {
+  margin-top: 1.75rem;
+}
+.bld .tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 0.875rem;
+}
+.bld .tools button {
+  min-width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+}
+.bld .tools button + button {
+  border-left: 0;
+}
+.bld .tools button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+.bld .count {
+  min-width: 4.2em;
+  padding-right: 0.875rem;
+  text-align: right;
+  font-size: 0.875rem;
+}
+.bld .desk {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  background: var(--card);
+  aspect-ratio: 5 / 4;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.bld .desk.in {
+  touch-action: none;
+}
+.bld .desk:active {
+  cursor: grabbing;
+}
+.bld .desk img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  -webkit-user-drag: none;
+}
+.bld .floorplan .cap {
+  max-width: 44rem;
+}
+
+/* About and how to take part */
+.bld .about {
+  display: grid;
+  gap: 1.75rem;
+}
+.bld .about .notes {
+  display: grid;
+  gap: 1.125rem;
+  font-size: var(--lead);
+  line-height: 1.55;
+  max-width: 38rem;
+}
+.bld .about .notes p {
+  margin: 0;
+}
+.bld .about .notes p:first-child {
+  font-size: 1.375rem;
+  line-height: 1.4;
+  letter-spacing: -0.012em;
+}
+.bld .part {
+  display: grid;
+  gap: 1.5rem;
+}
+.bld .part > .hr {
+  left: var(--px);
+  right: var(--px);
+}
+.bld .part p {
+  margin: 0;
+  font-size: var(--lead);
+  line-height: 1.55;
+  max-width: 34rem;
+}
+.bld .part p + p {
+  margin-top: 0.875rem;
+}
+.bld .part a {
+  margin-top: 1.625rem;
+  min-height: 3.25rem;
+  border-radius: 0;
+}
+
+/* Previous and next */
+.bld .turns a {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px;
+  align-items: end;
+  gap: 0.25rem 1rem;
+  padding: 1.375rem var(--px) 0;
+  min-height: 9.25rem;
+  overflow: hidden;
+}
+.bld .turns a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -6px;
+}
+.bld .turns .way {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.9375rem;
+  align-self: start;
+  grid-column: 1;
+}
+.bld .turns .way svg {
+  width: 1rem;
+  height: 1rem;
+}
+.bld .turns strong {
+  grid-column: 1;
+  padding-bottom: 1.5rem;
+  font-weight: 560;
+  font-size: 1.75rem;
+  line-height: 1.08;
+  letter-spacing: -0.034em;
+  text-wrap: balance;
+}
+.bld .turns .mini {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+.bld .mini svg {
+  max-height: 116px;
+  width: auto;
+  max-width: 100%;
+  overflow: visible;
+}
+.bld .mini .ink :is(.win, .hatch) {
+  stroke-width: 1.4;
+}
+.bld .mini .ink .body {
+  stroke-width: 3;
+}
+.bld .fill {
+  position: absolute;
+  inset: 0;
+  background: var(--card);
+  transform: scaleY(0);
+  transform-origin: bottom;
+}
+.bld .turns a > :not(.fill, .hr) {
+  position: relative;
+}
+
+/* Viewer: a portal, so outside `.bld`. The doubled class outranks the kit's utilities. */
+.bld-box.bld-box {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--ink);
+  color: var(--card);
+}
+.bld-box .box-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.625rem var(--px);
+  font-size: 0.9375rem;
+}
+.bld-box .box-nav {
+  display: flex;
+}
+.bld-box .box-nav button {
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid color-mix(in srgb, var(--card) 42%, transparent);
+  border-radius: 0;
+  color: var(--card);
+}
+.bld-box .box-nav button + button {
+  border-left: 0;
+}
+.bld-box .box-nav button:hover {
+  background: var(--card);
+  color: var(--ink);
+}
+.bld-box .box-view {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+.bld-box .box-slide {
+  position: absolute;
+  inset: 0;
+}
+.bld-box .box-slide img {
+  object-fit: contain;
+  user-select: none;
+}
+.bld-box .cap {
+  margin: 0;
+  min-height: 6.6em;
+  padding: 0.875rem var(--px) max(1.125rem, env(safe-area-inset-bottom));
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@media (hover: hover) {
+  .bld button.frame:hover .zoom {
+    background: var(--ink);
+    color: var(--card);
+  }
+  .bld button.frame img {
+    transition: scale 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .bld button.frame:hover img {
+    scale: 1.025;
+  }
+  .bld .turns a:hover .fill {
+    transform: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .bld .b-hero {
+    padding: 1.5rem var(--px) 5.5rem;
+  }
+
+  /* The print and the drawing fit under the title in one screen. */
+  .bld .b-hero {
+    --fit: max(420px, calc(100vh - 340px));
+  }
+  .bld h1 {
+    margin-top: 0.5rem;
+  }
+  .bld .sheet-grid {
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+    gap: 2.75rem;
+  }
+  .bld .elev {
+    width: min(calc(var(--w) * 1px), calc(var(--fit) * var(--r, 1)));
+  }
+  .bld .elev :is(.scale, .zone) {
+    display: block;
+  }
+  .bld .facts {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0 var(--gap);
+  }
+  .bld .facts > div {
+    padding: 0.75rem 0 0;
+  }
+  .bld .sheet-grid > .print {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .bld .sheet-grid > .elev {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .bld .sheet-grid > .print:not(.drawn) {
+    justify-self: end;
+    width: min(100%, calc(var(--fit) * var(--r)));
+  }
+  .bld .sheet-grid > .drawn {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    column-gap: 2.75rem;
+    align-items: start;
+  }
+  .bld .drawn .elev {
+    width: min(calc(var(--w) * 1px), calc((var(--fit) - 60px) * var(--r)));
+  }
+  .bld .drawn .frame {
+    padding: 2.25rem;
+    grid-row: 2;
+  }
+  .bld .drawn .cap {
+    grid-row: 2;
+    margin: 0;
+    font-size: 1rem;
+  }
+  .bld .drawn .cap b {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: var(--h3);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .bld .desk {
+    aspect-ratio: 16 / 9;
+  }
+  .bld .pics .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    margin-top: 4.5rem;
+    gap: 6rem var(--gap);
+    align-items: end;
+  }
+  .bld .pics .s-full {
+    grid-column: 1 / -1;
+  }
+  .bld .pics .s-wide {
+    grid-column: 1 / 11;
+  }
+  .bld .pics .s-l {
+    grid-column: 1 / 9;
+  }
+  .bld .pics .s-off {
+    grid-column: 5 / -1;
+  }
+  .bld .plans {
+    margin-top: 3rem;
+  }
+  .bld .about {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0 var(--gap);
+  }
+  .bld .about h2 {
+    grid-column: 1 / 6;
+  }
+  .bld .about .notes {
+    grid-column: 6 / -1;
+  }
+  .bld .about .notes p:first-child {
+    font-size: 1.75rem;
+    line-height: 1.32;
+    letter-spacing: -0.018em;
+  }
+  .bld .part {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0 var(--gap);
+  }
+  .bld .part h2 {
+    grid-column: 1 / 6;
+  }
+  .bld .part > div {
+    grid-column: 6 / -1;
+  }
+  .bld .turns a {
+    grid-template-columns: 11rem minmax(0, 1fr) 160px;
+    align-items: center;
+    min-height: 13rem;
+    padding-top: 0;
+    gap: 1.5rem;
+  }
+  .bld .turns .way {
+    align-self: center;
+  }
+  .bld .turns strong {
+    grid-column: 2;
+    padding: 0;
+    font-size: clamp(2.5rem, 4.6vw, 4rem);
+  }
+  .bld .turns .mini {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .bld .mini svg {
+    max-height: 176px;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1199px) {
+  .bld .sheet-grid > .elev {
+    width: 240px;
+  }
+  .bld .sheet-grid > .elev :is(.scale, .zone) {
+    display: none;
+  }
+}
+
+/* Hidden until the entrance plays. If the script never does, the content shows by itself. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .bld :is([data-pop], [data-head], [data-floor]) {
+    opacity: 0;
+    animation: bld-show 0s 2.5s forwards;
+  }
+  .bld [data-print] :is(.wipe, .dim) {
+    clip-path: inset(0 100% 0 0);
+    animation: bld-show 0s 2.5s forwards;
+  }
+}
+
+@keyframes bld-show {
+  to {
+    opacity: 1;
+    clip-path: none;
+  }
+}

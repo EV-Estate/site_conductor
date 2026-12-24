@@ -33,12 +33,12 @@ code into the client bundle):
 
 - **`children` / props slot** — a Client Component renders `{children}`; the
   Server Component passes server-rendered elements in.
-  Example: `ExperimentTracker` (client) wraps the server-rendered team grid in
-  `views/home/ui/team/ui/team.tsx`.
+  Example: `ExperimentTracker` (client) wraps the server-rendered leadership band
+  in `entities/team/ui/leadership-intro.tsx`.
 - **Extract the interactive leaf** — pull just the handler into a tiny client
   component and render it from the server parent.
-  Examples: `hero/ui/cta/cabinet-first.tsx` / `explore-first.tsx` (the only client
-  bits of the hero CTA row `HeroA` and `HeroB` share).
+  Example: `CtaTracker` (`features/analytics/cta-tracker.tsx`), the only client
+  bit of the home page's cabinet links.
 
 **Litmus test:** if a section is static except for one button, the section is a
 Server Component and the button is the client island — not the other way around.
@@ -46,8 +46,8 @@ Server Component and the button is the client island — not the other way aroun
 The exception is a component that is interactive _throughout_ — that
 legitimately is one Client Component. Even then, pass static sub-sections as
 `ReactNode` props from the server wrapper so they stay out of the client bundle.
-Example: `HeroA`'s scroll-zoom shell `HeroACanvas` (client) — the server `HeroA`
-passes headline/copy as `children` and the CTA row as `cta={…}`.
+Example: `HeaderShell` (client) receives the server-rendered bar and drawer as
+`children`.
 
 ### Context providers
 
@@ -60,8 +60,8 @@ client consumers nested below.
 
 ## 2. A/B testing — sections own it, pages don't
 
-**A page must not know its sections are tested.** It renders `<Hero/>`,
-`<Team/>` uniformly. Each section resolves its own variant.
+**A page must not know its sections are tested.** It renders its sections
+uniformly. Each section resolves its own variant.
 
 Flow:
 
@@ -94,16 +94,18 @@ All instrumentation goes through `features/analytics` and `features/ab-variant`:
   wrapper; fires `${experiment}_exposed` on mount and provides context.
 - `useExperimentEvent()` — inside any client island in the section, returns a
   `track(action, props?, handler?)` function that emits `${experiment}_${action}`:
+
   ```tsx
   // fire directly
-  track("cta_clicked", { cta: "explore" })
+  track("cta_clicked", { cta: "explore" });
 
   // fire + run a side effect; handler controls order
-  track("cta_clicked", { cta: "explore" }, (fire) => {
+  track("cta_clicked", { cta: "explore" }, fire => {
     fire();
     doSomethingElse();
-  })
+  });
   ```
+
 - `useCapture()` / `useAnalytics()` — hooks returning `capture(event, props)` for
   one-off events unrelated to an experiment (`useAnalytics` no-ops without a provider).
 
@@ -132,12 +134,12 @@ bundle (the static part becomes a Server Component).
 
 Practical split strategies:
 
-| Symptom | Split |
-|---|---|
+| Symptom                                | Split                                                   |
+| -------------------------------------- | ------------------------------------------------------- |
 | Static block inside a client component | Extract as a Server Component, pass as `ReactNode` prop |
-| Two independent visual regions | One file per region, compose in the parent |
-| Reusable card / row layout | Move to `ui/` shared or a `*-shared.tsx` sibling |
-| Complex hook logic | Extract to a `use*.ts` hook file |
+| Two independent visual regions         | One file per region, compose in the parent              |
+| Reusable card / row layout             | Move to `ui/` shared or a `*-shared.tsx` sibling        |
+| Complex hook logic                     | Extract to a `use*.ts` hook file                        |
 
 > The 120-line budget includes imports and blank lines. JSDoc counts too.
 
@@ -200,11 +202,11 @@ transports, picked by what the remote ships:
 
 - **Element remote — `RemoteElement`.** The remote is a self-registering ESM
   bundle that defines a custom element (`customElements.define("mfe-<svc>-<name>",
-  …)`); identical for JS (React via `@r2wc/react-to-web-component`) and Rust/WASM
+…)`); identical for JS (React via `@r2wc/react-to-web-component`) and Rust/WASM
   (Dioxus/Leptos). Mounted in **light DOM** — Tailwind v4 `@property` tokens break
   inside shadow roots and the global uikit tokens must cascade in. The tag and
-  bundle URL are in-repo constants at the call site (the home portfolio
-  section is the live example; `/analytics` mounts one as a whole page).
+  bundle URL are in-repo constants at the call site (`/analytics` mounts one as a
+  whole page).
 - **Document remote — `RemoteDocument`.** The remote is a self-contained static
   HTML document (the typst-built whitepaper / blog). `isolate={false}` (default)
   injects its `<body>` into the **light DOM** so host typography (`prose`) styles
@@ -216,6 +218,7 @@ transports, picked by what the remote ships:
   the live examples.
 
 Notes that bite:
+
 - **Shadow remotes are client-only.** React 19 can emit Declarative Shadow DOM
   (`<template shadowrootmode>`) but **cannot hydrate over it**, and DSD never
   upgrades on App-Router soft navigation — so `RemoteDocument isolate` uses
@@ -241,11 +244,11 @@ Notes that bite:
   (`closest("[lang]")` — `localeOfElement` in `@evinvest/i18n`,
   `ev_lib::mfe::host_locale` in Rust), **never from a prop or an attribute.**
   `RemoteElement` `appendChild`s the node, which upgrades it and runs
-  `connectedCallback` synchronously, so a remote reads its configuration *before*
+  `connectedCallback` synchronously, so a remote reads its configuration _before_
   React's attribute-sync effect has run. `lang` is already correct on every host
   that serves more than one language, and it is readable the instant the node is
   attached. (Attributes are now applied before `appendChild` too, but that fixes
-  the race for values the remote reads *later* — it does not make an attribute a
+  the race for values the remote reads _later_ — it does not make an attribute a
   sound channel for something needed at boot.)
 
 ### Component MFEs load live from their producer
@@ -256,9 +259,8 @@ it is baked into this image, so a producer release needs no host rebuild. The bu
 derives its API and asset origin from its own `import.meta.url`; the host passes none.
 There is no static snapshot and no `fallback`: the section stays empty until the
 element upgrades, and for good with JS off or the producer down. The host `id` anchor
-sits on the light-DOM wrapper `<div>`, so it lands either way. The home portfolio
-section (`mfe-analytics-overview`) and `/analytics` (`mfe-analytics-dashboard`,
-`kind="page"`) are the live examples.
+sits on the light-DOM wrapper `<div>`, so it lands either way. `/analytics`
+(`mfe-analytics-dashboard`, `kind="page"`) is the live example.
 
 ## 9. The cabinet — another app on another host
 
@@ -277,12 +279,12 @@ inline; if a value is missing, add it to the tokens.
 
 ### The primitives
 
-| Primitive | Use for | Trigger |
-|---|---|---|
-| `Reveal` | one block arriving | scroll (`whileInView`), or `onMount` above the fold |
-| `Settle` | a block that must be **there on first paint** (a primary CTA) and only firms up — opacity from `SETTLE_OPACITY`, half a `RISE`, no delay; instant under reduced motion | mount |
-| `Stagger` + `StaggerItem` | a row/grid arriving in sequence | same |
-| `SplitText` | a **display headline** assembling word by word | same, via `inView` |
+| Primitive                 | Use for                                                                                                                                                                | Trigger                                             |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| `Reveal`                  | one block arriving                                                                                                                                                     | scroll (`whileInView`), or `onMount` above the fold |
+| `Settle`                  | a block that must be **there on first paint** (a primary CTA) and only firms up — opacity from `SETTLE_OPACITY`, half a `RISE`, no delay; instant under reduced motion | mount                                               |
+| `Stagger` + `StaggerItem` | a row/grid arriving in sequence                                                                                                                                        | same                                                |
+| `SplitText`               | a **display headline** assembling word by word                                                                                                                         | same, via `inView`                                  |
 
 Rules that are not negotiable:
 
@@ -300,7 +302,7 @@ Rules that are not negotiable:
   sentence — do not strip that.
 - **Never wrap a `position: fixed` descendant in a moving `Reveal`.** An animated
   transform makes the wrapper that descendant's containing block. Use
-  `from="none"` (pure fade) — this is exactly why the portfolio MFE uses it.
+  `from="none"` (pure fade).
 
 ### The second engine: the header
 
@@ -318,10 +320,21 @@ Two traps live there:
   closed drawer out of the tab order and the accessibility tree with no `inert`
   bookkeeping and no JS.
 
-### Visual tests
+### Hidden until it plays
 
-`tests/sections.spec.ts` waits for opacity **and** for `document.getAnimations()`
-to have nothing one-shot still running — Playwright's `animations: "disabled"`
-only freezes CSS animations, and `motion` drives these through the WAAPI. Adding
-a reveal to a section needs no test change; adding a *looping* decoration does
-(it is excluded by its infinite iteration count).
+A block that fades in on scroll is hidden first. Under reduced motion do not hide
+it: check `reducedMotion()` and leave the markup as the server sent it.
+
+Tie an animation to a section's scroll position with `scrollLinked()`, not
+`scroll(animation, …)`. The second form reads the wrong progress for a target
+(see `shared/ui/motion/scroll-linked.ts`).
+
+### Behaviour and visual tests
+
+`tests/behaviour/` checks what a reader can do, with motion as each test sets
+it. A test that depends on an entrance waits for the result, not for a time.
+
+`tests/sections.spec.ts` takes its screenshots under reduced motion, with the 3D
+drawing hidden and the clock fixed. A new section needs its entry in the `HOME`
+list there. A block that stays hidden under reduced motion shows as an empty
+screenshot, so fix the block, not the test.

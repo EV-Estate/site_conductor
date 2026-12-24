@@ -7,4 +7,5 @@ export {
   useCapture,
   useAnalytics,
 } from "@evinvest/analytics/react";
+export { CtaTracker } from "./cta-tracker";
 export { PostHogPageView } from "@evinvest/analytics/next/client";

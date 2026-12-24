@@ -1,105 +1,92 @@
-"use client";
+// The footer of every page, as a drawing's title block. Its own markup rather
+// than the uikit `Footer`: that one is a 12-column sitemap with no ruled cells.
+import { Logo } from "@evinvest/uikit";
+import type { Locale } from "@evinvest/i18n";
 
-// Client boundary on purpose: `linkComponent` is a function prop, which cannot
-// cross the server→client boundary into the uikit's client Footer.
-import { createContext, useContext, type ReactNode } from "react";
-import Link from "next/link";
-import { Footer as BrandFooter } from "@evinvest/uikit";
-import { useT, useLocale } from "@evinvest/i18n/react";
+import { config } from "@/config";
+import { translate } from "@/shared/config/i18n";
+import { formatFundFigures } from "@/shared/lib/fund-figures";
 import { BuildVersionLog } from "./build-version-log";
+import { FooterCell } from "./footer-cell";
+import { FooterLinks } from "./footer-links";
+import { FooterOffices } from "./footer-offices";
+import { FooterSheetCells } from "./footer-sheet-cells";
+import { FooterTide } from "./footer-tide";
 import { FOOTER_NAV, LEGAL_NAV, localizeNav } from "./nav-items";
 import { NewsletterForm } from "./newsletter-form";
-import { config } from "@/config";
 
 const version = config.public.buildVersion ?? "unknown";
 const commit = config.public.buildCommit || version;
 
-// The uikit Footer hands its link component nothing but `href`, so an entry's
-// `hard` flag (nav-items.ts) reaches the link through this set of the hrefs
-// that carry it — the flag stays beside the entry instead of becoming a path
-// pattern here.
-const HardHrefs = createContext<ReadonlySet<string>>(new Set());
-
-// Targets owned by another app (the cabinet) are full document
-// loads; everything else keeps `next/link`'s prefetch and soft navigation.
-function FooterLink({
-  href,
-  ...props
-}: {
-  href: string;
-  className?: string;
-  children?: ReactNode;
-}) {
-  const hard = useContext(HardHrefs);
-  return hard.has(href) ? (
-    <a href={href} {...props} />
-  ) : (
-    <Link href={href} {...props} />
-  );
-}
-
-// The 12-col footer grid (Figma: `site_conductor › Footer`, named for the repo
-// this app moved out of) is the shared
-// @evinvest/uikit Footer; this app supplies the sitemap columns, the
-// newsletter form island, and the deployed-version line.
-export function Footer() {
-  const t = useT();
-  const locale = useLocale();
-  // Both halves matter: the heading and link text come from the catalogue, and
-  // the hrefs get the locale prefix so a reader on /ru/ stays on /ru/.
-  const nav = FOOTER_NAV.map(column => ({
-    heading: column.heading(t),
-    links: localizeNav(column.links, locale, t),
-  }));
-  const hardHrefs = new Set(
-    nav.flatMap(column =>
-      column.links.filter(link => link.hard).map(link => link.href)
-    )
-  );
-  // The uikit Footer defaults every one of these to English. Left unset they
-  // are what a /ru/ reader still reads in English beside a translated sitemap,
-  // so each one is passed explicitly.
-  const offices = [
-    {
-      name: t("footer.office.hq.name", "Quy Nhon Head Office"),
-      address: t(
-        "footer.office.hq.address",
-        "102 An Duong Vuong St, Nguyen Van Cu Ward, Quy Nhon City, Vietnam"
-      ),
-    },
-    {
-      name: t("footer.office.hcmc.name", "Ho Chi Minh Representative"),
-      address: t(
-        "footer.office.hcmc.address",
-        "Deutsches Haus, 33 Le Duan Blvd, District 1, Ho Chi Minh City, Vietnam"
-      ),
-    },
-  ];
-  const legalLinks = localizeNav(LEGAL_NAV, locale, t);
+export function Footer({ locale }: { locale: Locale }) {
+  const t = translate(locale);
   return (
-    <HardHrefs value={hardHrefs}>
-      <BrandFooter
-        nav={nav}
-        brand="EV INVESTMENT"
-        copyright={`© ${new Date().getFullYear()} EV Investment. ${t("footer.rights", "All rights reserved.")}`}
-        description={t(
-          "footer.description",
-          "EV Investment is a registered real estate advisory and investment management fund specializing in premium coastal developments in Quy Nhon, Binh Dinh province, Vietnam."
-        )}
-        tagline={t("footer.tagline", "Quy Nhon Fund")}
-        offices={offices}
-        legalLinks={legalLinks}
-        newsletterBlurb={t(
-          "footer.newsletter.blurb",
-          "Subscribe, to receive our macro reports"
-        )}
-        linkComponent={FooterLink}
-        newsletter={<NewsletterForm />}
-        version={version}
-        commitHref={`https://github.com/EV-Fund/landing/commit/${commit}`}
-      >
-        <BuildVersionLog />
-      </BrandFooter>
-    </HardHrefs>
+    <footer className="light relative z-[2] bg-ink px-5 pt-5 pb-[max(1.125rem,env(safe-area-inset-bottom))] text-sm leading-snug text-muted md:px-12 md:pt-8 md:pb-7">
+      <FooterTide />
+      <div className="mx-auto grid max-w-[90rem] grid-cols-3 gap-px border border-muted/55 bg-muted/25 md:grid-cols-[2.4fr_1fr_1fr_1fr]">
+        <FooterCell className="col-span-full md:col-span-1">
+          <div className="flex items-center gap-4">
+            <Logo className="h-7 w-auto" />
+            <p>
+              EV Estate
+              <br />
+              Expected Value Investment
+            </p>
+          </div>
+          <p className="mt-2 max-w-md text-[0.8125rem] text-muted/75">
+            {t(
+              "footer.description",
+              "EV Investment is a registered real estate advisory and investment management fund specializing in premium coastal developments in Quy Nhon, Binh Dinh province, Vietnam."
+            )}
+          </p>
+        </FooterCell>
+        <FooterSheetCells asOf={formatFundFigures(locale).asOf} />
+        <FooterCell
+          label={t(
+            "footer.newsletter.blurb",
+            "Subscribe, to receive our macro reports"
+          )}
+          className="col-span-full md:col-span-1"
+        >
+          <div className="mt-2 max-w-sm">
+            <NewsletterForm />
+          </div>
+        </FooterCell>
+        {FOOTER_NAV.map(column => (
+          <FooterCell key={column.heading(t)} label={column.heading(t)}>
+            <FooterLinks links={localizeNav(column.links, locale, t)} />
+          </FooterCell>
+        ))}
+        <FooterOffices t={t} />
+        <FooterCell
+          label={t("footer.stamp.risk", "Risk")}
+          className="col-span-full"
+        >
+          <p className="max-w-[60rem] text-[0.8125rem]">
+            {t(
+              "footer.stamp.riskText",
+              "You can lose money when you invest. The target IRR is a target, not a promise. Drawings and diagrams are illustrations."
+            )}
+          </p>
+        </FooterCell>
+        <FooterCell className="col-span-full flex flex-wrap items-center justify-between gap-x-6 text-[0.8125rem]">
+          <p>
+            © {new Date().getFullYear()} EV Investment.{" "}
+            {t("footer.rights", "All rights reserved.")}
+          </p>
+          <FooterLinks
+            links={localizeNav(LEGAL_NAV, locale, t)}
+            className="flex flex-wrap gap-x-5"
+          />
+          <a
+            href={`https://github.com/EV-Fund/landing/commit/${commit}`}
+            className="inline-flex min-h-11 items-center text-muted/75 hover:underline"
+          >
+            {version}
+          </a>
+          <BuildVersionLog />
+        </FooterCell>
+      </div>
+    </footer>
   );
 }

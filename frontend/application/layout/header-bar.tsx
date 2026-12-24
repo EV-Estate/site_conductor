@@ -1,10 +1,6 @@
 // The bar itself: brand lockup, desktop nav, and the actions cluster that
-// carries the CTA and the below-`lg` menu toggle. Styling reacts to
-// `data-scrolled` on the header root through `group-data-[...]/header:`
-// variants — no React state (header-behavior.tsx sets the attribute).
-// `backdrop-blur` belongs on this inner div and never on the root: a
-// backdrop-filtered root would become the containing block for the drawer and
-// scrim's `fixed` boxes and clamp them to the bar.
+// carries the CTA and the below-`lg` menu toggle. Its backgrounds and its
+// hide-on-scroll are chrome.css, off the attributes header-behavior.tsx sets.
 import type { ElementType, ReactNode } from "react";
 import { Container, Logo } from "@evinvest/uikit";
 import type { HeaderMenuLabels, HeaderNavItem } from "./header-shared";
@@ -27,52 +23,45 @@ export function HeaderBar({
   menuLabels,
 }: HeaderBarProps) {
   return (
-    <div className="border-b border-transparent bg-transparent py-6 transition-all duration-500 group-data-[scrolled]/header:border-ink/10 group-data-[scrolled]/header:bg-background/90 group-data-[scrolled]/header:py-4 group-data-[scrolled]/header:backdrop-blur-md">
-      <Container className="flex justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] h-full items-center gap-4">
+    <div className="hdr-bar">
+      <Container className="flex h-full items-center justify-between gap-3">
         <L
           href={homeHref}
-          className="flex items-center gap-3"
+          className="flex min-h-11 items-center gap-2.5"
           data-slot="header-logo"
           aria-label={homeLabel}
         >
-          <Logo className="h-10 w-10 text-white" />
-          {/* Mark only below `sm`: the wordmark and the cabinet link
-              (header-cta.tsx) cannot share a 320px bar beside the burger. The
-              mark still carries the accessible name via the link's
-              aria-label. */}
-          <div className="hidden flex-col sm:flex">
-            <span className="font-serif-display text-lg font-bold tracking-wider text-white">
-              EV INVESTMENT
-            </span>
-            <span className="font-mono-tech text-[9px] uppercase tracking-[0.3em] text-primary-ink">
-              Quy Nhon Fund
-            </span>
-          </div>
+          <Logo className="h-7 w-auto text-ink" />
+          {/* Mark only below 360px, where the word, the cabinet button and the
+              burger do not fit one row. */}
+          <span className="text-[1.1875rem] font-medium tracking-tight max-[359px]:hidden">
+            Estate
+          </span>
         </L>
 
         {/* The underline is a scaled pseudo-element, not a border: scaling a
             composited transform costs no layout, and `origin-left` makes it
             wipe in from the start of the word rather than grow from centre. */}
-        <nav className="hidden items-center gap-6 font-mono-tech text-xs uppercase tracking-widest lg:flex">
+        <nav className="hidden items-center gap-8 text-[0.9375rem] font-medium lg:mr-5 lg:ml-auto lg:flex">
           {nav.map(item => (
             <L
               key={item.href}
               href={item.href}
-              className="relative text-ink/80 transition-colors outline-none after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-primary-ink after:transition-transform after:duration-300 after:ease-out hover:text-primary-ink hover:after:scale-x-100 focus-visible:text-primary-ink focus-visible:after:scale-x-100"
+              className="relative flex min-h-11 items-center outline-none after:absolute after:bottom-2.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100"
             >
               {item.label}
             </L>
           ))}
         </nav>
 
-        {/* Spans the rest of the row (flex-1 below `lg`, the whole third
-            column above it) and packs its content to the end, so its own box
-            never moves when route-owned actions (HeaderActions) come and
-            go — a moving edge counts as a layout shift even though the
-            burger stays put. */}
+        {/* Below `lg` it spans the rest of the row and packs its content to the
+            end, so its own box never moves when route-owned actions
+            (HeaderActions) come and go — a moving edge counts as a layout
+            shift even though the burger stays put. From `lg` the nav sits
+            against it, as the design has it. */}
         <div
           data-slot="header-actions"
-          className="flex flex-1 items-center justify-end gap-3 lg:justify-self-stretch"
+          className="flex flex-1 items-center justify-end gap-3 lg:flex-none"
         >
           {cta}
           <button
@@ -81,7 +70,7 @@ export function HeaderBar({
             aria-label={menuLabels.open}
             aria-expanded="false"
             aria-haspopup="menu"
-            className="flex size-10 shrink-0 items-center justify-center rounded-lg text-white outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
+            className="flex size-10 shrink-0 items-center justify-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
           >
             <svg
               className="size-6"

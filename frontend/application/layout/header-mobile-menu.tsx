@@ -27,7 +27,9 @@ export function HeaderMobileMenu({
   menuLabels,
 }: HeaderMobileMenuProps) {
   return (
-    <>
+    // A fixed, clipping frame: a drawer parked off the right edge otherwise
+    // widens a phone's layout viewport and the page scrolls sideways.
+    <div className="pointer-events-none fixed inset-0 z-[65] overflow-hidden lg:hidden">
       {/* Scrim. Clicking it closes — `data-menu-toggle` is matched by the
           delegated handler, so no listener of its own. Kept below the panel and
           above everything else the page can paint. */}
@@ -35,7 +37,7 @@ export function HeaderMobileMenu({
         data-slot="header-scrim"
         data-menu-toggle="close"
         aria-hidden
-        className="invisible fixed inset-0 z-[65] bg-background/70 opacity-0 backdrop-blur-xs transition-[opacity,visibility] duration-300 ease-out group-data-[menu-open]/header:visible group-data-[menu-open]/header:opacity-100 lg:hidden"
+        className="pointer-events-auto invisible absolute inset-0 bg-background/70 opacity-0 backdrop-blur-xs transition-[opacity,visibility] duration-300 ease-out group-data-[menu-open]/header:visible group-data-[menu-open]/header:opacity-100"
       />
 
       {/* An aside drawer, not a full-screen takeover. It stays mounted and
@@ -54,7 +56,7 @@ export function HeaderMobileMenu({
       <aside
         data-slot="header-mobile-overlay"
         aria-label={menuLabels.menu}
-        className="invisible fixed top-0 right-0 z-[70] flex h-dvh w-80 max-w-[calc(100vw-3rem)] translate-x-full flex-col border-l border-ink/10 bg-background shadow-2xl shadow-background/60 transition-[translate,visibility] duration-300 ease-out group-data-[menu-open]/header:visible group-data-[menu-open]/header:translate-x-0 lg:hidden"
+        className="pointer-events-auto invisible absolute top-0 right-0 flex h-full w-80 max-w-[calc(100vw-3rem)] translate-x-full flex-col border-l border-ink/10 bg-background shadow-2xl shadow-background/60 transition-[translate,visibility] duration-300 ease-out group-data-[menu-open]/header:visible group-data-[menu-open]/header:translate-x-0"
       >
         {/* The cabinet entry, not a "MENU" label: the label named the panel
             you were already looking at. It arrives on the same cascade as the
@@ -71,7 +73,7 @@ export function HeaderMobileMenu({
             type="button"
             data-menu-toggle="close"
             aria-label={menuLabels.close}
-            className="-mr-2 flex size-10 items-center justify-center rounded-lg text-white transition-colors outline-none hover:bg-ink/10 focus-visible:ring-2 focus-visible:ring-ring"
+            className="-mr-2 flex size-10 items-center justify-center rounded-lg transition-colors outline-none hover:bg-ink/10 focus-visible:ring-2 focus-visible:ring-ring"
           >
             <svg
               className="size-6"
@@ -87,7 +89,7 @@ export function HeaderMobileMenu({
           </button>
         </div>
 
-        <nav className="flex flex-col px-6 font-mono-tech text-sm uppercase tracking-widest">
+        <nav className="flex flex-col overflow-y-auto px-6 text-base font-medium">
           {nav.map((item, i) => (
             <L
               key={item.href}
@@ -105,6 +107,6 @@ export function HeaderMobileMenu({
           ))}
         </nav>
       </aside>
-    </>
+    </div>
   );
 }

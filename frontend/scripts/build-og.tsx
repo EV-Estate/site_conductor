@@ -32,7 +32,7 @@ const MIST = SITE.theme.mist;
 const ACCENT = SITE.theme.accent;
 const HAIRLINE = "rgba(230,225,211,0.09)";
 
-// Same emphasis the hero headline gives it (views/home/ui/hero/ui/a/headline.tsx).
+// The words the card's headline sets in the accent colour.
 const ACCENTED = "China+1";
 const [lead, trail] = SITE.tagline.split(ACCENTED);
 if (trail === undefined)
@@ -139,15 +139,16 @@ const card = (
       style={{
         display: "flex",
         marginTop: 17,
-        fontFamily: "Playfair",
+        fontWeight: 700,
+        letterSpacing: -2,
         fontSize: 68,
         lineHeight: 1,
         whiteSpace: "pre",
       }}
     >
       <span>{lead}</span>
-      <span style={{ fontStyle: "italic", color: ACCENT }}>{ACCENTED}</span>
-      <span style={{ fontStyle: "italic" }}>{trail}</span>
+      <span style={{ color: ACCENT }}>{ACCENTED}</span>
+      <span>{trail}</span>
     </div>
 
     <div
@@ -225,18 +226,6 @@ const png = await new ImageResponse(card, {
       data: font("Inter-Bold.ttf"),
       weight: 700,
       style: "normal",
-    },
-    {
-      name: "Playfair",
-      data: font("Playfair-Regular.ttf"),
-      weight: 400,
-      style: "normal",
-    },
-    {
-      name: "Playfair",
-      data: font("Playfair-Italic.ttf"),
-      weight: 400,
-      style: "italic",
     },
   ],
 }).arrayBuffer();

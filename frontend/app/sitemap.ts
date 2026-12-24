@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { DEFAULT_LOCALE, localePath, type Locale } from "@evinvest/i18n";
+import { localePath, type Locale } from "@evinvest/i18n";
 import { SITE, ROUTES } from "@/shared/config/site";
 import { alternateLocales, hreflangAlternates } from "@/shared/seo/hreflang";
-import { ASSETS } from "@/shared/config/assets";
+import { BUILDING_SLUGS } from "@/entities/building";
 import { allPublications, documentLocales } from "@/entities/publication";
 import { listVacancies, vacancyCacheOptions } from "@/entities/vacancy";
 
@@ -45,14 +45,6 @@ const abs = (path: string) =>
 /// Both sides go through this, so they cannot disagree.
 const absUrl = (path: string) => (path === "/" ? SITE.url : abs(path));
 
-// Real <img>-able homepage art surfaced to Google's image index (feeds the
-// thumbnail row). CSS-background images are NOT indexed, so list the asset URLs.
-const HOME_IMAGES = [
-  ASSETS.quynhon_future,
-  ASSETS.luxury_villa,
-  ASSETS.abstract_investment,
-].map(abs);
-
 /// One <url> per locale that is a genuine version of `path`, each annotated with
 /// the whole set (hreflang built by shared/seo/hreflang.ts, so the sitemap and
 /// the pages' <head> links can never disagree).
@@ -61,16 +53,14 @@ const HOME_IMAGES = [
 /// publication whose document is English-only yields the English URL alone,
 /// which is exactly what its localised pages canonicalise to.
 ///
-/// `entry` is a function of the locale rather than a fixed object because the
-/// homepage's image list belongs to one locale only — see its call site.
 const perLocale = (
   path: string,
-  entry: (locale: Locale) => Omit<MetadataRoute.Sitemap[number], "url">,
+  entry: () => Omit<MetadataRoute.Sitemap[number], "url">,
   contentLocales?: readonly Locale[]
 ): MetadataRoute.Sitemap => {
   const languages = hreflangAlternates(path, contentLocales, absUrl);
   return alternateLocales(contentLocales).map(locale => ({
-    ...entry(locale),
+    ...entry(),
     url: absUrl(localePath(locale, path)),
     ...(languages ? { alternates: { languages } } : {}),
   }));
@@ -80,16 +70,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = ROUTES.flatMap(route =>
     perLocale(
       route.path,
-      locale => ({
+      () => ({
         changeFrequency: route.changeFrequency,
         priority: route.priority,
-        // The art is one file serving every locale, so it is declared on the
-        // default-locale homepage only. Repeating the same image URL under five
-        // <url> entries does not get it indexed five times; it inflates the file
-        // and asks Googlebot to re-fetch art it already has.
-        ...(route.path === "/" && locale === DEFAULT_LOCALE
-          ? { images: HOME_IMAGES }
-          : {}),
       }),
       route.contentLocales
     )
@@ -142,5 +125,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }))
   );
 
-  return [...staticEntries, ...articleEntries, ...vacancyEntries];
+  const buildingEntries: MetadataRoute.Sitemap = BUILDING_SLUGS.flatMap(slug =>
+    perLocale(`/buildings/${slug}`, () => ({
+      changeFrequency: "monthly",
+      priority: 0.6,
+    }))
+  );
+
+  return [
+    ...staticEntries,
+    ...buildingEntries,
+    ...articleEntries,
+    ...vacancyEntries,
+  ];
 }

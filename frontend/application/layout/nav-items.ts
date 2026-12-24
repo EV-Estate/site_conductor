@@ -25,18 +25,49 @@ export interface LocalizedNavEntry {
   hard?: boolean;
 }
 
-// Header navigation — single source for desktop + mobile menus. Portfolio /
-// Research are root-relative anchors to the homepage sections (so they work
-// from any route, then scroll); Publications / Team / Hiring / Contact are
-// dedicated pages. The brand logo links home. The cabinet entry is rendered
-// separately, from `cabinetLink` below (header-cta.tsx).
+// Header navigation. The bar carries the home page's sections (root-relative
+// anchors, so they work from any route) and the whitepaper; the drawer adds the
+// company pages, which on a wide screen are reached from the footer. The cabinet
+// entry is rendered separately, from `cabinetLink` below (header-cta.tsx).
+const BUILDINGS: NavEntry = {
+  label: t => t("nav.buildings", "Buildings"),
+  href: "/#buildings",
+};
+const HOW: NavEntry = {
+  label: t => t("nav.how", "How it works"),
+  href: "/#how",
+};
+const FIGURES: NavEntry = {
+  label: t => t("nav.figures", "Figures"),
+  href: "/#figures",
+};
+const WHITEPAPER: NavEntry = {
+  label: t => t("footer.whitepaper", "Whitepaper"),
+  href: "/publications/whitepaper",
+};
+const TEAM: NavEntry = { label: t => t("nav.team", "Team"), href: "/team" };
+const HIRING: NavEntry = {
+  label: t => t("nav.hiring", "Hiring"),
+  href: "/hiring",
+};
+const CONTACT: NavEntry = {
+  label: t => t("nav.contact", "Contact"),
+  href: "/contact",
+};
+
 export const NAV_ITEMS: readonly NavEntry[] = [
-  { label: t => t("nav.portfolio", "Portfolio"), href: "/#portfolio" },
-  { label: t => t("nav.research", "Research"), href: "/#research" },
+  BUILDINGS,
+  HOW,
+  FIGURES,
+  WHITEPAPER,
+];
+
+export const MENU_ITEMS: readonly NavEntry[] = [
+  ...NAV_ITEMS,
   { label: t => t("nav.publications", "Publications"), href: "/publications" },
-  { label: t => t("nav.team", "Team"), href: "/team" },
-  { label: t => t("nav.hiring", "Hiring"), href: "/hiring" },
-  { label: t => t("nav.contact", "Contact"), href: "/contact" },
+  TEAM,
+  HIRING,
+  CONTACT,
 ];
 
 // Footer sitemap columns (EV-Main/site_conductor#34). Company = dedicated pages; Explore =
@@ -48,30 +79,25 @@ export const FOOTER_NAV: readonly {
   links: readonly NavEntry[];
 }[] = [
   {
-    heading: t => t("footer.company", "Company"),
-    links: [
-      { label: t => t("nav.home", "Home"), href: "/" },
-      { label: t => t("nav.team", "Team"), href: "/team" },
-      { label: t => t("nav.hiring", "Hiring"), href: "/hiring" },
-      { label: t => t("nav.contact", "Contact"), href: "/contact" },
-    ],
-  },
-  {
     heading: t => t("footer.explore", "Explore"),
     links: [
-      { label: t => t("nav.portfolio", "Portfolio"), href: "/#portfolio" },
-      {
-        label: t => t("footer.calculator", "Investment Calculator"),
-        href: "/#calculator",
-      },
+      BUILDINGS,
+      HOW,
+      FIGURES,
       {
         label: t => t("footer.fieldNotes", "Field Notes & Research"),
         href: "/publications",
       },
-      {
-        label: t => t("footer.whitepaper", "Whitepaper"),
-        href: "/publications/whitepaper",
-      },
+      WHITEPAPER,
+    ],
+  },
+  {
+    heading: t => t("footer.company", "Company"),
+    links: [
+      { label: t => t("nav.home", "Home"), href: "/" },
+      TEAM,
+      HIRING,
+      CONTACT,
     ],
   },
   {

@@ -4,8 +4,8 @@
     "t": "Fermer le menu"
   },
   "a11y.homeLink": {
-    "en": "EV Investment — home",
-    "t": "EV Investment — accueil"
+    "en": "EV Estate — home",
+    "t": "EV Estate — accueil"
   },
   "a11y.openMenu": {
     "en": "Open menu",
@@ -14,6 +14,10 @@
   "a11y.siteMenu": {
     "en": "Site menu",
     "t": "Menu du site"
+  },
+  "a11y.skipToContent": {
+    "en": "Skip to content",
+    "t": "Aller au contenu"
   },
   "apply.form.email.placeholder": {
     "en": "jane@fund.com",
@@ -87,6 +91,546 @@
     "en": "Which of these describe you?",
     "t": "Lesquels vous correspondent ?"
   },
+  "building.about": {
+    "en": "About this building",
+    "t": "À propos de ce bâtiment"
+  },
+  "building.all": {
+    "en": "All buildings",
+    "t": "Tous les bâtiments"
+  },
+  "building.calla.about.1": {
+    "en": "A 29-floor tower, about 100 m tall, in the Vũng Chua green urban area. The beach is about 800 m away.",
+    "t": "Une tour de 29 étages, haute d’environ 100 m, dans le quartier urbain vert de Vũng Chua. La plage est à environ 800 m."
+  },
+  "building.calla.about.2": {
+    "en": "It stands between the hills and the sea, so homes look to the mountains, the water or the city. They have one to three bedrooms, above a podium with shophouses.",
+    "t": "Le bâtiment se trouve entre les collines et la mer : les logements donnent sur les montagnes, l’eau ou la ville. Ils comptent une à trois chambres, au-dessus d’un socle avec des commerces."
+  },
+  "building.calla.about.3": {
+    "en": "The building is completed, and ownership certificates are available. Armo, the developer, is based in Bình Định.",
+    "t": "Le bâtiment est achevé et les certificats de propriété sont disponibles. Le promoteur, Armo, est basé à Bình Định."
+  },
+  "building.calla.address": {
+    "en": "Vũng Chua green urban area, road QL1D, Ghềnh Ráng",
+    "t": "Quartier urbain vert de Vũng Chua, route QL1D, Ghềnh Ráng"
+  },
+  "building.calla.exterior.alt": {
+    "en": "Render of a white tower with two angled wings at dusk, above a dark shop podium.",
+    "t": "Rendu d’une tour blanche à deux ailes en angle au crépuscule, au-dessus d’un socle commercial sombre."
+  },
+  "building.calla.exterior.caption": {
+    "en": "The tower at dusk, beside a shopping centre.",
+    "t": "La tour au crépuscule, à côté d’un centre commercial."
+  },
+  "building.calla.interior.alt": {
+    "en": "Render of a narrow living room with a brown sofa, a small table, a plant and long curtains.",
+    "t": "Rendu d’un séjour étroit avec un canapé brun, une petite table, une plante et de longs rideaux."
+  },
+  "building.calla.interior.caption": {
+    "en": "A typical living room, as the developer drew it.",
+    "t": "Un séjour type, tel que le promoteur l’a dessiné."
+  },
+  "building.calla.look": {
+    "en": "Shops at street level, homes above",
+    "t": "Commerces au rez-de-chaussée, logements au-dessus"
+  },
+  "building.calla.mark.centre": {
+    "en": "Shopping centre",
+    "t": "Centre commercial"
+  },
+  "building.calla.mark.shops": {
+    "en": "Shops",
+    "t": "Commerces"
+  },
+  "building.calla.plan-floor.alt": {
+    "en": "Coloured plan of a typical floor with two wings of homes and the lifts in the corner between the wings.",
+    "t": "Plan en couleurs d’un étage courant avec deux ailes de logements et les ascenseurs dans l’angle entre elles."
+  },
+  "building.calla.plan-floor.caption": {
+    "en": "Most floors from 5 to 27. Colours show the home type: yellow has three bedrooms, pink and orange have two, and cream has one.",
+    "t": "La plupart des étages de 5 à 27. Les couleurs indiquent le type de logement : le jaune a trois chambres, le rose et l’orange deux, le crème une."
+  },
+  "building.calla.plan-home.alt": {
+    "en": "Plan and cutaway view of a home with three bedrooms, two bathrooms, a living room and a balcony.",
+    "t": "Plan et vue en coupe d’un logement avec trois chambres, deux salles de bain, un séjour et un balcon."
+  },
+  "building.calla.plan-home.caption": {
+    "en": "A typical home with three bedrooms and two bathrooms. The small key plan shows its place on the floor.",
+    "t": "Un logement type avec trois chambres et deux salles de bain. Le petit plan de repérage montre sa place à l’étage."
+  },
+  "building.calla.type": {
+    "en": "Apartments and shophouses",
+    "t": "Appartements et commerces"
+  },
+  "building.credit.agency": {
+    "en": "Image: developer’s materials, via quynhonhomes.vn",
+    "t": "Image : documents du promoteur, via quynhonhomes.vn"
+  },
+  "building.credit.ai": {
+    "en": "Image: project marketing material, with the mark of an AI image tool",
+    "t": "Image : document marketing du projet, portant la marque d’un outil d’image par IA"
+  },
+  "building.credit.own": {
+    "en": "Image: developer’s materials",
+    "t": "Image : documents du promoteur"
+  },
+  "building.drawing.floors": {
+    "en": "Simplified front view of {name}, {floors} floors. Not to scale.",
+    "t": "Vue de face simplifiée de {name}, {floors} étages. Pas à l’échelle."
+  },
+  "building.drawing.plain": {
+    "en": "Simplified front view of {name}. Not to scale.",
+    "t": "Vue de face simplifiée de {name}. Pas à l’échelle."
+  },
+  "building.drawn.label": {
+    "en": "Our own drawing",
+    "t": "Notre propre dessin"
+  },
+  "building.drawn.note": {
+    "en": "This is a simplified drawing that EV Estate made. It is not the architect’s design.",
+    "t": "Il s’agit d’un dessin simplifié réalisé par EV Estate. Ce n’est pas le projet de l’architecte."
+  },
+  "building.drawn.title": {
+    "en": "No exterior picture yet.",
+    "t": "Pas encore d’image extérieure."
+  },
+  "building.ecolife.about.1": {
+    "en": "A 27-floor building on Điện Biên Phủ street, along the Hà Thanh river.",
+    "t": "Un immeuble de 27 étages rue Điện Biên Phủ, le long de la rivière Hà Thanh."
+  },
+  "building.ecolife.about.2": {
+    "en": "Capital House, the developer, is a Hà Nội company that specialises in green buildings. It is behind the Ecolife and Ecohome brands.",
+    "t": "Le promoteur, Capital House, est une entreprise de Hà Nội spécialisée dans les bâtiments écologiques. Elle porte les marques Ecolife et Ecohome."
+  },
+  "building.ecolife.about.3": {
+    "en": "The building is completed and handed over. Ownership certificates are issued.",
+    "t": "Le bâtiment est achevé et livré. Les certificats de propriété sont délivrés."
+  },
+  "building.ecolife.address": {
+    "en": "Điện Biên Phủ street, Quy Nhơn",
+    "t": "Rue Điện Biên Phủ, Quy Nhơn"
+  },
+  "building.ecolife.advert.alt": {
+    "en": "Advertising picture of the white tower against a painted sky with birds.",
+    "t": "Image publicitaire de la tour blanche sur un ciel peint avec des oiseaux."
+  },
+  "building.ecolife.advert.caption": {
+    "en": "A retouched picture, not a plain photo.",
+    "t": "Une image retouchée, et non une simple photo."
+  },
+  "building.ecolife.aerial.alt": {
+    "en": "Daytime aerial photo of a white tower on a city street, with a river, a bridge and a lagoon behind it.",
+    "t": "Photo aérienne de jour d’une tour blanche dans une rue, avec une rivière, un pont et une lagune derrière."
+  },
+  "building.ecolife.aerial.caption": {
+    "en": "The completed tower and the Hà Thanh river. The logo belongs to the agency that published the photo.",
+    "t": "La tour achevée et la rivière Hà Thanh. Le logo appartient à l’agence qui a publié la photo."
+  },
+  "building.ecolife.look": {
+    "en": "Beside the river, from the air",
+    "t": "Au bord de la rivière, vu du ciel"
+  },
+  "building.ecolife.mark.lagoon": {
+    "en": "Lagoon",
+    "t": "Lagune"
+  },
+  "building.ecolife.mark.river": {
+    "en": "Hà Thanh river",
+    "t": "Rivière Hà Thanh"
+  },
+  "building.ecolife.mark.tower": {
+    "en": "Ecolife Riverside",
+    "t": "Ecolife Riverside"
+  },
+  "building.ecolife.plan-floor.alt": {
+    "en": "Coloured plan of a typical floor: a long corridor joins two mirrored blocks, CT1 and CT2.",
+    "t": "Plan en couleurs d’un étage courant : un long couloir relie deux blocs en miroir, CT1 et CT2."
+  },
+  "building.ecolife.plan-floor.caption": {
+    "en": "A typical floor with two joined blocks, CT1 and CT2. Colours mark the home types.",
+    "t": "Un étage courant avec deux blocs reliés, CT1 et CT2. Les couleurs indiquent les types de logement."
+  },
+  "building.ecolife.type": {
+    "en": "Apartments",
+    "t": "Appartements"
+  },
+  "building.fact.address": {
+    "en": "Address",
+    "t": "Adresse"
+  },
+  "building.fact.developer": {
+    "en": "Developer",
+    "t": "Promoteur"
+  },
+  "building.fact.floors": {
+    "en": "Floors",
+    "t": "Étages"
+  },
+  "building.fact.status": {
+    "en": "Status",
+    "t": "Statut"
+  },
+  "building.fact.type": {
+    "en": "Type",
+    "t": "Type"
+  },
+  "building.label.ai": {
+    "en": "AI-generated image",
+    "t": "Image générée par IA"
+  },
+  "building.label.drawing": {
+    "en": "Drawing",
+    "t": "Dessin"
+  },
+  "building.label.interiorRender": {
+    "en": "Interior render",
+    "t": "Rendu intérieur"
+  },
+  "building.label.photo": {
+    "en": "Photo",
+    "t": "Photo"
+  },
+  "building.label.plan": {
+    "en": "Floor plan",
+    "t": "Plan d’étage"
+  },
+  "building.label.render": {
+    "en": "Developer’s render",
+    "t": "Rendu du promoteur"
+  },
+  "building.melody.about.1": {
+    "en": "Two 35-floor towers on the An Dương Vương and Chương Dương beachfront. They are named Tropical and Flamenco.",
+    "t": "Deux tours de 35 étages sur le front de mer des rues An Dương Vương et Chương Dương. Elles s’appellent Tropical et Flamenco."
+  },
+  "building.melody.about.2": {
+    "en": "The buildings follow a four-star standard for seafront tourism apartments, with shops at street level.",
+    "t": "Les bâtiments suivent un standard quatre étoiles pour des appartements touristiques en bord de mer, avec des commerces au niveau de la rue."
+  },
+  "building.melody.about.3": {
+    "en": "The structure reached its full height in 2021. The project was completed in December 2023 and handed over in early 2024.",
+    "t": "La structure a atteint sa hauteur finale en 2021. Le projet a été achevé en décembre 2023 et livré début 2024."
+  },
+  "building.melody.address": {
+    "en": "An Dương Vương and Chương Dương streets, Quy Nhơn",
+    "t": "Rues An Dương Vương et Chương Dương, Quy Nhơn"
+  },
+  "building.melody.exterior.alt": {
+    "en": "Aerial render of two towers, marked Tropical and Flamenco and shown with a gold glow, near a long beach.",
+    "t": "Rendu aérien de deux tours, marquées Tropical et Flamenco et entourées d’un halo doré, près d’une longue plage."
+  },
+  "building.melody.exterior.caption": {
+    "en": "The gold glow and the tower names are part of the developer’s image.",
+    "t": "Le halo doré et les noms des tours font partie de l’image du promoteur."
+  },
+  "building.melody.look": {
+    "en": "Two towers, a short walk from the sand",
+    "t": "Deux tours à quelques pas du sable"
+  },
+  "building.melody.mark.beach": {
+    "en": "Beach",
+    "t": "Plage"
+  },
+  "building.melody.mark.pool": {
+    "en": "Podium pool",
+    "t": "Piscine sur le socle"
+  },
+  "building.melody.type": {
+    "en": "Apartments and shops",
+    "t": "Appartements et commerces"
+  },
+  "building.next": {
+    "en": "Next building",
+    "t": "Bâtiment suivant"
+  },
+  "building.open": {
+    "en": "Open full screen: {alt}",
+    "t": "Ouvrir en plein écran : {alt}"
+  },
+  "building.others": {
+    "en": "Other buildings",
+    "t": "Autres bâtiments"
+  },
+  "building.part.cta": {
+    "en": "Open the cabinet",
+    "t": "Ouvrir mon espace"
+  },
+  "building.part.pipeline": {
+    "en": "This building is one of seven in the fund’s pipeline.",
+    "t": "Ce bâtiment est l’un des sept projets envisagés par le fonds."
+  },
+  "building.part.title": {
+    "en": "How you take part",
+    "t": "Comment vous participez"
+  },
+  "building.part.units": {
+    "en": "You buy units of the fund at the posted NAV, the net asset value of one unit. You hold units in the fund, not an apartment in {name}.",
+    "t": "Vous achetez des parts du fonds à la NAV publiée, la valeur liquidative d’une part. Vous détenez des parts du fonds, pas un appartement à {name}."
+  },
+  "building.picture.missing": {
+    "en": "This picture is not available yet.",
+    "t": "Cette image n’est pas encore disponible."
+  },
+  "building.plan.choose": {
+    "en": "Choose a plan",
+    "t": "Choisir un plan"
+  },
+  "building.plan.desk": {
+    "en": "Floor plan. Use plus and minus to zoom, arrow keys to move, 0 to reset.",
+    "t": "Plan d’étage. Plus et moins pour zoomer, flèches pour déplacer, 0 pour réinitialiser."
+  },
+  "building.plan.floor": {
+    "en": "Typical floor",
+    "t": "Étage courant"
+  },
+  "building.plan.heading": {
+    "en": "A typical floor",
+    "t": "Un étage courant"
+  },
+  "building.plan.headingBoth": {
+    "en": "The floor, and one home on it",
+    "t": "L’étage et un de ses logements"
+  },
+  "building.plan.home": {
+    "en": "Three-bedroom home",
+    "t": "Logement de trois chambres"
+  },
+  "building.plan.other": {
+    "en": "Plan {n}",
+    "t": "Plan {n}"
+  },
+  "building.plan.vietnamese": {
+    "en": "Labels are in Vietnamese.",
+    "t": "Les légendes sont en vietnamien."
+  },
+  "building.previous": {
+    "en": "Previous building",
+    "t": "Bâtiment précédent"
+  },
+  "building.q1.about.1": {
+    "en": "A beachfront building at 1 Ngô Mây, also marketed as Cadia Quy Nhơn. It faces Quy Nhơn beach and Nguyễn Tất Thành square.",
+    "t": "Un immeuble en front de mer au 1 Ngô Mây, aussi commercialisé sous le nom de Cadia Quy Nhơn. Il fait face à la plage de Quy Nhơn et à la place Nguyễn Tất Thành."
+  },
+  "building.q1.about.2": {
+    "en": "The plot covers 5,246 m². The plan combines tourism apartments and a hotel to a five-star standard, operated to the Wyndham standard, with smart-home systems.",
+    "t": "La parcelle couvre 5 246 m². Le projet associe des appartements touristiques et un hôtel cinq étoiles, exploité selon le standard Wyndham, avec des systèmes de maison connectée."
+  },
+  "building.q1.about.3": {
+    "en": "Construction started in June 2022. The building is not handed over yet, and the number of floors is to be confirmed.",
+    "t": "La construction a commencé en juin 2022. Le bâtiment n’est pas encore livré et le nombre d’étages reste à confirmer."
+  },
+  "building.q1.address": {
+    "en": "1 Ngô Mây, Quy Nhơn",
+    "t": "1 Ngô Mây, Quy Nhơn"
+  },
+  "building.q1.exterior.alt": {
+    "en": "Render of two tall towers with wavy white balconies beside a beach and a wide public square.",
+    "t": "Rendu de deux hautes tours aux balcons blancs ondulés, près d’une plage et d’une grande place publique."
+  },
+  "building.q1.exterior.caption": {
+    "en": "The two towers beside Quy Nhơn beach and the square.",
+    "t": "Les deux tours à côté de la plage de Quy Nhơn et de la place."
+  },
+  "building.q1.interior.alt": {
+    "en": "Render of a living room with a sofa, a round dining table and a glass wall that looks to the sea.",
+    "t": "Rendu d’un séjour avec un canapé, une table ronde et une paroi vitrée donnant sur la mer."
+  },
+  "building.q1.interior.caption": {
+    "en": "A planned living room with a view of the sea.",
+    "t": "Un séjour en projet avec vue sur la mer."
+  },
+  "building.q1.look": {
+    "en": "How the two towers are planned to look",
+    "t": "L’aspect prévu des deux tours"
+  },
+  "building.q1.square.alt": {
+    "en": "Render of the same two towers from the landward side, with a round garden and the sea behind.",
+    "t": "Rendu des mêmes tours côté terre, avec un jardin rond et la mer derrière."
+  },
+  "building.q1.square.caption": {
+    "en": "The towers from above the road, with pools on the podium and on an upper floor.",
+    "t": "Les tours vues au-dessus de la route, avec des piscines sur le socle et à un étage élevé."
+  },
+  "building.q1.type": {
+    "en": "Hotel and tourist apartments",
+    "t": "Hôtel et appartements touristiques"
+  },
+  "building.status.building": {
+    "en": "Under construction",
+    "t": "En construction"
+  },
+  "building.status.completed": {
+    "en": "Completed",
+    "t": "Achevé"
+  },
+  "building.tms.about.1": {
+    "en": "A 42-floor beachfront tower at 28 Nguyễn Huệ, about 240 m from the city beach.",
+    "t": "Une tour de 42 étages en front de mer au 28 Nguyễn Huệ, à environ 240 m de la plage de la ville."
+  },
+  "building.tms.about.2": {
+    "en": "Floors 4 to 28 hold apartments. The five-star rooms on floors 29 to 41 are run as the Grand Hyams Hotel, and there is a sky bar at the top.",
+    "t": "Les étages 4 à 28 abritent des appartements. Les chambres cinq étoiles des étages 29 à 41 sont exploitées sous le nom de Grand Hyams Hotel, avec un bar panoramique au sommet."
+  },
+  "building.tms.about.3": {
+    "en": "Construction started in 2017, and the building has operated since 2022. Ownership certificates are still being issued.",
+    "t": "La construction a commencé en 2017 et le bâtiment est en service depuis 2022. Les certificats de propriété sont encore en cours de délivrance."
+  },
+  "building.tms.address": {
+    "en": "28 Nguyễn Huệ, Quy Nhơn",
+    "t": "28 Nguyễn Huệ, Quy Nhơn"
+  },
+  "building.tms.aerial.alt": {
+    "en": "Night aerial photo of Quy Nhơn. The TMS tower is lit red and stands behind the city beach, with a lagoon and hills beyond.",
+    "t": "Photo aérienne de nuit de Quy Nhơn. La tour TMS, éclairée en rouge, se dresse derrière la plage, avec une lagune et des collines au loin."
+  },
+  "building.tms.aerial.caption": {
+    "en": "The city at night, with the lit tower behind the beach.",
+    "t": "La ville de nuit, avec la tour éclairée derrière la plage."
+  },
+  "building.tms.look": {
+    "en": "The tower, seen from the sea",
+    "t": "La tour vue de la mer"
+  },
+  "building.tms.mark.beach": {
+    "en": "City beach",
+    "t": "Plage de la ville"
+  },
+  "building.tms.mark.lagoon": {
+    "en": "Lagoon",
+    "t": "Lagune"
+  },
+  "building.tms.mark.tower": {
+    "en": "TMS tower",
+    "t": "Tour TMS"
+  },
+  "building.tms.type": {
+    "en": "Hotel and tourist apartments",
+    "t": "Hôtel et appartements touristiques"
+  },
+  "building.tms.zone.homes": {
+    "en": "Apartments",
+    "t": "Appartements"
+  },
+  "building.tms.zone.hotel": {
+    "en": "Hotel",
+    "t": "Hôtel"
+  },
+  "building.triton.about.1": {
+    "en": "A planned 48-storey tower with four basement levels at 72B Tây Sơn, on a central main road.",
+    "t": "Une tour en projet de 48 étages avec quatre niveaux de sous-sol au 72B Tây Sơn, sur un grand axe central."
+  },
+  "building.triton.about.2": {
+    "en": "The project launched in 2025. The specification is not final yet, so details on this sheet can change.",
+    "t": "Le projet a été lancé en 2025. Le descriptif n’est pas définitif : les détails de cette fiche peuvent changer."
+  },
+  "building.triton.about.3": {
+    "en": "The building is under construction and is not handed over. We will add photos when we have them.",
+    "t": "Le bâtiment est en construction et n’est pas livré. Nous ajouterons des photos quand nous en aurons."
+  },
+  "building.triton.address": {
+    "en": "72B Tây Sơn, Quy Nhơn Nam",
+    "t": "72B Tây Sơn, Quy Nhơn Nam"
+  },
+  "building.triton.interior.alt": {
+    "en": "Computer-generated living room with marble panels, a curved sofa and tall windows.",
+    "t": "Séjour en images de synthèse avec panneaux de marbre, canapé courbe et hautes fenêtres."
+  },
+  "building.triton.interior.caption": {
+    "en": "It shows a mood, not a finished or planned apartment.",
+    "t": "Elle montre une ambiance, pas un appartement fini ni prévu."
+  },
+  "building.triton.look": {
+    "en": "One interior image so far",
+    "t": "Une seule image intérieure pour l’instant"
+  },
+  "building.viewer.close": {
+    "en": "Close",
+    "t": "Fermer"
+  },
+  "building.viewer.count": {
+    "en": "{n} of {total}",
+    "t": "{n} sur {total}"
+  },
+  "building.viewer.next": {
+    "en": "Next picture",
+    "t": "Image suivante"
+  },
+  "building.viewer.previous": {
+    "en": "Previous picture",
+    "t": "Image précédente"
+  },
+  "building.viewer.title": {
+    "en": "Pictures of {name}",
+    "t": "Images de {name}"
+  },
+  "building.vina2.about.1": {
+    "en": "A 20-floor riverside building in the Đê Đông area of Nhơn Bình.",
+    "t": "Un immeuble de 20 étages en bord de rivière dans le secteur Đê Đông de Nhơn Bình."
+  },
+  "building.vina2.about.2": {
+    "en": "It has a pool and a podium of shophouses. Homes range from studios to three bedrooms and look to the Hà Thanh river and the Thị Nại lagoon.",
+    "t": "Il compte une piscine et un socle commercial. Les logements, du studio aux trois chambres, donnent sur la rivière Hà Thanh et la lagune de Thị Nại."
+  },
+  "building.vina2.about.3": {
+    "en": "VINA2 built and developed the project. It was handed over from early 2024, and residents live there now.",
+    "t": "VINA2 a construit et développé le projet. La livraison a commencé début 2024 et des résidents y vivent."
+  },
+  "building.vina2.address": {
+    "en": "Đê Đông area, Nhơn Bình, Quy Nhơn",
+    "t": "Secteur Đê Đông, Nhơn Bình, Quy Nhơn"
+  },
+  "building.vina2.look": {
+    "en": "A rounded corner above the water",
+    "t": "Un angle arrondi au-dessus de l’eau"
+  },
+  "building.vina2.plan-floor.alt": {
+    "en": "Coloured plan of a triangular floor with homes around a central core with lifts.",
+    "t": "Plan en couleurs d’un étage triangulaire avec des logements autour d’un noyau central d’ascenseurs."
+  },
+  "building.vina2.plan-floor.caption": {
+    "en": "Floors 5 to 16. Blue marks a studio, pink a one-bedroom home and green a two-bedroom home.",
+    "t": "Étages 5 à 16. Le bleu indique un studio, le rose un logement d’une chambre, le vert de deux chambres."
+  },
+  "building.vina2.river.alt": {
+    "en": "Render of a white tower with a rounded corner and a patterned dark podium, above a line of trees and water.",
+    "t": "Rendu d’une tour blanche à l’angle arrondi sur un socle sombre à motifs, au-dessus d’une rangée d’arbres et de l’eau."
+  },
+  "building.vina2.river.caption": {
+    "en": "The tower from across the water.",
+    "t": "La tour vue depuis l’autre rive."
+  },
+  "building.vina2.street.alt": {
+    "en": "Render of the tower from the street, with people, trees and a pond. An agency logo lies over the picture.",
+    "t": "Rendu de la tour depuis la rue, avec des passants, des arbres et un bassin. Un logo d’agence recouvre l’image."
+  },
+  "building.vina2.street.caption": {
+    "en": "The tower from the street. The logo belongs to the agency that published the image.",
+    "t": "La tour depuis la rue. Le logo appartient à l’agence qui a publié l’image."
+  },
+  "building.vina2.type": {
+    "en": "Apartments, studio to 3 bedrooms",
+    "t": "Appartements, du studio aux 3 chambres"
+  },
+  "building.zone.range": {
+    "en": "{from} to {to}",
+    "t": "{from} à {to}"
+  },
+  "building.zoom": {
+    "en": "Zoom",
+    "t": "Zoom"
+  },
+  "building.zoom.in": {
+    "en": "Zoom in",
+    "t": "Agrandir"
+  },
+  "building.zoom.out": {
+    "en": "Zoom out",
+    "t": "Réduire"
+  },
+  "building.zoom.reset": {
+    "en": "Reset",
+    "t": "Réinitialiser"
+  },
   "contact.channel.general": {
     "en": "Email",
     "t": "E-mail"
@@ -154,10 +698,6 @@
   "footer.cabinet": {
     "en": "Cabinet",
     "t": "Mon espace"
-  },
-  "footer.calculator": {
-    "en": "Investment Calculator",
-    "t": "Simulateur d'investissement"
   },
   "footer.company": {
     "en": "Company",
@@ -247,9 +787,37 @@
     "en": "All rights reserved.",
     "t": "Tous droits réservés."
   },
-  "footer.tagline": {
-    "en": "Quy Nhon Fund",
-    "t": "Fonds de Quy Nhon"
+  "footer.stamp.asOf": {
+    "en": "Figures as of",
+    "t": "Chiffres au"
+  },
+  "footer.stamp.buildingSheet": {
+    "en": "Building sheet",
+    "t": "Fiche bâtiment"
+  },
+  "footer.stamp.drawing": {
+    "en": "Drawing",
+    "t": "Dessin"
+  },
+  "footer.stamp.notToScale": {
+    "en": "Not to scale",
+    "t": "Pas à l’échelle"
+  },
+  "footer.stamp.risk": {
+    "en": "Risk",
+    "t": "Risque"
+  },
+  "footer.stamp.riskText": {
+    "en": "You can lose money when you invest. The target IRR is a target, not a promise. Drawings and diagrams are illustrations.",
+    "t": "Vous pouvez perdre de l’argent en investissant. Le TRI cible est un objectif, pas une promesse. Les dessins et schémas sont des illustrations."
+  },
+  "footer.stamp.scale": {
+    "en": "Scale",
+    "t": "Échelle"
+  },
+  "footer.stamp.sitePlan": {
+    "en": "Site plan",
+    "t": "Plan de situation"
   },
   "footer.whitepaper": {
     "en": "Whitepaper",
@@ -463,229 +1031,413 @@
     "en": "Aligned upside",
     "t": "Intérêts alignés"
   },
-  "home.cabinetTour.caption": {
-    "en": "Screens from the live cabinet, demo data",
-    "t": "Écrans du cabinet en production, données de démonstration"
+  "home.figures.as_of": {
+    "en": "As of",
+    "t": "Au"
   },
-  "home.cabinetTour.cta": {
-    "en": "See your cabinet",
-    "t": "Voir votre cabinet"
+  "home.figures.closing": {
+    "en": "Fund closing",
+    "t": "Clôture du fonds"
   },
-  "home.cabinetTour.eyebrow": {
-    "en": "Inside the investor cabinet",
-    "t": "Dans le cabinet investisseur"
+  "home.figures.closing.note": {
+    "en": "The size at which the fund closes.",
+    "t": "La taille à laquelle le fonds ferme."
   },
-  "home.cabinetTour.intro": {
-    "en": "The cabinet is where the fund reports to you: what you hold, how it has been valued, where you stand on verification and what is in your wallet — funded in crypto today, with a fiat on-ramp to follow. These are its actual screens.",
-    "t": "Le cabinet est l'endroit où le fonds vous rend des comptes : ce que vous détenez, comment cela a été valorisé, où en est votre vérification et ce qu'il y a dans votre portefeuille — alimenté en crypto aujourd'hui, l'entrée en monnaie fiat suivra. Ce sont ses véritables écrans."
+  "home.figures.closing.spoken": {
+    "en": "{value} million US dollars",
+    "t": "{value} millions de dollars américains"
   },
-  "home.cabinetTour.shot.home": {
-    "en": "Cabinet home: portfolio value, NAV history with your own participation drawn on it, and recent activity (demo data)",
-    "t": "Accueil du cabinet : valeur du portefeuille, historique de VL avec votre propre participation et activité récente (données de démonstration)"
-  },
-  "home.cabinetTour.shot.invest": {
-    "en": "Invest: the product catalogue with your units, value and P&L per fund (demo data)",
-    "t": "Investir : le catalogue de produits avec vos unités, leur valeur et le P&L par fonds (données de démonstration)"
-  },
-  "home.cabinetTour.shot.profile": {
-    "en": "Profile: verified identity, account standing and the devices signed in (demo data)",
-    "t": "Profil : identité vérifiée, état du compte et appareils connectés (données de démonstration)"
-  },
-  "home.cabinetTour.step.follow": {
-    "en": "Follow NAV, reports and payouts in the cabinet",
-    "t": "Suivez la VNI, les rapports et les versements dans le cabinet"
-  },
-  "home.cabinetTour.step.subscribe": {
-    "en": "Subscribe to allocation units at the posted NAV",
-    "t": "Souscrivez des unités d'allocation à la VNI publiée"
-  },
-  "home.cabinetTour.step.verify": {
-    "en": "Sign in with Google and verify your identity",
-    "t": "Connectez-vous avec Google et vérifiez votre identité"
-  },
-  "home.cabinetTour.title": {
-    "en": "Your investment, *in full view*",
-    "t": "Votre investissement, *en pleine vue*"
-  },
-  "home.fieldNotes.all": {
-    "en": "All field notes",
-    "t": "Toutes les notes de terrain"
-  },
-  "home.fieldNotes.eyebrow": {
-    "en": "From the ground",
-    "t": "Depuis le terrain"
-  },
-  "home.fieldNotes.intro": {
-    "en": "Research explains the thesis. Field notes show you the place — our people on the ground, filming the districts we underwrite, the roads being built, and what daily life actually costs.",
-    "t": "La recherche explique la thèse. Les notes de terrain montrent le lieu — nos équipes sur place filment les quartiers que nous analysons, les routes en construction et ce que coûte vraiment la vie quotidienne."
-  },
-  "home.fieldNotes.latest": {
-    "en": "Latest dispatch",
-    "t": "Dernier reportage"
-  },
-  "home.fieldNotes.more": {
-    "en": "More from the field",
-    "t": "Plus depuis le terrain"
-  },
-  "home.fieldNotes.previous": {
-    "en": "Previous",
-    "t": "Précédent"
-  },
-  "home.fieldNotes.title": {
-    "en": "Field Notes from *Quy Nhơn*",
-    "t": "Notes de terrain depuis *Quy Nhơn*"
-  },
-  "home.hero.b.aum": {
-    "en": "AUM Under Advisory",
-    "t": "Encours sous conseil"
-  },
-  "home.hero.b.coastline": {
-    "en": "Coastline",
-    "t": "Littoral"
-  },
-  "home.hero.b.copy": {
-    "en": "EV Investment bridges the gap between premium coastal real estate development and sophisticated investors. Experience high-yield real estate assets in Vietnam's fastest-growing coastal hub.",
-    "t": "EV Investment fait le lien entre le développement immobilier côtier haut de gamme et les investisseurs avertis. Accédez à des actifs à haut rendement dans le pôle côtier le plus dynamique du Vietnam."
-  },
-  "home.hero.b.eyebrow": {
-    "en": "Institutional Real Estate • Quy Nhon",
-    "t": "Immobilier institutionnel • Quy Nhon"
-  },
-  "home.hero.b.headline": {
-    "en": "Invest in *Quy Nhon*\nThrough Institutional Vision.",
-    "t": "Investir à *Quy Nhon*\navec une vision institutionnelle."
-  },
-  "home.hero.b.photoAlt": {
-    "en": "Quy Nhon coastal development",
-    "t": "Développement côtier à Quy Nhon"
-  },
-  "home.hero.copy.edge": {
-    "en": "our visarun branch lets us keep a pulse on regional trends in foreign purchases.",
-    "t": "notre activité de visa-run nous permet de suivre en direct les tendances régionales des achats étrangers."
-  },
-  "home.hero.copy.edgeLabel": {
-    "en": "Edge",
-    "t": "Notre avantage"
-  },
-  "home.hero.copy.line1": {
-    "en": "Invest in Emergent Markets through Vietnam.",
-    "t": "Investissez dans les marchés émergents via le Vietnam."
-  },
-  "home.hero.copy.line2": {
-    "en": "See why and how to invest directly. China+1 narrative ensures consistently increasing FDI inflows.",
-    "t": "Découvrez pourquoi et comment investir directement. La dynamique Chine+1 garantit des flux d'IDE en hausse constante."
-  },
-  "home.hero.cta.explore": {
-    "en": "Explore Assets",
-    "t": "Explorer les actifs"
-  },
-  "home.hero.cta.start": {
-    "en": "Start investing",
-    "t": "Commencer à investir"
-  },
-  "home.hero.cta.whitepaper": {
-    "en": "Whitepaper",
-    "t": "Livre blanc"
-  },
-  "home.hero.headline.a": {
-    "en": "Invest in *China+1*\nThrough *Vietnam*",
-    "t": "Investir dans la stratégie *Chine+1*\nvia le *Vietnam*"
-  },
-  "home.hero.headline.b": {
-    "en": "Invest in *Vietnam*\nThrough Institutional Vision.",
-    "t": "Investir au *Vietnam*\navec une vision institutionnelle."
-  },
-  "home.hero.scrollHint": {
-    "en": "Follow the money",
-    "t": "Suivez l'argent"
-  },
-  "home.hero.stat.asOf": {
-    "en": "Figures as of {date}",
-    "t": "Chiffres au {date}"
-  },
-  "home.hero.stat.aumCap": {
-    "en": "Closing at",
-    "t": "Clôture à"
-  },
-  "home.hero.stat.currentCity": {
-    "en": "Highest EV City",
-    "t": "Ville au EV le plus élevé"
-  },
-  "home.hero.stat.specialization": {
-    "en": "Specialization",
-    "t": "Spécialisation"
-  },
-  "home.hero.stat.specializationValue": {
-    "en": "Rentals",
-    "t": "Location"
-  },
-  "home.hero.stat.targetIrr": {
+  "home.figures.irr": {
     "en": "Target IRR",
     "t": "TRI cible"
   },
-  "home.partners.eyebrow": {
-    "en": "What your money runs on",
-    "t": "Ce sur quoi tourne votre argent"
+  "home.figures.irr.note": {
+    "en": "IRR is a yearly rate of return that counts when money goes in and when it comes out. This is a target, not a promise.",
+    "t": "Le TRI est un taux de rendement annuel qui tient compte des dates d’entrée et de sortie de l’argent. C’est un objectif, pas une promesse."
   },
-  "home.partners.github": {
-    "en": "See the code on GitHub",
-    "t": "Voir le code sur GitHub"
+  "home.figures.irr.spoken": {
+    "en": "{value} percent or more",
+    "t": "{value} pour cent ou plus"
   },
-  "home.partners.intro": {
-    "en": "Custody by Turnkey, identity verification by Didit, Google sign-in, every balance on a TigerBeetle ledger, errors and product analytics through Sentry and PostHog. Our client-facing products — the investor cabinet and this site — are developed in the open on GitHub.",
-    "t": "Conservation par Turnkey, vérification d’identité par Didit, connexion Google, chaque solde dans un grand livre TigerBeetle, erreurs et analyse produit via Sentry et PostHog. Nos produits destinés aux clients — l’espace investisseur et ce site — sont développés ouvertement sur GitHub."
+  "home.figures.location": {
+    "en": "Location",
+    "t": "Lieu"
   },
-  "home.partners.title": {
-    "en": "The stack behind *the numbers*",
-    "t": "L'infrastructure derrière *les chiffres*"
+  "home.figures.location.value": {
+    "en": "Quy Nhon, Vietnam",
+    "t": "Quy Nhon, Vietnam"
   },
-  "home.research.department": {
-    "en": "EV Research Department",
-    "t": "Département recherche d'EV"
+  "home.figures.property": {
+    "en": "Property",
+    "t": "Immobilier"
   },
-  "home.research.download": {
-    "en": "Download",
-    "t": "Télécharger"
+  "home.figures.property.value": {
+    "en": "Coastal rental",
+    "t": "Locatif côtier"
   },
-  "home.research.downloadFull": {
-    "en": "Download Full Report",
-    "t": "Télécharger le rapport complet"
+  "home.figures.title": {
+    "en": "Two figures to start from",
+    "t": "Deux chiffres pour commencer"
   },
-  "home.research.eyebrow": {
-    "en": "Academic Rigor",
-    "t": "Rigueur académique"
+  "home.how.dot": {
+    "en": "Show step {step} of 3",
+    "t": "Afficher l’étape {step} sur 3"
   },
-  "home.research.intro": {
-    "en": "We believe in deep macroeconomic analysis. Our research team produces exhaustive monthly reports on Vietnam’s economic landscape, urbanization trends, and Quy Nhon’s real estate cycles.",
-    "t": "Nous croyons à l'analyse macroéconomique approfondie. Notre équipe de recherche publie chaque mois des rapports exhaustifs sur l'économie vietnamienne, les tendances d'urbanisation et les cycles immobiliers de Quy Nhon."
+  "home.how.hint": {
+    "en": "Hover or tap the drawings",
+    "t": "Survolez ou touchez les dessins"
   },
-  "home.research.leadAuthor": {
-    "en": "Lead Author: Dr. Nguyen An, Chief Economist",
-    "t": "Auteur principal : Dr Nguyen An, chef économiste"
+  "home.how.id.check": {
+    "en": "Identity check: the fund must know who its investors are.",
+    "t": "Vérification d’identité : le fonds doit savoir qui sont ses investisseurs."
   },
-  "home.research.read": {
-    "en": "Read",
-    "t": "Lire"
+  "home.how.id.key": {
+    "en": "Sign-in key: a passkey stays on your device. No password to type.",
+    "t": "Clé de connexion : la passkey reste sur votre appareil. Aucun mot de passe à saisir."
   },
-  "home.research.readAria": {
-    "en": "Read full report: {title}",
-    "t": "Lire le rapport complet : {title}"
+  "home.how.id.label": {
+    "en": "Drawing of an identity card and a key. Use the arrow keys to explore its parts.",
+    "t": "Dessin d’une carte d’identité et d’une clé. Utilisez les flèches pour explorer ses parties."
   },
-  "home.research.readFull": {
-    "en": "Read Full Report",
-    "t": "Lire le rapport complet"
+  "home.how.id.ready": {
+    "en": "Ready: after the check, you can add funds and buy units.",
+    "t": "Prêt : après la vérification, vous pouvez ajouter des fonds et acheter des parts."
   },
-  "home.research.title": {
-    "en": "Data-Driven *Research & Insights*",
-    "t": "*Recherche et analyses* fondées sur les données"
+  "home.how.id.rest": {
+    "en": "Use email, a passkey, Google or GitHub, then confirm who you are.",
+    "t": "Utilisez un e-mail, une passkey, Google ou GitHub, puis confirmez votre identité."
   },
-  "home.team.placeholder.hiring.sub": {
-    "en": "Investment Analyst",
-    "t": "Analyste en investissement"
+  "home.how.id.title": {
+    "en": "Sign in and confirm who you are",
+    "t": "Connectez-vous et confirmez votre identité"
   },
-  "home.team.placeholder.ir.sub": {
-    "en": "Investor Relations (IR)",
-    "t": "Relations investisseurs (IR)"
+  "home.how.nav.axis": {
+    "en": "NAV",
+    "t": "NAV"
+  },
+  "home.how.nav.label": {
+    "en": "Drawing of a line over time. Left and right arrows move the pen, up and down explore the parts.",
+    "t": "Dessin d’une courbe dans le temps. Les flèches gauche et droite déplacent la plume, haut et bas explorent les parties."
+  },
+  "home.how.nav.line": {
+    "en": "NAV line: the value of one unit over time.",
+    "t": "Courbe de NAV : la valeur d’une part dans le temps."
+  },
+  "home.how.nav.payout": {
+    "en": "Payout: cash that the fund pays to unit holders.",
+    "t": "Distribution : l’argent que le fonds verse aux porteurs de parts."
+  },
+  "home.how.nav.payout_label": {
+    "en": "Payout",
+    "t": "Versement"
+  },
+  "home.how.nav.report": {
+    "en": "Report: the fund’s periodic statement.",
+    "t": "Rapport : le relevé périodique du fonds."
+  },
+  "home.how.nav.report_label": {
+    "en": "Report",
+    "t": "Rapport"
+  },
+  "home.how.nav.rest": {
+    "en": "Follow your units’ value, the fund’s reports and your payouts.",
+    "t": "Suivez la valeur de vos parts, les rapports du fonds et vos versements."
+  },
+  "home.how.nav.title": {
+    "en": "Follow NAV, reports and payouts",
+    "t": "Suivez la NAV, les rapports et les versements"
+  },
+  "home.how.schematic": {
+    "en": "Diagrams are schematic and show no real values.",
+    "t": "Les schémas sont simplifiés et ne montrent aucune valeur réelle."
+  },
+  "home.how.title": {
+    "en": "From sign-in to your first report",
+    "t": "De la connexion à votre premier rapport"
+  },
+  "home.how.units.label": {
+    "en": "Drawing of a floor divided into 28 units. Left and right arrows change the number of units, up and down explore the parts.",
+    "t": "Dessin d’un étage divisé en 28 parts. Les flèches gauche et droite changent le nombre de parts, haut et bas explorent les éléments."
+  },
+  "home.how.units.nav": {
+    "en": "Posted NAV: the fund’s price for one unit on a posting date.",
+    "t": "NAV publiée : le prix d’une part du fonds à une date de publication."
+  },
+  "home.how.units.nav_label": {
+    "en": "Posted NAV",
+    "t": "NAV publiée"
+  },
+  "home.how.units.rest": {
+    "en": "Add funds in crypto, then buy units at the posted NAV.",
+    "t": "Ajoutez des fonds en crypto, puis achetez des parts à la NAV publiée."
+  },
+  "home.how.units.said": {
+    "en": "{count, plural, one {# unit} other {# units}}",
+    "t": "{count, plural, one {# part} many {# parts} other {# parts}}"
+  },
+  "home.how.units.sub": {
+    "en": "Subscription: your cash is held, then the fund issues units to you.",
+    "t": "Souscription : vos fonds sont bloqués, puis le fonds vous émet des parts."
+  },
+  "home.how.units.tag": {
+    "en": "Units",
+    "t": "Parts"
+  },
+  "home.how.units.title": {
+    "en": "Add funds and buy units",
+    "t": "Ajoutez des fonds et achetez des parts"
+  },
+  "home.how.units.unit": {
+    "en": "Unit: a share of the fund, not an apartment.",
+    "t": "Part : une fraction du fonds, pas un appartement."
+  },
+  "home.survey.buildings.floorsUnit": {
+    "en": "floors",
+    "t": "étages"
+  },
+  "home.survey.buildings.floorsUnknown": {
+    "en": "Floors to be confirmed",
+    "t": "Nombre d’étages à confirmer"
+  },
+  "home.survey.buildings.list": {
+    "en": "Select a building",
+    "t": "Choisir un bâtiment"
+  },
+  "home.survey.buildings.tbcShort": {
+    "en": "TBC",
+    "t": "n. c."
+  },
+  "home.survey.buildings.title": {
+    "en": "Seven buildings in the pipeline",
+    "t": "Sept bâtiments en projet"
+  },
+  "home.survey.card.degrees": {
+    "en": "{n} degrees",
+    "t": "{n} degrés"
+  },
+  "home.survey.card.details": {
+    "en": "Building details",
+    "t": "Détails du bâtiment"
+  },
+  "home.survey.card.developer": {
+    "en": "Developer",
+    "t": "Promoteur"
+  },
+  "home.survey.card.drag": {
+    "en": "Drag to turn",
+    "t": "Glissez pour tourner"
+  },
+  "home.survey.card.elevation": {
+    "en": "Front elevation of {name}, schematic",
+    "t": "Façade de {name}, schéma"
+  },
+  "home.survey.card.floors": {
+    "en": "Floors",
+    "t": "Étages"
+  },
+  "home.survey.card.label": {
+    "en": "Selected building",
+    "t": "Bâtiment sélectionné"
+  },
+  "home.survey.card.next": {
+    "en": "Next building",
+    "t": "Bâtiment suivant"
+  },
+  "home.survey.card.open": {
+    "en": "Open building sheet",
+    "t": "Ouvrir la fiche du bâtiment"
+  },
+  "home.survey.card.openShort": {
+    "en": "Open sheet",
+    "t": "Ouvrir la fiche"
+  },
+  "home.survey.card.previous": {
+    "en": "Previous building",
+    "t": "Bâtiment précédent"
+  },
+  "home.survey.card.reset": {
+    "en": "Reset",
+    "t": "Réinitialiser"
+  },
+  "home.survey.card.tbc": {
+    "en": "To be confirmed",
+    "t": "À confirmer"
+  },
+  "home.survey.card.turn": {
+    "en": "Turn the drawing",
+    "t": "Tourner le dessin"
+  },
+  "home.survey.card.type": {
+    "en": "Type",
+    "t": "Type"
+  },
+  "home.survey.close.text": {
+    "en": "Sign in and complete the identity check to begin.",
+    "t": "Connectez-vous et terminez la vérification d’identité pour commencer."
+  },
+  "home.survey.close.title": {
+    "en": "See the posted NAV in your own cabinet.",
+    "t": "Consultez la NAV publiée dans votre espace."
+  },
+  "home.survey.cta": {
+    "en": "Open the cabinet",
+    "t": "Ouvrir mon espace"
+  },
+  "home.survey.drawing.crown": {
+    "en": "{floors}, {status}",
+    "t": "{floors}, {status}"
+  },
+  "home.survey.drawing.floors": {
+    "en": "{n} floors",
+    "t": "{n} étages"
+  },
+  "home.survey.drawing.label": {
+    "en": "Line drawing of the Quy Nhon seafront with seven buildings, a few houses, palms, hills and the sea. As you scroll, one tower rises floor by floor, one floor opens into units, and three units turn green.",
+    "t": "Dessin au trait du front de mer de Quy Nhon avec sept bâtiments, quelques maisons, des palmiers, des collines et la mer. Au défilement, une tour s’élève étage par étage, un étage s’ouvre en parts et trois parts deviennent vertes."
+  },
+  "home.survey.drawing.level": {
+    "en": "Level {n}",
+    "t": "Niveau {n}"
+  },
+  "home.survey.drawing.select": {
+    "en": "Select {name}",
+    "t": "Sélectionner {name}"
+  },
+  "home.survey.drawing.yourUnits": {
+    "en": "Your units",
+    "t": "Vos parts"
+  },
+  "home.survey.hero.lead": {
+    "en": "EV Estate is a fund that buys rental property on the coast of Quy Nhon, Vietnam. You buy units in the fund, then follow their value, reports and payouts online.",
+    "t": "EV Estate est un fonds qui achète de l’immobilier locatif sur la côte de Quy Nhon, au Vietnam. Vous achetez des parts du fonds, puis suivez en ligne leur valeur, les rapports et les versements."
+  },
+  "home.survey.hero.note": {
+    "en": "Illustration, simplified and not to scale",
+    "t": "Illustration simplifiée, pas à l’échelle"
+  },
+  "home.survey.hero.title": {
+    "en": "Coastal buildings, divided into units you can hold.",
+    "t": "Des immeubles côtiers, divisés en parts que vous pouvez détenir."
+  },
+  "home.survey.status.completed": {
+    "en": "Completed",
+    "t": "Achevé"
+  },
+  "home.survey.status.underConstruction": {
+    "en": "Under construction",
+    "t": "En construction"
+  },
+  "home.survey.story.buildingText": {
+    "en": "The fund buys coastal rental property in Quy Nhon. Here is {name}, a {floors}-floor tower in the pipeline.",
+    "t": "Le fonds achète de l’immobilier locatif côtier à Quy Nhon. Voici {name}, une tour de {floors} étages en projet."
+  },
+  "home.survey.story.buildingTextPlain": {
+    "en": "The fund buys coastal rental property in Quy Nhon.",
+    "t": "Le fonds achète de l’immobilier locatif côtier à Quy Nhon."
+  },
+  "home.survey.story.buildingTitle": {
+    "en": "Start with a building.",
+    "t": "Commencez par un immeuble."
+  },
+  "home.survey.story.label": {
+    "en": "How a building becomes units",
+    "t": "Comment un immeuble devient des parts"
+  },
+  "home.survey.story.unitsText": {
+    "en": "The fund issues allocation units. Each unit has a posted price, called NAV: the net asset value of one unit.",
+    "t": "Le fonds émet des parts. Chaque part a un prix publié, appelé NAV : la valeur liquidative d’une part."
+  },
+  "home.survey.story.unitsTitle": {
+    "en": "Divide it into units.",
+    "t": "Divisez-le en parts."
+  },
+  "home.survey.story.yoursText": {
+    "en": "You buy units at the posted NAV. You hold units in the fund, not a specific apartment. The green ones show one investor’s holding.",
+    "t": "Vous achetez des parts à la NAV publiée. Vous détenez des parts du fonds, pas un appartement précis. Les parts vertes montrent la position d’un investisseur."
+  },
+  "home.survey.story.yoursTitle": {
+    "en": "Some of them are yours.",
+    "t": "Certaines sont à vous."
+  },
+  "home.survey.whitepaperLink": {
+    "en": "Read the whitepaper",
+    "t": "Lire le livre blanc"
+  },
+  "home.whitepaper.body": {
+    "en": "The whitepaper asks what made Singapore and similar economies grow, tests countries on the same factors, and explains the case for Quy Nhon.",
+    "t": "Le livre blanc examine ce qui a fait croître Singapour et des économies comparables, teste des pays sur les mêmes facteurs et explique le choix de Quy Nhon."
+  },
+  "home.whitepaper.book.against": {
+    "en": "Quy Nhon against Da Nang-then",
+    "t": "Quy Nhon face à Da Nang d’alors"
+  },
+  "home.whitepaper.book.composite": {
+    "en": "Composite construction and scope",
+    "t": "Construction composite et périmètre"
+  },
+  "home.whitepaper.book.contents": {
+    "en": "Contents",
+    "t": "Sommaire"
+  },
+  "home.whitepaper.book.contrarian": {
+    "en": "Contrarian validation and conclusion",
+    "t": "Validation contradictoire et conclusion"
+  },
+  "home.whitepaper.book.factors": {
+    "en": "Predictive factors",
+    "t": "Facteurs prédictifs"
+  },
+  "home.whitepaper.book.field": {
+    "en": "The candidate field",
+    "t": "Le champ des candidats"
+  },
+  "home.whitepaper.book.gate": {
+    "en": "Vietnam clears every gate",
+    "t": "Le Vietnam passe tous les filtres"
+  },
+  "home.whitepaper.book.label": {
+    "en": "The report, a drawing: Macro Opportunity of the Decade. Open or close it.",
+    "t": "Le rapport, un dessin : Macro Opportunity of the Decade. Ouvrir ou fermer."
+  },
+  "home.whitepaper.book.portfolio": {
+    "en": "Portfolio construction",
+    "t": "Construction du portefeuille"
+  },
+  "home.whitepaper.book.subtitle": {
+    "en": "EV Investment whitepaper",
+    "t": "Livre blanc EV Investment"
+  },
+  "home.whitepaper.book.test": {
+    "en": "The empirical test",
+    "t": "Le test empirique"
+  },
+  "home.whitepaper.book.thesis": {
+    "en": "Thesis and approach",
+    "t": "Thèse et approche"
+  },
+  "home.whitepaper.book.title": {
+    "en": "Macro Opportunity of the Decade",
+    "t": "L’opportunité macro de la décennie"
+  },
+  "home.whitepaper.book.validated": {
+    "en": "From candidates to validated factors",
+    "t": "Des candidats aux facteurs validés"
+  },
+  "home.whitepaper.book.verdict": {
+    "en": "The verdict",
+    "t": "Le verdict"
+  },
+  "home.whitepaper.pdf": {
+    "en": "PDF",
+    "t": "PDF"
+  },
+  "home.whitepaper.read": {
+    "en": "Read the whitepaper",
+    "t": "Lire le livre blanc"
+  },
+  "home.whitepaper.title": {
+    "en": "Read why the fund looks at Vietnam",
+    "t": "Pourquoi le fonds regarde le Vietnam"
   },
   "legal.contactUs": {
     "en": "Contact us",
@@ -851,6 +1603,10 @@
     "en": "Identity verification",
     "t": "Vérification d’identité"
   },
+  "meta.building.description": {
+    "en": "{name} in Quy Nhơn: pictures and facts about a building in the EV Estate pipeline.",
+    "t": "{name} à Quy Nhơn : images et informations sur un bâtiment en projet d’EV Estate."
+  },
   "meta.contact.description": {
     "en": "Get in touch with EV Investment — hiring, investment, and our coastal developments in Quy Nhơn, Vietnam.",
     "t": "Contactez EV Investment — recrutement, investissement et nos projets côtiers à Quy Nhơn, Vietnam."
@@ -935,9 +1691,17 @@
     "en": "Whitepaper",
     "t": "Livre blanc"
   },
+  "nav.buildings": {
+    "en": "Buildings",
+    "t": "Bâtiments"
+  },
   "nav.contact": {
     "en": "Contact",
     "t": "Contact"
+  },
+  "nav.figures": {
+    "en": "Figures",
+    "t": "Chiffres"
   },
   "nav.hiring": {
     "en": "Hiring",
@@ -947,17 +1711,13 @@
     "en": "Home",
     "t": "Accueil"
   },
-  "nav.portfolio": {
-    "en": "Portfolio",
-    "t": "Portefeuille"
+  "nav.how": {
+    "en": "How it works",
+    "t": "Fonctionnement"
   },
   "nav.publications": {
     "en": "Publications",
     "t": "Publications"
-  },
-  "nav.research": {
-    "en": "Research",
-    "t": "Recherche"
   },
   "nav.team": {
     "en": "Team",

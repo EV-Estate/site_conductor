@@ -1,0 +1,105 @@
+/*
+ * The header bar and the footer's tide. The bar is dark by default and turns
+ * into a wash of paper on the survey routes (`light`, header-shell.tsx).
+ */
+@layer components {
+  /* An anchor on a sheet page stops below the header. Lenis reads this too. */
+  html:has(.survey, .bld) {
+    scroll-padding-top: 4rem;
+  }
+
+  @media (min-width: 900px) {
+    html:has(.survey, .bld) {
+      scroll-padding-top: 4.5rem;
+    }
+  }
+
+  .hdr-bar {
+    position: relative;
+    isolation: isolate;
+    padding-block: 1rem;
+    border-bottom: 1px solid transparent;
+    transition:
+      translate 300ms ease-out,
+      background-color 300ms,
+      border-color 300ms;
+  }
+
+  /* `:focus-visible`, not `:focus-within`: a clicked link keeps focus and would
+     pin the bar, while a keyboard reader still gets it back. */
+  [data-away] .hdr-bar:not(:has(:focus-visible)) {
+    translate: 0 -130%;
+  }
+
+  header:not(.light)[data-scrolled] .hdr-bar {
+    background: color-mix(in srgb, var(--background) 90%, transparent);
+    border-color: color-mix(in srgb, var(--ink) 10%, transparent);
+    backdrop-filter: blur(12px);
+  }
+
+  header.light .hdr-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -1.75rem;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(var(--muted) 62%, transparent);
+  }
+
+  header.light[data-on-sheet] .hdr-bar::before {
+    background: linear-gradient(var(--background) 62%, transparent);
+  }
+
+  .tide {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% - 1px);
+    height: 34px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .tide svg {
+    display: block;
+    width: 200%;
+    max-width: none;
+    height: 100%;
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 1.2;
+  }
+
+  .tide path {
+    vector-effect: non-scaling-stroke;
+    animation: tide 26s linear infinite;
+  }
+
+  .tide .crest {
+    stroke: var(--ink);
+    animation-duration: 19s;
+    animation-direction: reverse;
+  }
+
+  .tide .water {
+    fill: var(--ink);
+    stroke: none;
+    animation-duration: 34s;
+  }
+
+  @keyframes tide {
+    to {
+      transform: translateX(-480px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hdr-bar {
+      transition: none;
+    }
+
+    .tide path {
+      animation: none;
+    }
+  }
+}

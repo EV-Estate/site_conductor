@@ -51,16 +51,36 @@ npm run redirects:check      # /en/* collapse and the English rewrite
 > The site calls only its own backend (vacancies / applications / contact / newsletter)
 > through the generated client in `shared/api` — there is no hub API client here.
 
+### Behaviour tests
+
+`tests/behaviour/*.behaviour.ts` assert what a reader can do, not pixels: the
+header, the sheets, the building pages, keyboard use, a phone width, reduced
+motion and a browser without WebGL. They run on any OS against a local
+production build, with the network cut off.
+
+```sh
+npx next build            # the suite starts `next start` on this build
+npm run test:behaviour
+```
+
+`BEHAVIOUR_PORT` sets the port (default 4517). `CHROMIUM_PATH` names a Chromium
+to use when Playwright's own is not installed. `CHROMIUM_ARGS` adds browser
+flags; on macOS `'--use-angle=metal --enable-gpu'` draws the scene on the GPU and
+is much faster. CI does not run this suite.
+
 ### Visual regression
 
-`tests/sections.spec.ts` screenshots each home-page section (desktop and
-mobile, plus the open mobile drawer), checks the first-viewport cabinet CTA and
-the Russian portfolio. Baselines live in `tests/__screenshots__/`.
+`tests/sections.spec.ts` has one screenshot per screen: the header, the sections
+of the home page and the footer (desktop, and most of them on a phone), the
+poster without WebGL, the open mobile drawer and three building pages. It also
+checks that the hero's cabinet button is in the first viewport. It runs under
+reduced motion with the 3D drawing hidden, because the drawing's pixels depend on
+the GPU. Baselines live in `tests/__screenshots__/`.
 
 ```sh
 nix run .#visual                    # the suite against the baselines (`nix run .#test` runs every check)
 nix run .#accept-test               # re-capture every baseline
-nix run .#accept-test -- hero team  # re-capture only tests whose title matches a name
+nix run .#accept-test -- hero how   # re-capture only tests whose title matches a name
 ```
 
 Linux only. The flake pins nixpkgs' Chromium, and a macOS render does not match
@@ -80,9 +100,6 @@ gh run download <run-id> -R EV-Fund/landing -n visual-snapshots -D frontend/test
 git add frontend/tests/__screenshots__
 git commit -m 'test(visual): refresh baselines (run <run-id>)'
 ```
-
-The analytics tile is a stub in every test (`TILE` in `tests/sections.spec.ts`):
-the suite needs no other repo's server.
 
 ## Environment
 

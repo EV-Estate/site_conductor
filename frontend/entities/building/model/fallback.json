@@ -1,0 +1,315 @@
+{
+  "buildings": [
+    {
+      "slug": "tms",
+      "name": "TMS Luxury Hotel & Residence",
+      "developer": "TMS Group",
+      "address": "28 Nguyễn Huệ, Quy Nhơn",
+      "floors": 42,
+      "building_type": "Hotel and tourist apartments",
+      "construction": "completed",
+      "description": [
+        "A 42-floor beachfront tower at 28 Nguyễn Huệ, about 240 m from the city beach.",
+        "Floors 4 to 28 hold apartments. The five-star rooms on floors 29 to 41 are run as the Grand Hyams Hotel, and there is a sky bar at the top.",
+        "Construction started in 2017, and the building has operated since 2022. Ownership certificates are still being issued."
+      ],
+      "as_of": "2026-06-23",
+      "images": [
+        {
+          "id": "aerial",
+          "src": "/mfe/analytics/seed/tms/building.jpg",
+          "kind": "photo",
+          "medium": "photo",
+          "alt": "Night aerial photo of Quy Nhơn. The TMS tower is lit red and stands behind the city beach, with a lagoon and hills beyond.",
+          "caption": "The city at night, with the lit tower behind the beach.",
+          "credit": "Image: developer’s materials",
+          "width": 1024,
+          "height": 720,
+          "cover": true
+        }
+      ]
+    },
+    {
+      "slug": "q1",
+      "name": "Q1 Tower",
+      "developer": "Phát Đạt",
+      "address": "1 Ngô Mây, Quy Nhơn",
+      "floors": null,
+      "building_type": "Hotel and tourist apartments",
+      "construction": "under_construction",
+      "description": [
+        "A beachfront building at 1 Ngô Mây, also marketed as Cadia Quy Nhơn. It faces Quy Nhơn beach and Nguyễn Tất Thành square.",
+        "The plot covers 5,246 m². The plan combines tourism apartments and a hotel to a five-star standard, operated to the Wyndham standard, with smart-home systems.",
+        "Construction started in June 2022. The building is not handed over yet, and the number of floors is to be confirmed."
+      ],
+      "as_of": "2026-06-20",
+      "images": [
+        {
+          "id": "exterior",
+          "src": "/mfe/analytics/seed/q1_tower/building.jpg",
+          "kind": "render",
+          "medium": "render",
+          "alt": "Render of two tall towers with wavy white balconies beside a beach and a wide public square.",
+          "caption": "The two towers beside Quy Nhơn beach and the square.",
+          "credit": "Image: developer’s materials",
+          "width": 2560,
+          "height": 1574,
+          "cover": true
+        },
+        {
+          "id": "square",
+          "src": "/mfe/analytics/seed/q1_tower/render.jpg",
+          "kind": "render",
+          "medium": "render",
+          "alt": "Render of the same two towers from the landward side, with a round garden and the sea behind.",
+          "caption": "The towers from above the road, with pools on the podium and on an upper floor.",
+          "credit": "Image: developer’s materials",
+          "width": 1535,
+          "height": 1024,
+          "cover": false
+        },
+        {
+          "id": "interior",
+          "src": "/mfe/analytics/seed/q1_tower/livingroom.jpg",
+          "kind": "interior",
+          "medium": "render",
+          "alt": "Render of a living room with a sofa, a round dining table and a glass wall that looks to the sea.",
+          "caption": "A planned living room with a view of the sea.",
+          "credit": "Image: developer’s materials",
+          "width": 1200,
+          "height": 675,
+          "cover": false
+        }
+      ]
+    },
+    {
+      "slug": "melody",
+      "name": "Quy Nhơn Melody",
+      "developer": "Hưng Thịnh",
+      "address": "An Dương Vương and Chương Dương streets, Quy Nhơn",
+      "floors": 35,
+      "building_type": "Apartments and shops",
+      "construction": "completed",
+      "description": [
+        "Two 35-floor towers on the An Dương Vương and Chương Dương beachfront. They are named Tropical and Flamenco.",
+        "The buildings follow a four-star standard for seafront tourism apartments, with shops at street level.",
+        "The structure reached its full height in 2021. The project was completed in December 2023 and handed over in early 2024."
+      ],
+      "as_of": "2026-06-20",
+      "images": [
+        {
+          "id": "exterior",
+          "src": "/mfe/analytics/seed/melody/building.jpg",
+          "kind": "render",
+          "medium": "render",
+          "alt": "Aerial render of two towers, marked Tropical and Flamenco and shown with a gold glow, near a long beach.",
+          "caption": "The gold glow and the tower names are part of the developer’s image.",
+          "credit": "Image: developer’s materials",
+          "width": 1900,
+          "height": 1476,
+          "cover": true
+        }
+      ]
+    },
+    {
+      "slug": "triton",
+      "name": "Triton Sky Residence",
+      "developer": "Arita",
+      "address": "72B Tây Sơn, Quy Nhơn Nam",
+      "floors": 48,
+      "building_type": null,
+      "construction": "under_construction",
+      "description": [
+        "A planned 48-storey tower with four basement levels at 72B Tây Sơn, on a central main road.",
+        "The project launched in 2025. The specification is not final yet, so details on this sheet can change.",
+        "The building is under construction and is not handed over. We will add photos when we have them."
+      ],
+      "as_of": "2026-06-20",
+      "images": [
+        {
+          "id": "interior",
+          "src": "/mfe/analytics/seed/triton/building.jpg",
+          "kind": "interior",
+          "medium": "ai",
+          "alt": "Computer-generated living room with marble panels, a curved sofa and tall windows.",
+          "caption": "It shows a mood, not a finished or planned apartment.",
+          "credit": "Image: project marketing material, with the mark of an AI image tool",
+          "width": 1024,
+          "height": 695,
+          "cover": false
+        }
+      ]
+    },
+    {
+      "slug": "calla",
+      "name": "The Calla",
+      "developer": "Armo",
+      "address": "Vũng Chua green urban area, road QL1D, Ghềnh Ráng",
+      "floors": 29,
+      "building_type": "Apartments and shophouses",
+      "construction": "completed",
+      "description": [
+        "A 29-floor tower, about 100 m tall, in the Vũng Chua green urban area. The beach is about 800 m away.",
+        "It stands between the hills and the sea, so homes look to the mountains, the water or the city. They have one to three bedrooms, above a podium with shophouses.",
+        "The building is completed, and ownership certificates are available. Armo, the developer, is based in Bình Định."
+      ],
+      "as_of": "2026-06-20",
+      "images": [
+        {
+          "id": "exterior",
+          "src": "/mfe/analytics/seed/calla/building.jpg",
+          "kind": "render",
+          "medium": "render",
+          "alt": "Render of a white tower with two angled wings at dusk, above a dark shop podium.",
+          "caption": "The tower at dusk, beside a shopping centre.",
+          "credit": "Image: developer’s materials",
+          "width": 1152,
+          "height": 648,
+          "cover": true
+        },
+        {
+          "id": "interior",
+          "src": "/mfe/analytics/seed/calla/livingroom.jpg",
+          "kind": "interior",
+          "medium": "render",
+          "alt": "Render of a narrow living room with a brown sofa, a small table, a plant and long curtains.",
+          "caption": "A typical living room, as the developer drew it.",
+          "credit": "Image: developer’s materials",
+          "width": 1024,
+          "height": 724,
+          "cover": false
+        },
+        {
+          "id": "plan-floor",
+          "src": "/mfe/analytics/seed/calla/floorplan.png",
+          "kind": "plan",
+          "medium": "drawing",
+          "alt": "Coloured plan of a typical floor with two wings of homes and the lifts in the corner between the wings.",
+          "caption": "Most floors from 5 to 27. Colours show the home type: yellow has three bedrooms, pink and orange have two, and cream has one.",
+          "credit": "Image: developer’s materials",
+          "width": 1024,
+          "height": 640,
+          "cover": false
+        },
+        {
+          "id": "plan-home",
+          "src": "/mfe/analytics/seed/calla/unit_87m2.png",
+          "kind": "plan",
+          "medium": "drawing",
+          "alt": "Plan and cutaway view of a home with three bedrooms, two bathrooms, a living room and a balcony.",
+          "caption": "A typical home with three bedrooms and two bathrooms. The small key plan shows its place on the floor.",
+          "credit": "Image: developer’s materials",
+          "width": 1024,
+          "height": 634,
+          "cover": false
+        }
+      ]
+    },
+    {
+      "slug": "ecolife",
+      "name": "Ecolife Riverside",
+      "developer": "Capital House",
+      "address": "Điện Biên Phủ street, Quy Nhơn",
+      "floors": 27,
+      "building_type": "Apartments",
+      "construction": "completed",
+      "description": [
+        "A 27-floor building on Điện Biên Phủ street, along the Hà Thanh river.",
+        "Capital House, the developer, is a Hà Nội company that specialises in green buildings. It is behind the Ecolife and Ecohome brands.",
+        "The building is completed and handed over. Ownership certificates are issued."
+      ],
+      "as_of": "2026-06-20",
+      "images": [
+        {
+          "id": "aerial",
+          "src": "/mfe/analytics/seed/ecolife/real.jpg",
+          "kind": "photo",
+          "medium": "photo",
+          "alt": "Daytime aerial photo of a white tower on a city street, with a river, a bridge and a lagoon behind it.",
+          "caption": "The completed tower and the Hà Thanh river. The logo belongs to the agency that published the photo.",
+          "credit": "Image: developer’s materials, via quynhonhomes.vn",
+          "width": 1280,
+          "height": 720,
+          "cover": true
+        },
+        {
+          "id": "advert",
+          "src": "/mfe/analytics/seed/ecolife/advert.jpg",
+          "kind": "render",
+          "medium": "render",
+          "alt": "Advertising picture of the white tower against a painted sky with birds.",
+          "caption": "A retouched picture, not a plain photo.",
+          "credit": "Image: developer’s materials",
+          "width": 600,
+          "height": 556,
+          "cover": false
+        },
+        {
+          "id": "plan-floor",
+          "src": "/mfe/analytics/seed/ecolife/floorplan.png",
+          "kind": "plan",
+          "medium": "drawing",
+          "alt": "Coloured plan of a typical floor: a long corridor joins two mirrored blocks, CT1 and CT2.",
+          "caption": "A typical floor with two joined blocks, CT1 and CT2. Colours mark the home types.",
+          "credit": "Image: developer’s materials",
+          "width": 2349,
+          "height": 1084,
+          "cover": false
+        }
+      ]
+    },
+    {
+      "slug": "vina2",
+      "name": "Vina2 Panorama",
+      "developer": "VINA2",
+      "address": "Đê Đông area, Nhơn Bình, Quy Nhơn",
+      "floors": 20,
+      "building_type": "Apartments, studio to 3 bedrooms",
+      "construction": "completed",
+      "description": [
+        "A 20-floor riverside building in the Đê Đông area of Nhơn Bình.",
+        "It has a pool and a podium of shophouses. Homes range from studios to three bedrooms and look to the Hà Thanh river and the Thị Nại lagoon.",
+        "VINA2 built and developed the project. It was handed over from early 2024, and residents live there now."
+      ],
+      "as_of": "2026-06-20",
+      "images": [
+        {
+          "id": "river",
+          "src": "/mfe/analytics/seed/vina2_panorama/river.jpg",
+          "kind": "render",
+          "medium": "render",
+          "alt": "Render of a white tower with a rounded corner and a patterned dark podium, above a line of trees and water.",
+          "caption": "The tower from across the water.",
+          "credit": "Image: developer’s materials, via quynhonhomes.vn",
+          "width": 1134,
+          "height": 665,
+          "cover": true
+        },
+        {
+          "id": "street",
+          "src": "/mfe/analytics/seed/vina2_panorama/real.jpg",
+          "kind": "render",
+          "medium": "render",
+          "alt": "Render of the tower from the street, with people, trees and a pond. An agency logo lies over the picture.",
+          "caption": "The tower from the street. The logo belongs to the agency that published the image.",
+          "credit": "Image: developer’s materials, via quynhonhomes.vn",
+          "width": 1995,
+          "height": 1026,
+          "cover": false
+        },
+        {
+          "id": "plan-floor",
+          "src": "/mfe/analytics/seed/vina2_panorama/floorplan.jpg",
+          "kind": "plan",
+          "medium": "drawing",
+          "alt": "Coloured plan of a triangular floor with homes around a central core with lifts.",
+          "caption": "Floors 5 to 16. Blue marks a studio, pink a one-bedroom home and green a two-bedroom home.",
+          "credit": "Image: developer’s materials",
+          "width": 1024,
+          "height": 720,
+          "cover": false
+        }
+      ]
+    }
+  ]
+}

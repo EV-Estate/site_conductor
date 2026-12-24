@@ -74,9 +74,8 @@ Frontend runs pull docs from checkouts next to `landing/` — `_estate/whitepape
 
 Other EV surfaces compose at runtime through `frontend/shared/mfe`, never via
 `<iframe>`. Full reference: [`frontend/PATTERNS.md` §8](./frontend/PATTERNS.md)
-and [`frontend/README.md`](./frontend/README.md). The home portfolio section
-is the analytics overview tile and `/analytics` the analytics dashboard, both
-loaded live from `/mfe/analytics/` on this host (in dev rewritten to
+and [`frontend/README.md`](./frontend/README.md). `/analytics` is the
+analytics dashboard, loaded live from `/mfe/analytics/` on this host (in dev rewritten to
 `ANALYTICS_DEV_URL`, from `ANALYTICS_PORT`: run `nix run .#dev` in an
 `EV-Estate/analytics` checkout); `/publications/whitepaper` and
 `/publications/[slug]` are static HTML from the sibling typst repos.

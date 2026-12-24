@@ -1,0 +1,1146 @@
+/*
+ * The drawing and the three sections around it (views/home/scene and the hero,
+ * build-story, buildings and site-plan sections). `data-scene` on the wrapper is
+ * "drawn" or "flat", set by the runtime; flat prints the poster instead.
+ */
+@layer components {
+  .survey {
+    /* The header bar as the design draws it; the desktop value is below. */
+    --sv-bar: 4rem;
+    --sv-out: cubic-bezier(0.16, 1, 0.3, 1);
+    /* The canvas is fixed behind the sheet and must not cover the page footer:
+       clip-path clips it to the wrapper without becoming its containing block. */
+    isolation: isolate;
+    clip-path: inset(0);
+  }
+
+  /* Text and panels sit above the callouts, and the callouts above the canvas. */
+  .survey
+    :is(#hero, #units, #buildings, #how, #figures, #whitepaper, #site-plan) {
+    position: relative;
+    z-index: 2;
+  }
+
+  .survey :is(#how, #figures, #whitepaper) {
+    background: var(--sheet);
+  }
+
+  .sv-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+  }
+
+  .sv-labels,
+  .sv-readout {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+
+  .sv-labels {
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    transition: opacity 150ms;
+  }
+
+  .sv-labels.sv-away {
+    opacity: 0;
+  }
+
+  .sv-veil {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: var(--paper);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .sv-note {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 220ms var(--sv-out),
+      visibility 220ms;
+    font-size: var(--label);
+    line-height: 1.4;
+    white-space: nowrap;
+    will-change: transform;
+  }
+
+  .sv-note.sv-on {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .sv-note b,
+  .sv-note div > span {
+    display: block;
+  }
+
+  .sv-note b {
+    font-weight: 600;
+  }
+
+  .sv-note b + span {
+    color: var(--ink-mid);
+  }
+
+  .sv-note.sv-lead {
+    --sv-stem: 46px;
+    width: 0;
+  }
+
+  .sv-note.sv-lead::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 1px;
+    height: var(--sv-stem);
+    background: var(--ink);
+    transform-origin: bottom;
+    transform: scaleY(0);
+    transition: transform 320ms var(--sv-out);
+  }
+
+  .sv-note.sv-lead.sv-on::before {
+    transform: none;
+  }
+
+  .sv-note.sv-lead::after {
+    content: "";
+    position: absolute;
+    left: -2px;
+    top: -2.5px;
+    width: 5px;
+    height: 5px;
+    background: var(--ink);
+  }
+
+  .sv-note.sv-lead > div {
+    position: absolute;
+    left: 1px;
+    bottom: calc(var(--sv-stem) - 1.4em);
+    width: max-content;
+    background: var(--paper);
+    padding: 0 8px;
+    transition: transform 280ms var(--sv-out);
+  }
+
+  .sv-note.sv-lead.sv-left > div {
+    left: auto;
+    right: 0;
+    text-align: right;
+  }
+
+  .sv-note.sv-high {
+    --sv-stem: 96px;
+  }
+
+  .sv-note.sv-high > div {
+    padding-bottom: 5px;
+    margin-bottom: -5px;
+  }
+
+  .sv-note.sv-lead.sv-hot {
+    font-weight: 600;
+  }
+
+  .sv-note.sv-lead.sv-hot::before {
+    transform: scaleY(1.45);
+  }
+
+  .sv-note.sv-lead.sv-hot > div {
+    transform: translateY(-20px);
+  }
+
+  .sv-note.sv-below::before {
+    bottom: auto;
+    top: 0;
+    transform-origin: top;
+  }
+
+  .sv-note.sv-below > div {
+    bottom: auto;
+    top: calc(var(--sv-stem) - 1.4em);
+  }
+
+  .sv-note.sv-unit {
+    --sv-stem: 84px;
+    font-size: 0.9375rem;
+    color: var(--primary-ink);
+  }
+
+  .sv-note.sv-unit::before,
+  .sv-note.sv-unit::after {
+    background: var(--primary);
+  }
+
+  .sv-note.sv-unit > div {
+    background: var(--card);
+    padding: 5px 10px;
+    top: calc(var(--sv-stem) - 31px);
+  }
+
+  .sv-note.sv-mark {
+    font-weight: 500;
+    font-size: 0.875rem;
+    color: var(--primary-ink);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .sv-note.sv-mark > span {
+    position: absolute;
+    right: 16px;
+    top: -0.7em;
+    background: var(--paper);
+    padding: 0 4px;
+  }
+
+  .sv-note.sv-mark.sv-small {
+    font-size: var(--label);
+    font-weight: 400;
+  }
+
+  .sv-note.sv-plan {
+    --sv-stem: 26px;
+  }
+
+  .sv-note.sv-plan a {
+    display: block;
+    position: relative;
+    font-weight: 500;
+    color: inherit;
+  }
+
+  .sv-note.sv-plan.sv-on a {
+    pointer-events: auto;
+  }
+
+  .sv-note.sv-plan a::before {
+    content: "";
+    position: absolute;
+    inset: -14px -4px;
+  }
+
+  .sv-note.sv-plan a:hover span {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .sv-note em {
+    font-style: normal;
+  }
+
+  .sv-readout {
+    z-index: 3;
+    font-size: var(--label);
+    line-height: 1;
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    padding: 7px 9px;
+    opacity: 0;
+    transition: opacity 150ms;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .sv-readout.sv-on {
+    opacity: 1;
+  }
+
+  .sv-arr {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+  }
+
+  .sv-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    font-weight: 500;
+  }
+
+  .sv-link > span {
+    padding-bottom: 2px;
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% /
+      100% 1px;
+  }
+
+  .survey :is(.sv-link, .sv-grab, .sv-step, .sv-reset, .sv-band):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .sv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 28px;
+  }
+
+  .sv-lead:not(.sv-note) {
+    font-size: var(--lead);
+    line-height: 1.5;
+    max-width: 31rem;
+  }
+
+  .sv-quiet {
+    font-size: var(--label);
+    line-height: 1.5;
+    color: var(--ink-mid);
+  }
+
+  .sv-hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: calc(var(--sv-bar) + 20px) var(--px) 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sv-hero-text .sv-lead {
+    margin: 18px 0 20px;
+  }
+
+  .sv-hero-text .sv-quiet {
+    margin-top: 14px;
+  }
+
+  .sv-story {
+    height: 340vh;
+  }
+
+  .sv-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: clip;
+  }
+
+  .sv-beats {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 64px var(--px) 86px;
+    background: linear-gradient(transparent, var(--paper) 56px);
+    transition: opacity 300ms;
+  }
+
+  .sv-beats[data-gone="true"] {
+    opacity: 0;
+  }
+
+  .sv-beats > .sv-drift {
+    display: grid;
+  }
+
+  .sv-beat {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity 240ms ease-out;
+  }
+
+  /* Before the script runs, the first paragraph stands alone. */
+  .sv-beat:first-child:not([data-on]),
+  .sv-beat[data-on="true"] {
+    opacity: 1;
+  }
+
+  .sv-beat p {
+    margin-top: 10px;
+  }
+
+  .sv-show {
+    height: 150vh;
+  }
+
+  .sv-show-pin {
+    --sv-peek: 132px;
+    display: grid;
+    grid-template: "title" auto "stage" 1fr "list" auto / minmax(0, 1fr);
+    padding: 0 0 var(--sv-peek);
+  }
+
+  .sv-stage {
+    position: absolute;
+    inset: 0;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+
+  .sv-stage[data-over="true"] {
+    cursor: pointer;
+  }
+
+  .sv-stage[data-turning] {
+    cursor: grabbing;
+  }
+
+  .sv-index-title {
+    grid-area: title;
+    position: relative;
+    isolation: isolate;
+    z-index: 1;
+    padding: calc(var(--sv-bar) + 4px) var(--px) 14px;
+  }
+
+  .sv-index-title::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(var(--paper) 76%, transparent);
+  }
+
+  .survey .sv-index-title h2 {
+    font-size: 1.625rem;
+  }
+
+  .sv-index {
+    grid-area: list;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    padding: 0 calc(var(--px) - 16px);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    background: var(--paper);
+  }
+
+  .sv-cursor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100px;
+    height: 100px;
+    background: var(--ink);
+    transform-origin: 0 0;
+    transform: scale(0);
+  }
+
+  .sv-row {
+    scroll-snap-align: start;
+    position: relative;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 0 16px;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    transition:
+      background 180ms var(--sv-out),
+      color 180ms var(--sv-out);
+  }
+
+  .sv-row input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .sv-row:has(:checked) {
+    color: var(--card);
+  }
+
+  .sv-row:has(:focus-visible) {
+    outline: 2px solid var(--primary);
+    outline-offset: -4px;
+  }
+
+  /* The text sits above the moving ink block. */
+  .sv-row > :not(input) {
+    position: relative;
+    pointer-events: none;
+  }
+
+  .sv-num {
+    margin-left: auto;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .sv-go {
+    display: none;
+  }
+
+  /* The card is the title block of the drawing */
+  .sv-card {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    background: var(--card);
+    border-top: 1px solid var(--ink);
+    padding: 0 var(--px) max(16px, env(safe-area-inset-bottom));
+    will-change: transform;
+  }
+
+  .sv-card button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .sv-peek {
+    position: relative;
+    height: 132px;
+    padding-top: 26px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: start;
+  }
+
+  .sv-grab {
+    position: absolute;
+    inset: 0 calc(-1 * var(--px)) auto;
+    height: 44px;
+    touch-action: none;
+  }
+
+  .sv-grab::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 10px;
+    width: 44px;
+    height: 3px;
+    margin-left: -22px;
+    background: var(--ink);
+    opacity: 0.55;
+  }
+
+  .sv-tag {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: var(--text-min);
+    line-height: 1.4;
+    white-space: nowrap;
+    color: var(--ink-mid);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sv-tag b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .sv-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .sv-state svg {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.2;
+  }
+
+  .sv-state .sv-full {
+    fill: var(--ink);
+    stroke: none;
+    opacity: 0;
+  }
+
+  .sv-state .sv-half {
+    opacity: 0;
+  }
+
+  .sv-state[data-built="yes"] .sv-full,
+  .sv-state[data-built="part"] .sv-half {
+    opacity: 1;
+  }
+
+  .survey .sv-card h3 {
+    margin-top: 5px;
+    font-size: 1.125rem;
+    line-height: 1.2;
+  }
+
+  .sv-addr {
+    margin-top: 3px;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--ink-mid);
+  }
+
+  .sv-more {
+    max-height: calc(100svh - 132px - 104px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .sv-facts {
+    display: grid;
+    grid-template-columns: 124px minmax(0, 1fr);
+    gap: 18px;
+    align-items: end;
+  }
+
+  .sv-facts dl > div {
+    position: relative;
+    padding: 7px 0;
+    min-height: 49px;
+  }
+
+  .survey .sv-facts .hr {
+    top: 0;
+    bottom: auto;
+  }
+
+  .sv-facts dl > div:last-child {
+    min-height: 68px;
+  }
+
+  .sv-facts dt {
+    font-size: var(--text-min);
+    line-height: 1.35;
+    color: var(--ink-mid);
+  }
+
+  .sv-facts dd {
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    font-weight: 500;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .sv-elev {
+    --svg-scale: 0.9394; /* 124px over a 132 view box */
+    width: 124px;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.1;
+    stroke-linejoin: round;
+  }
+
+  .sv-elev .sv-solid {
+    fill: var(--paper);
+  }
+
+  .sv-elev .sv-thin {
+    stroke: var(--border-strong);
+    stroke-width: 0.6;
+  }
+
+  .sv-elev .sv-rule {
+    stroke: var(--primary);
+  }
+
+  .sv-elev text {
+    font-weight: 500;
+    fill: var(--primary-ink);
+    stroke: none;
+    text-anchor: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sv-elev .sv-top {
+    font-weight: 700;
+  }
+
+  .sv-steps {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  .sv-step {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .sv-prev .sv-arr {
+    transform: scaleX(-1);
+  }
+
+  .sv-orbit {
+    position: relative;
+  }
+
+  .survey .sv-orbit > .hr {
+    top: 0;
+    bottom: auto;
+  }
+
+  .sv-turn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .sv-turn > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sv-turn svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+  }
+
+  .sv-orbit[data-turning] .sv-turn > span > span {
+    color: var(--primary-ink);
+    font-weight: 600;
+  }
+
+  .sv-reset {
+    min-height: 44px;
+    padding-left: 16px;
+    color: var(--ink-mid);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .sv-band {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    margin-top: -4px;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .sv-window {
+    position: relative;
+    flex: 1;
+    height: 28px;
+    overflow: hidden;
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      black 22%,
+      black 78%,
+      transparent
+    );
+  }
+
+  .sv-scale {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    display: block;
+    max-width: none;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1;
+  }
+
+  .sv-scale .sv-minor {
+    stroke: var(--border-strong);
+  }
+
+  .sv-scale text {
+    font-weight: 500;
+    fill: var(--ink-mid);
+    stroke: none;
+    text-anchor: middle;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sv-index-mark {
+    position: absolute;
+    left: 50%;
+    top: 4px;
+    width: 1px;
+    height: 22px;
+    background: var(--primary);
+  }
+
+  .sv-index-mark::before {
+    content: "";
+    position: absolute;
+    left: -4px;
+    top: -2px;
+    border: 4.5px solid transparent;
+    border-top: 6px solid var(--primary);
+    border-bottom: 0;
+  }
+
+  .sv-chev {
+    font-style: normal;
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--ink-mid);
+    margin-top: -4px;
+  }
+
+  .sv-reg {
+    display: none;
+  }
+
+  /* The closing screen: the plan takes what the footer leaves. */
+  .sv-close {
+    min-height: max(420px, calc(100svh - var(--sv-foot, 270px)));
+    padding: 26px var(--px) 0;
+    pointer-events: none;
+  }
+
+  .sv-close-text {
+    pointer-events: auto;
+  }
+
+  .sv-close-text h2 {
+    max-width: 15em;
+  }
+
+  .sv-close-text p {
+    margin: 10px 0 14px;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 899px) {
+    .sv-hero-text .sv-lead {
+      margin: 14px 0 0;
+    }
+
+    .sv-hero-text .sv-quiet {
+      margin-top: 8px;
+      font-size: var(--text-min);
+    }
+
+    /* The hero actions sit at the thumb. */
+    .sv-hero .sv-actions {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      gap: 4px 18px;
+      padding: 40px var(--px) max(16px, env(safe-area-inset-bottom));
+      background: linear-gradient(transparent, var(--paper) 40px);
+    }
+
+    .sv-hero .sv-cta {
+      flex: 1 1 auto;
+    }
+
+    .sv-cta .sv-arr {
+      display: none;
+    }
+
+    .sv-actions .sv-link {
+      font-size: 0.875rem;
+    }
+
+    .sv-close-text .sv-actions {
+      gap: 0 18px;
+    }
+
+    .sv-note.sv-plan em {
+      display: none;
+    }
+
+    .sv-note.sv-plan.sv-deep {
+      --sv-stem: 70px;
+    }
+
+    .sv-note.sv-plan {
+      font-size: var(--text-min);
+    }
+
+    .sv-note.sv-plan > div {
+      padding: 0 5px;
+    }
+  }
+
+  @media (max-width: 899px) and (max-height: 720px) {
+    .survey .sv-index-title h2 {
+      font-size: 1.375rem;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .survey {
+      --sv-bar: 4.5rem;
+    }
+
+    .sv-hero {
+      padding-top: calc(var(--sv-bar) + clamp(40px, 10vh, 112px));
+    }
+
+    .sv-hero-text {
+      width: min(37.5rem, 46vw);
+    }
+
+    .sv-story {
+      height: 360vh;
+    }
+
+    .sv-beats {
+      left: var(--px);
+      right: auto;
+      bottom: auto;
+      top: 50%;
+      width: min(27rem, 34vw);
+      transform: translateY(-50%);
+      padding: 0;
+      background: none;
+    }
+
+    .sv-beat {
+      align-self: center;
+    }
+
+    .sv-beat p {
+      margin-top: 18px;
+    }
+
+    .sv-show-pin {
+      grid-template:
+        ". . card" 1fr
+        "title . card" auto
+        "list . card" auto
+        ". . card" 1fr / clamp(270px, 23vw, 340px)
+        1fr clamp(300px, 24vw, 356px);
+      padding: var(--sv-bar) var(--px) 0;
+    }
+
+    .sv-index-title {
+      padding: 0 0 26px;
+    }
+
+    .sv-index-title::before {
+      content: none;
+    }
+
+    .survey .sv-index-title h2 {
+      font-size: clamp(2rem, 2.5vw, 2.5rem);
+    }
+
+    .sv-index {
+      display: block;
+      overflow: visible;
+      align-self: start;
+      padding: 0;
+      background: none;
+    }
+
+    .sv-row {
+      justify-content: space-between;
+      min-height: 47px;
+      padding: 0 12px;
+      white-space: normal;
+    }
+
+    .sv-row[data-hot="true"]:not(:has(:checked)) {
+      background: var(--card);
+    }
+
+    .sv-go {
+      display: block;
+      width: 14px;
+    }
+
+    .sv-row:not(:has(:checked)) .sv-go {
+      visibility: hidden;
+    }
+
+    .sv-card {
+      position: relative;
+      inset: auto;
+      grid-area: card;
+      align-self: center;
+      background: var(--card);
+      border: 1px solid var(--ink);
+      padding: 20px;
+    }
+
+    .sv-reg,
+    .sv-reg::before {
+      display: block;
+      position: absolute;
+      inset: -9px;
+      pointer-events: none;
+      --sv-l: linear-gradient(var(--ink), var(--ink));
+      background:
+        var(--sv-l) 0 9px / 6px 1px,
+        var(--sv-l) 9px 0 / 1px 6px,
+        var(--sv-l) 100% 9px / 6px 1px,
+        var(--sv-l) calc(100% - 9px) 0 / 1px 6px,
+        var(--sv-l) 0 calc(100% - 9px) / 6px 1px,
+        var(--sv-l) 9px 100% / 1px 6px,
+        var(--sv-l) 100% calc(100% - 9px) / 6px 1px,
+        var(--sv-l) calc(100% - 9px) 100% / 1px 6px;
+      background-repeat: no-repeat;
+    }
+
+    .sv-peek {
+      display: block;
+      height: auto;
+      padding: 0;
+    }
+
+    .survey .sv-card .sv-grab {
+      display: none;
+    }
+
+    .survey .sv-card h3 {
+      display: flex;
+      align-items: flex-end;
+      min-height: 2.36em;
+      margin-top: 12px;
+      font-size: 1.375rem;
+      line-height: 1.18;
+    }
+
+    .sv-addr {
+      min-height: 1.4em;
+    }
+
+    .sv-more {
+      max-height: none;
+      overflow: visible;
+    }
+
+    .sv-facts {
+      margin-top: 14px;
+    }
+
+    .sv-close {
+      padding-top: clamp(40px, 7vh, 84px);
+    }
+
+    .sv-close-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px 64px;
+      align-items: end;
+    }
+
+    .sv-close-text p {
+      margin-top: 0;
+    }
+  }
+
+  /* Reduced motion keeps the frames and drops the transitions. */
+  @media (prefers-reduced-motion: reduce) {
+    .survey
+      :is(.sv-note, .sv-note > div, .sv-note::before, .sv-row, .sv-beats) {
+      transition: none;
+    }
+  }
+
+  /* No WebGL, less data, or no script: a static print of the first sheet. */
+  .survey[data-scene="flat"] :is(.sv-canvas, .sv-labels, .sv-stage, .sv-orbit) {
+    display: none;
+  }
+
+  .survey[data-scene="flat"] .sv-hero {
+    background: url("../../assets/survey-poster-phone.webp") 50% 100% / cover
+      no-repeat;
+  }
+
+  @media (min-width: 900px) {
+    .survey[data-scene="flat"] .sv-hero {
+      background-image: url("../../assets/survey-poster.webp");
+      background-position: 100% 100%;
+    }
+  }
+
+  @media (scripting: none) {
+    .sv-hero {
+      background: url("../../assets/survey-poster-phone.webp") 50% 100% / cover
+        no-repeat;
+    }
+
+    .sv-beat {
+      grid-area: auto;
+      opacity: 1;
+    }
+  }
+
+  @media (scripting: none) and (min-width: 900px) {
+    .sv-hero {
+      background-image: url("../../assets/survey-poster.webp");
+      background-position: 100% 100%;
+    }
+  }
+
+  .survey[data-scene="flat"] :is(.sv-story, .sv-show) {
+    height: auto;
+    background: var(--paper);
+  }
+
+  .survey[data-scene="flat"] .sv-pin {
+    position: relative;
+    height: auto;
+  }
+
+  .survey[data-scene="flat"] .sv-beats {
+    position: static;
+    width: auto;
+    transform: none;
+    opacity: 1;
+    padding: var(--band) var(--px);
+  }
+
+  .survey[data-scene="flat"] .sv-beats > .sv-drift {
+    gap: 48px;
+    transform: none !important;
+  }
+
+  .survey[data-scene="flat"] .sv-beat {
+    grid-area: auto;
+    opacity: 1 !important;
+  }
+
+  .survey[data-scene="flat"] .sv-beat > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .survey[data-scene="flat"] .sv-show-pin {
+    padding-block: 72px;
+  }
+
+  .survey[data-scene="flat"] .sv-close {
+    min-height: 0;
+    padding-bottom: var(--band);
+  }
+}

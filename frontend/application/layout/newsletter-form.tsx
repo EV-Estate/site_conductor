@@ -9,9 +9,7 @@ import {
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-// The footer's only stateful piece. The footer itself is already a client tree
-// (footer.tsx: `linkComponent` cannot cross the server→client boundary), so
-// this split is not a bundle boundary.
+// The footer's form, a client leaf inside a server footer.
 export function NewsletterForm() {
   const t = useT();
   const [email, setEmail] = useState("");
@@ -57,8 +55,8 @@ export function NewsletterForm() {
 
   if (status === "sent") {
     return (
-      <div className="flex items-center gap-2 border border-primary-ink/40 px-4 py-3">
-        <p className="text-xs text-primary-ink font-mono-tech uppercase">
+      <div className="flex items-center gap-2 border border-muted/40 px-4 py-3">
+        <p className="text-sm">
           {t("footer.newsletter.success", "You're on the list — welcome.")}
         </p>
       </div>
@@ -67,9 +65,10 @@ export function NewsletterForm() {
 
   return (
     <form onSubmit={submit} noValidate>
-      <div className="flex border border-ink/20">
+      <div className="flex border border-muted/40">
         <input
           type="email"
+          aria-label={t("footer.newsletter.placeholder", "Institutional Email")}
           placeholder={t(
             "footer.newsletter.placeholder",
             "Institutional Email"
@@ -84,13 +83,13 @@ export function NewsletterForm() {
           }}
           // text-base on phones: under 16px iOS zooms the viewport on focus
           // (see shared/ui/control.ts). sm: keeps the 12px footer design.
-          className="bg-transparent text-base sm:text-xs p-3 w-full focus:outline-none text-white"
+          className="bg-transparent text-base sm:text-xs p-3 w-full text-muted placeholder:text-muted/70 focus-visible:outline-2 focus-visible:outline-primary"
           disabled={status === "sending"}
         />
         <button
           type="submit"
           disabled={status === "sending"}
-          className="bg-primary text-on-primary px-4 font-mono-tech text-xs uppercase font-bold hover:bg-ink hover:text-background transition-colors disabled:opacity-60"
+          className="bg-primary text-on-primary px-4 text-sm font-medium hover:bg-primary-hover transition-colors disabled:opacity-60"
         >
           {status === "sending" ? "…" : t("footer.newsletter.join", "Join")}
         </button>

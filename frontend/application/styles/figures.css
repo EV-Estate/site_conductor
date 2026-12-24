@@ -1,0 +1,95 @@
+/* Two large figures and three facts, ruled like a drawing's title block. */
+@layer components {
+  .survey .figs {
+    --rule: var(--ink);
+
+    background: var(--sheet);
+    padding: 0 var(--px) var(--band);
+  }
+
+  .survey .figs h2 {
+    max-width: 14em;
+  }
+
+  .survey .figs dl {
+    display: grid;
+    margin-top: 2.5rem;
+  }
+
+  .survey .figs .cell {
+    position: relative;
+    min-width: 0;
+    padding: 1.25rem 0;
+  }
+
+  .survey .figs .cell .hr {
+    top: 0;
+    bottom: auto;
+  }
+
+  .survey .figs .vr {
+    display: none;
+  }
+
+  .survey .figs .f1 {
+    padding-bottom: 1.75rem;
+  }
+
+  .survey .figs dt {
+    font-size: var(--label);
+    color: var(--ink-mid);
+  }
+
+  .survey .figs dd:not(.big) {
+    max-width: 27rem;
+  }
+
+  .survey .figs .big {
+    margin: 0.875rem 0 1.25rem;
+    font-size: clamp(4rem, 20vw, 5.25rem);
+    font-weight: 520;
+    line-height: 1;
+    letter-spacing: -0.055em;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  @media (min-width: 900px) {
+    .survey .figs dl {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      margin-top: 3rem;
+    }
+
+    .survey .figs .cell {
+      grid-column: span 4;
+      padding: 1.375rem 0 1.375rem 1.75rem;
+    }
+
+    .survey .figs .vr {
+      display: block;
+    }
+
+    /* The first fact opens its row. */
+    .survey .figs .cell:nth-child(3) {
+      padding-left: 0;
+    }
+
+    .survey .figs .cell:nth-child(3) .vr {
+      display: none;
+    }
+
+    .survey .figs .cell.f1 {
+      grid-column: span 7;
+      padding: 1.75rem 1.75rem 2.5rem 0;
+    }
+
+    .survey .figs .cell.f2 {
+      grid-column: span 5;
+      padding: 1.75rem 0 2.5rem 1.75rem;
+    }
+
+    .survey .figs .big {
+      margin: 1.25rem 0 2rem;
+      font-size: clamp(5rem, 9vw, 9rem);
+    }
+  }
+}
