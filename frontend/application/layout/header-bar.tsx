@@ -24,7 +24,7 @@ export function HeaderBar({
 }: HeaderBarProps) {
   return (
     <div className="hdr-bar">
-      <Container className="flex justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] h-full items-center gap-3">
+      <Container className="flex h-full items-center justify-between gap-3">
         <L
           href={homeHref}
           className="flex min-h-11 items-center gap-2.5"
@@ -42,7 +42,7 @@ export function HeaderBar({
         {/* The underline is a scaled pseudo-element, not a border: scaling a
             composited transform costs no layout, and `origin-left` makes it
             wipe in from the start of the word rather than grow from centre. */}
-        <nav className="hidden items-center gap-8 text-[0.9375rem] font-medium lg:flex">
+        <nav className="hidden items-center gap-8 text-[0.9375rem] font-medium lg:mr-5 lg:ml-auto lg:flex">
           {nav.map(item => (
             <L
               key={item.href}
@@ -54,14 +54,14 @@ export function HeaderBar({
           ))}
         </nav>
 
-        {/* Spans the rest of the row (flex-1 below `lg`, the whole third
-            column above it) and packs its content to the end, so its own box
-            never moves when route-owned actions (HeaderActions) come and
-            go — a moving edge counts as a layout shift even though the
-            burger stays put. */}
+        {/* Below `lg` it spans the rest of the row and packs its content to the
+            end, so its own box never moves when route-owned actions
+            (HeaderActions) come and go — a moving edge counts as a layout
+            shift even though the burger stays put. From `lg` the nav sits
+            against it, as the design has it. */}
         <div
           data-slot="header-actions"
-          className="flex flex-1 items-center justify-end gap-3 lg:justify-self-stretch"
+          className="flex flex-1 items-center justify-end gap-3 lg:flex-none"
         >
           {cta}
           <button
