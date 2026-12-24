@@ -3,6 +3,17 @@
  * into a wash of paper on the survey routes (`light`, header-shell.tsx).
  */
 @layer components {
+  /* An anchor on a sheet page stops below the header. Lenis reads this too. */
+  html:has(.survey, .bld) {
+    scroll-padding-top: 4rem;
+  }
+
+  @media (min-width: 900px) {
+    html:has(.survey, .bld) {
+      scroll-padding-top: 4.5rem;
+    }
+  }
+
   .hdr-bar {
     position: relative;
     isolation: isolate;
