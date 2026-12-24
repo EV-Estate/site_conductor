@@ -60,11 +60,6 @@ export function publicationsByKind(
 // per-locale; when the blog build starts publishing translated documents and
 // declaring them in `locales`, this is where that logic belongs again.
 
-export function fieldNotes(locale: Locale, n?: number): Publication[] {
-  const notes = publicationsByKind("field-note", locale);
-  return n === undefined ? notes : notes.slice(0, n);
-}
-
 // The reader's locale, and UTC. Both halves matter and for different reasons.
 //
 // The locale is passed in rather than read from the environment: this formats on

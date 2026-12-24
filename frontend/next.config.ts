@@ -93,8 +93,8 @@ const nextConfig: NextConfig = {
       },
       { source: "/whitepaper.pdf", headers: noindex },
       { source: "/publications/:slug.pdf", headers: noindex },
-      // Section art under public/assets is served raw (the hero paints
-      // quynhon_future as a CSS background, outside the next/image pipeline),
+      // Art under public/assets is partly served raw (the logo mask and the
+      // lockup, outside the next/image pipeline),
       // and Next's default for public/ is max-age=0 — a revalidation round trip
       // on every repeat visit for the largest above-the-fold byte. These
       // filenames are not content-hashed, so no `immutable`: a day of freshness
