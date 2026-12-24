@@ -60,8 +60,10 @@ const DRAWING =
 // Next's dev indicator and the A/B dev panel: the baselines come from a dev server.
 const DEV_CHROME =
   "nextjs-portal, div[style*='2147483647'] { display: none !important; }";
-// The fixed header overlays the top of whatever is captured below it.
-const NO_HEADER = "header { visibility: hidden !important; }";
+// The fixed header overlays the top of whatever is captured below it. The skip
+// link, parked above the viewport, lands in a capture taller than the viewport.
+const NO_HEADER =
+  "header, a[href='#content'] { visibility: hidden !important; }";
 
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 
@@ -123,6 +125,19 @@ for (const { name, selector, shot, on } of HOME) {
   });
 }
 
+/** A CSS background has no `img` to wait for. */
+async function decodeBackground(page: Page, selector: string) {
+  await page.locator(selector).evaluate(async el => {
+    const url = /url\("(.+?)"\)/.exec(
+      getComputedStyle(el).backgroundImage
+    )?.[1];
+    if (!url) throw new Error("no background picture");
+    const picture = new Image();
+    picture.src = url;
+    await picture.decode();
+  });
+}
+
 // The only state where the drawing is pinnable: the printed poster.
 test(
   "- mismatch on: hero-poster",
@@ -131,7 +146,10 @@ test(
     await disableWebgl(page);
     await open(page, "/");
     await expect(page.locator(".survey")).toHaveAttribute("data-scene", "flat");
-    await expect(page).toHaveScreenshot("hero-poster.png");
+    await decodeBackground(page, ".survey .sv-hero");
+    // A runner with no GPU rasterises the full-bleed picture in software, and a
+    // capture can outlast the default 5 s.
+    await expect(page).toHaveScreenshot("hero-poster.png", { timeout: 20_000 });
   }
 );
 
