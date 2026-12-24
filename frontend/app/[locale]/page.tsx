@@ -8,8 +8,8 @@ import { ogLocaleFields } from "@/shared/seo/page-metadata";
 import { HomeView } from "@/views/home";
 
 // The homepage can't go through `pageMetadata` (shared/seo/page-metadata.ts):
-// its title is the root `title.default` shape ("EV Investment: <tagline>"), not
-// a page title the `%s | EV Investment` template appends to. That is also why
+// its title is the root `title.default` shape ("EV Estate: <tagline>"), not
+// a page title the `%s | EV Estate` template appends to. That is also why
 // `title`/`description` used to be left out entirely and left to fall through to
 // `application/metadata.ts`'s root `title.default` / `description` — which are
 // SITE.tagline/SITE.description, English constants, so /ru, /vi, /fr and /de
@@ -19,7 +19,7 @@ import { HomeView } from "@/views/home";
 //
 // `title: { absolute }` (not a plain string) because a plain string is treated
 // as filling `title.template`'s `%s` — it would come out
-// "<tagline> | EV Investment", double-stamping the brand that's already the
+// "<tagline> | EV Estate", double-stamping the brand that's already the
 // first half of the tagline string. `absolute` bypasses the template.
 //
 // Self-referencing canonical collapses UTM / analytics query-string duplicates
@@ -42,12 +42,15 @@ export async function generateMetadata({
   const url = localePath(resolved, "/");
   const languages = hreflangAlternates("/");
   const t = translate(resolved);
-  const tagline = t("meta.home.tagline", "Invest in China+1 narrative");
+  const tagline = t(
+    "meta.home.tagline",
+    "coastal rental property in Quy Nhon, by the unit"
+  );
   const description = t(
     "meta.home.description",
-    "Through Vietnam, with Quy-Nhon based fund, - we have direct pulse on Real Estate and tourist flows. Follow the money."
+    "EV Estate is a fund that buys coastal rental property in Quy Nhon, Vietnam. Buy units at the posted NAV and follow them in an online cabinet."
   );
-  const title = `${SITE.name}: ${tagline}`;
+  const title = `${SITE.product}: ${tagline}`;
   return {
     title: { absolute: title },
     description,

@@ -67,7 +67,7 @@ export function webSiteRefNode(): JsonLdNode {
   return ldCompact({
     "@type": "WebSite",
     "@id": WEBSITE_ID,
-    name: SITE.name,
+    name: SITE.product,
     alternateName: SITE.alternateName,
     url: `${SITE.url}/`,
     inLanguage: SITE.defaultLocale,

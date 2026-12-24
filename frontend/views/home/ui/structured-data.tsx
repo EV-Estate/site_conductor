@@ -72,7 +72,7 @@ function homeGraph(locale: Locale): JsonLdNode {
   const website = ldCompact({
     "@type": "WebSite",
     "@id": WEBSITE_ID,
-    name: SITE.name,
+    name: SITE.product,
     alternateName: SITE.alternateName,
     url: `${SITE.url}/`,
     description: SITE.description,
