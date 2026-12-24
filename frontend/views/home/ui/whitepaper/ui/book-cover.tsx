@@ -1,5 +1,5 @@
 import type { Translate } from "@evinvest/i18n";
-import { Logo } from "@evinvest/uikit";
+import { BrandMark } from "@/shared/ui/brand-mark";
 
 import { CONTOURS } from "../model/contours";
 
@@ -7,7 +7,7 @@ export function BookCover({ t }: { t: Translate }) {
   return (
     <span className="leaf cover" data-leaf={3}>
       <span className="face">
-        <Logo className="book-logo" />
+        <BrandMark className="book-logo" />
         <svg
           viewBox="0 0 300 180"
           preserveAspectRatio="none"

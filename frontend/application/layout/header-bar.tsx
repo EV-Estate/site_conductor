@@ -2,7 +2,9 @@
 // carries the CTA and the below-`lg` menu toggle. Its backgrounds and its
 // hide-on-scroll are chrome.css, off the attributes header-behavior.tsx sets.
 import type { ElementType, ReactNode } from "react";
-import { Container, Logo } from "@evinvest/uikit";
+import { Container } from "@evinvest/uikit";
+
+import { BrandMark } from "@/shared/ui/brand-mark";
 import type { HeaderMenuLabels, HeaderNavItem } from "./header-shared";
 
 interface HeaderBarProps {
@@ -31,7 +33,7 @@ export function HeaderBar({
           data-slot="header-logo"
           aria-label={homeLabel}
         >
-          <Logo className="h-7 w-auto text-ink" />
+          <BrandMark className="h-[1.125rem] w-auto text-ink" />
           {/* Mark only below 360px, where the word, the cabinet button and the
               burger do not fit one row. */}
           <span className="text-[1.1875rem] font-medium tracking-tight max-[359px]:hidden">
