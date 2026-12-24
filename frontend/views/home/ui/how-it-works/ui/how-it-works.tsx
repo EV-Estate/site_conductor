@@ -2,10 +2,11 @@ import type { Locale } from "@evinvest/i18n";
 
 import { translate } from "@/shared/config/i18n";
 import { SheetEntrance } from "@/shared/ui/sheet-entrance";
-import { IdentityStep } from "./identity-step";
-import { NavStep } from "./nav-step";
+import { IdentityDrawing } from "./identity-drawing";
+import { NavDrawing } from "./nav-drawing";
+import { Step } from "./step";
 import { StepsRail } from "./steps-rail";
-import { UnitsStep } from "./units-step";
+import { UnitsDrawing } from "./units-drawing";
 
 export function HowItWorks({ locale }: { locale: Locale }) {
   const t = translate(locale);
@@ -18,9 +19,15 @@ export function HowItWorks({ locale }: { locale: Locale }) {
           t("home.how.dot", "Show step {step} of 3", { step })
         )}
       >
-        <IdentityStep t={t} />
-        <UnitsStep t={t} />
-        <NavStep t={t} />
+        <Step kind="identity" t={t}>
+          <IdentityDrawing />
+        </Step>
+        <Step kind="units" t={t}>
+          <UnitsDrawing t={t} />
+        </Step>
+        <Step kind="nav" t={t}>
+          <NavDrawing t={t} />
+        </Step>
       </StepsRail>
       <SheetEntrance>
         <p className="quiet">
