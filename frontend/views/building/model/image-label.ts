@@ -18,3 +18,6 @@ export function imageLabel(
       : t("building.label.render", "Developer’s render");
   return t("building.label.photo", "Photo");
 }
+
+export const missingPicture = (t: Translate) =>
+  t("building.picture.missing", "This picture is not available yet.");

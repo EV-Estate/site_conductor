@@ -359,6 +359,10 @@
     "en": "You buy units of the fund at the posted NAV, the net asset value of one unit. You hold units in the fund, not an apartment in {name}.",
     "t": "Vous achetez des parts du fonds à la NAV publiée, la valeur liquidative d’une part. Vous détenez des parts du fonds, pas un appartement à {name}."
   },
+  "building.picture.missing": {
+    "en": "This picture is not available yet.",
+    "t": "Cette image n’est pas encore disponible."
+  },
   "building.plan.choose": {
     "en": "Choose a plan",
     "t": "Choisir un plan"

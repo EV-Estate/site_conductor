@@ -2,6 +2,7 @@ import type { Translate } from "@evinvest/i18n";
 
 import { resolveImageSrc, type Building } from "@/entities/building";
 
+import { missingPicture } from "../model/image-label";
 import { PlanTabs } from "./plan-tabs";
 
 export function FloorPlans({
@@ -35,6 +36,7 @@ export function FloorPlans({
           zoomIn: t("building.zoom.in", "Zoom in"),
           zoomOut: t("building.zoom.out", "Zoom out"),
           reset: t("building.zoom.reset", "Reset"),
+          missing: missingPicture(t),
         }}
         plans={plans.map((plan, i) => ({
           id: plan.id,

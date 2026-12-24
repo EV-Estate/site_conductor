@@ -1,12 +1,12 @@
 import type { Translate } from "@evinvest/i18n";
 import { Plus } from "lucide-react";
-import Image from "next/image";
 import type { CSSProperties } from "react";
 
 import { resolveImageSrc, type BuildingImage } from "@/entities/building";
 
 import type { Mark } from "../model/content";
-import { imageLabel } from "../model/image-label";
+import { imageLabel, missingPicture } from "../model/image-label";
+import { SheetImage } from "./sheet-image";
 import { OpenPicture } from "./viewer";
 
 /** A picture pinned on the sheet: what it is, the frame that opens it, the caption. */
@@ -26,9 +26,13 @@ export function Print({
   className: string;
 }) {
   const label = imageLabel(image, t);
-  const ratio = { "--r": image.width / image.height } as CSSProperties;
+  const size = {
+    "--r": image.width / image.height,
+    // A small file is not stretched past its own pixels.
+    maxWidth: image.width < 800 ? image.width : undefined,
+  } as CSSProperties;
   return (
-    <figure className={className} data-print style={ratio}>
+    <figure className={className} data-print style={size}>
       <p className="dim">{label}</p>
       <OpenPicture
         id={image.id}
@@ -39,7 +43,8 @@ export function Print({
         <span className="view">
           <span className="wipe">
             <span className={lead ? "drift" : "still"}>
-              <Image
+              <SheetImage
+                missing={missingPicture(t)}
                 src={resolveImageSrc(image.src)}
                 alt={image.alt}
                 width={image.width}

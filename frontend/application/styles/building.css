@@ -211,6 +211,26 @@
 .bld :is(.wipe, .drift, .still) {
   display: block;
 }
+/* A picture that did not load (sheet-image.tsx). */
+.bld .lost,
+.bld-box .lost {
+  display: grid;
+  place-content: center;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+}
+.bld .view .lost {
+  aspect-ratio: var(--lost, 4 / 3);
+}
+.bld .desk .lost,
+.bld-box .lost {
+  position: absolute;
+  inset: 0;
+}
+.bld .frame:has(.lost) :is(.zoom, .mk) {
+  display: none;
+}
 .bld .zoom {
   position: absolute;
   right: 7px;

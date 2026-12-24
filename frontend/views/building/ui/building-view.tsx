@@ -10,7 +10,7 @@ import {
 import { translate } from "@/shared/config/i18n";
 
 import { SHEET_CONTENT } from "../model/content";
-import { imageLabel } from "../model/image-label";
+import { imageLabel, missingPicture } from "../model/image-label";
 import { localizeBuilding } from "../model/localize";
 import { About } from "./about";
 import { FloorPlans } from "./floor-plans";
@@ -58,6 +58,7 @@ export function BuildingView({
           label: imageLabel(image, t),
           caption: image.caption,
           credit: image.credit,
+          missing: missingPicture(t),
           count: t("building.viewer.count", "{n} of {total}", {
             n: i + 1,
             total: order.length,

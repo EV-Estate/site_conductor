@@ -2,8 +2,8 @@
 
 import { Button } from "@evinvest/uikit";
 import { Minus, Plus } from "lucide-react";
-import Image from "next/image";
 
+import { SheetImage } from "./sheet-image";
 import { MAX_ZOOM, STEP, usePanZoom } from "./use-pan-zoom";
 
 export type Plan = {
@@ -24,6 +24,7 @@ export type DeskLabels = {
   zoomIn: string;
   zoomOut: string;
   reset: string;
+  missing: string;
 };
 
 export function Desk({ plan, labels }: { plan: Plan; labels: DeskLabels }) {
@@ -66,7 +67,8 @@ export function Desk({ plan, labels }: { plan: Plan; labels: DeskLabels }) {
         aria-label={labels.desk}
         data-lenis-prevent-touch
       >
-        <Image
+        <SheetImage
+          missing={labels.missing}
           ref={image}
           src={plan.src}
           alt={plan.alt}

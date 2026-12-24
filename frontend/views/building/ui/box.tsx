@@ -13,6 +13,8 @@ export type BoxPicture = {
   label: string;
   caption: string;
   credit: string;
+  /** Shown instead of a picture that cannot load. */
+  missing: string;
   /** "2 of 3", already in the reader's language. */
   count: string;
 };

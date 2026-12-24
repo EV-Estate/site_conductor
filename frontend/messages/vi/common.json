@@ -359,6 +359,10 @@
     "en": "You buy units of the fund at the posted NAV, the net asset value of one unit. You hold units in the fund, not an apartment in {name}.",
     "t": "Bạn mua đơn vị quỹ theo NAV đã công bố, tức giá trị tài sản ròng của một đơn vị. Bạn sở hữu đơn vị quỹ, không phải một căn hộ tại {name}."
   },
+  "building.picture.missing": {
+    "en": "This picture is not available yet.",
+    "t": "Hình ảnh này hiện chưa có."
+  },
   "building.plan.choose": {
     "en": "Choose a plan",
     "t": "Chọn mặt bằng"

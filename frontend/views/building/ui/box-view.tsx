@@ -1,12 +1,12 @@
 "use client";
 
 import { animate, useReducedMotion } from "motion/react";
-import Image from "next/image";
 import { useEffect, useRef, type PointerEvent } from "react";
 
 import { DUR, EASE } from "@/shared/ui/motion";
 
 import type { BoxPicture } from "./box";
+import { SheetImage } from "./sheet-image";
 
 /** How far a finger travels, in pixels, before it turns the picture. */
 const SWIPE = 48;
@@ -60,7 +60,8 @@ export function BoxView({
       onPointerCancel={drop}
     >
       <div ref={slide} className="box-slide">
-        <Image
+        <SheetImage
+          missing={picture.missing}
           src={picture.src}
           alt={picture.alt}
           fill

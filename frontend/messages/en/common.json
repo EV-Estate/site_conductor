@@ -89,6 +89,7 @@
   "building.part.pipeline": "This building is one of seven in the fund’s pipeline.",
   "building.part.title": "How you take part",
   "building.part.units": "You buy units of the fund at the posted NAV, the net asset value of one unit. You hold units in the fund, not an apartment in {name}.",
+  "building.picture.missing": "This picture is not available yet.",
   "building.plan.choose": "Choose a plan",
   "building.plan.desk": "Floor plan. Use plus and minus to zoom, arrow keys to move, 0 to reset.",
   "building.plan.floor": "Typical floor",
