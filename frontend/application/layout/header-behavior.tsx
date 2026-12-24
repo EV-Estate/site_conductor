@@ -2,22 +2,56 @@
 
 import { useEffect } from "react";
 
-// The header's whole runtime: toggles `data-scrolled` / `data-menu-open` on the
-// header root, which the server-rendered markup styles off through
-// `group-data-[...]/header:` variants. Kept as a null-rendering leaf rather than
-// state in the header, so the bar, the drawer and their links stay Server
-// Component markup and only this effect ships to the browser.
+// The lighter sheet sections of the survey routes: over them the paper wash
+// takes their colour.
+const SHEETS = "#how, #figures, #whitepaper, .bld .lighter";
+/** The line under the bar that decides which surface it is on, px. */
+const UNDER_BAR = 30;
+
+const spans = (element: Element, top: number, bottom: number) => {
+  const box = element.getBoundingClientRect();
+  return box.top <= top && box.bottom > bottom;
+};
+
+// The header's whole runtime: toggles `data-*` on the header root, which the
+// server-rendered markup and chrome.css style off. Kept as a null-rendering leaf
+// rather than state in the header, so only this effect ships to the browser.
 export function HeaderBehavior() {
   useEffect(() => {
     const header = document.querySelector<HTMLElement>(
       'header[data-slot="header"]'
     );
     if (!header) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let lastY = window.scrollY;
 
-    const onScroll = () =>
-      window.scrollY > 50
-        ? header.setAttribute("data-scrolled", "")
-        : header.removeAttribute("data-scrolled");
+    const onScroll = () => {
+      const y = window.scrollY;
+      header.toggleAttribute("data-scrolled", y > 50);
+      header.toggleAttribute(
+        "data-on-sheet",
+        [...document.querySelectorAll(SHEETS)].some(sheet =>
+          spans(sheet, UNDER_BAR, UNDER_BAR)
+        )
+      );
+      const delta = y - lastY;
+      if (Math.abs(delta) < 6) return;
+      lastY = y;
+      // Leaves on the way down, returns on the way up. On a phone the showcase
+      // keeps it away: its own title sits where the bar would.
+      const show = document.getElementById("buildings");
+      const showcase =
+        window.innerWidth < 900 &&
+        !!show &&
+        spans(show, 0, window.innerHeight - 1);
+      header.toggleAttribute(
+        "data-away",
+        !calm.matches &&
+          !header.hasAttribute("data-menu-open") &&
+          y > 160 &&
+          (delta > 0 || showcase)
+      );
+    };
 
     // The drawer stays mounted and is hidden with `visibility`, which already
     // takes it out of the tab order and the accessibility tree — so open/close
@@ -28,8 +62,7 @@ export function HeaderBehavior() {
       const toggle = header.querySelector<HTMLElement>(
         '[data-menu-toggle="open"]'
       );
-      if (open) header.setAttribute("data-menu-open", "");
-      else header.removeAttribute("data-menu-open");
+      header.toggleAttribute("data-menu-open", open);
       document.body.style.overflow = open ? "hidden" : "";
       toggle?.setAttribute("aria-expanded", String(open));
       if (open)
@@ -52,7 +85,9 @@ export function HeaderBehavior() {
       const toggle = e.target.closest("[data-menu-toggle]");
       if (toggle)
         return setOpen(toggle.getAttribute("data-menu-toggle") === "open");
-      if (e.target.closest('[data-slot="header-mobile-overlay"] :is(a, button)'))
+      if (
+        e.target.closest('[data-slot="header-mobile-overlay"] :is(a, button)')
+      )
         setOpen(false);
     };
 

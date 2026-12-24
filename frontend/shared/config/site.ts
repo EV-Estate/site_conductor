@@ -93,7 +93,7 @@ export const OFFICES: Office[] = [
 // ── Routes ───────────────────────────────────────────────────────────────────
 // Indexable URLs for the sitemap (and the footer sitemap nav). Pushing a new
 // subpage here makes it sitemap-listed and sitelink-eligible with no other
-// change. The homepage in-page sections (#portfolio, #research…) are NOT separate
+// change. The homepage in-page sections (#buildings, #how…) are NOT separate
 // URLs and intentionally not listed; neither are noindexed surfaces
 // (/apps/*). /hiring/[slug] and /publications/[slug] detail entries
 // are added in app/sitemap.ts.

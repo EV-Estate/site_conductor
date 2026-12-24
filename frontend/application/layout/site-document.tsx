@@ -63,7 +63,7 @@ export function SiteDocument({
                 </Suspense>
                 <Header locale={locale} />
                 {children}
-                <Footer />
+                <Footer locale={locale} />
               </PostHogProvider>
               <DevAbPanel />
             </Providers>
