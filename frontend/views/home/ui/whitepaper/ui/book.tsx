@@ -4,9 +4,9 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 import { mountBook } from "../model/book";
 
-type Props = { label: string; pages: string; children: ReactNode };
+type Props = { label: string; children: ReactNode };
 
-export function Book({ label, pages, children }: Props) {
+export function Book({ label, children }: Props) {
   const book = useRef<HTMLButtonElement>(null);
   const tilt = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -25,9 +25,7 @@ export function Book({ label, pages, children }: Props) {
         {children}
       </span>
       {/* The dimension line under the book, as on a drawing. */}
-      <span className="dim">
-        <i />
-        <span>{pages}</span>
+      <span className="dim" aria-hidden="true">
         <i />
       </span>
     </button>

@@ -38,9 +38,8 @@ export function Whitepaper({ locale }: { locale: Locale }) {
       <Book
         label={t(
           "home.whitepaper.book.label",
-          "The report, a drawing: Macro Opportunity of the Decade, 7 pages. Open or close it."
+          "The report, a drawing: Macro Opportunity of the Decade. Open or close it."
         )}
-        pages={t("home.whitepaper.book.pages", "7 pages")}
       >
         <BookLeaves t={t} />
       </Book>
