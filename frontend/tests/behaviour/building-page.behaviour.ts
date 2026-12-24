@@ -83,9 +83,7 @@ test("the floor plan zooms with its buttons and keys, and switches plans", async
   ).toBeVisible();
 });
 
-// Known defect: an arrow key moves the tab stop but leaves the focus and the
-// selection where they were, and Tab alone skips the inactive tab. Remove `test.fail` when it is fixed.
-test.fail("arrow keys switch the floor plan tabs", async ({ page }) => {
+test("arrow keys switch the floor plan tabs", async ({ page }) => {
   await open(page, "/buildings/calla");
   await page.getByRole("tab", { name: "Typical floor" }).focus();
 
@@ -96,10 +94,7 @@ test.fail("arrow keys switch the floor plan tabs", async ({ page }) => {
   ).toBeFocused({ timeout: 2000 });
 });
 
-// Known defect: the tabs carry no id and no aria-controls, and the panel no
-// aria-labelledby, so a screen reader meets an unnamed panel. Remove
-// `test.fail` when the tabs are wired.
-test.fail("the floor plan panel is named after its tab", async ({ page }) => {
+test("the floor plan panel is named after its tab", async ({ page }) => {
   await open(page, "/buildings/calla");
 
   await expect(
