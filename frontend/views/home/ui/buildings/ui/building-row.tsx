@@ -58,6 +58,7 @@ export const BuildingRow: FC<{ item: SheetItem; index: number }> = ({
         )}
       </span>
       <Arrow className="sv-go" />
+      <i className="hr" aria-hidden="true" />
     </label>
   );
 };
