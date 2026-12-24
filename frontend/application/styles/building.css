@@ -413,6 +413,10 @@
 }
 
 /* Previous and next */
+/* Room for the footer's waves, which rise above it. */
+.bld .turns {
+  padding-bottom: 2.125rem;
+}
 .bld .turns a {
   position: relative;
   display: grid;
@@ -544,6 +548,15 @@
   }
   .bld .turns a:hover .fill {
     transform: none;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bld .turns a:hover strong {
+    translate: 10px 0;
+  }
+  .bld .turns a:hover .mini svg {
+    translate: 0 -4px;
   }
 }
 
@@ -700,14 +713,61 @@
   }
 }
 
-/* Hidden until the entrance plays. If the script never does, the content shows by itself. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .bld :is([data-pop], [data-head], [data-floor]) {
+/* Previous and next answer the pointer: the card fills, the name steps right,
+   the drawing lifts. */
+@media (prefers-reduced-motion: no-preference) {
+  .bld .fill {
+    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .bld .turns :is(strong, .mini svg) {
+    transition: translate 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .bld .desk img {
+    animation: bld-plan 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .bld-box :is(.box-bar, .cap) {
+    animation: bld-rise 700ms 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+}
+
+@keyframes bld-plan {
+  from {
     opacity: 0;
-    animation: bld-show 0s 2.5s forwards;
+  }
+}
+
+@keyframes bld-rise {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+.bld .turns a:active .fill {
+  transform: none;
+}
+
+/* Hidden until the entrance plays. `data-playing` says the script runs; without
+   it the content shows by itself, so a failed script hides nothing. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .bld :is([data-pop], [data-head], .mk) {
+    opacity: 0;
+  }
+  /* Motion fades SVG nodes through the `opacity` attribute, which any opacity
+     rule would beat: hide only the ones it has not reached. */
+  .bld .ink :is([data-floor], .slab, .hatch, .scale, .zone):not([opacity]) {
+    opacity: 0;
+  }
+  .bld .hr {
+    transform: scaleX(0);
+    transform-origin: 0 0;
   }
   .bld [data-print] :is(.wipe, .dim) {
     clip-path: inset(0 100% 0 0);
+  }
+  .bld:not([data-playing]) :is([data-pop], [data-head], .mk, .hr),
+  .bld:not([data-playing]) .ink :is([data-floor], .slab, .hatch, .scale, .zone),
+  .bld:not([data-playing]) [data-print] :is(.wipe, .dim) {
     animation: bld-show 0s 2.5s forwards;
   }
 }
@@ -716,5 +776,6 @@
   to {
     opacity: 1;
     clip-path: none;
+    transform: none;
   }
 }

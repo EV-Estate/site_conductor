@@ -9,6 +9,8 @@ const EARLY = { margin: "0px 0px -12% 0px" } as const;
 export function playSheet(root: HTMLElement): () => void {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
     return () => {};
+  // Tells the stylesheet that the hidden parts have someone to show them.
+  root.dataset.playing = "";
   const cleanups: (() => void)[] = [];
   const watch = <T extends Element>(
     selector: string,
@@ -71,5 +73,8 @@ export function playSheet(root: HTMLElement): () => void {
       )
     );
 
-  return () => cleanups.forEach(c => c());
+  return () => {
+    delete root.dataset.playing;
+    cleanups.forEach(c => c());
+  };
 }
