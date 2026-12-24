@@ -27,6 +27,15 @@ export {
 } from "./stagger";
 export { SplitText, type SplitTextProps } from "./split-text";
 export { CountUp, type CountUpProps } from "./count-up";
+export { lines } from "./lines";
+export { countUp, type CountUpOptions } from "./count-up-text";
+export {
+  heading,
+  rise,
+  rules,
+  type Cleanup,
+  type RiseOptions,
+} from "./entrances";
 export {
   DUR,
   EASE,

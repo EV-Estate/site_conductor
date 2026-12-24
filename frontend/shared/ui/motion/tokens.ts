@@ -14,6 +14,8 @@ export const EASE = {
   inOut: [0.65, 0, 0.35, 1],
   /** Exits: leave quickly, don't linger. */
   in: [0.55, 0, 1, 0.45],
+  /** The survey sheet's entrances: a sharper start than `out`. */
+  survey: [0.16, 1, 0.3, 1],
 } as const;
 
 /** Seconds. Anything longer than `slow` reads as the page being stuck. */
@@ -21,6 +23,10 @@ export const DUR = {
   fast: 0.22,
   base: 0.45,
   slow: 0.7,
+  /** Survey entrances only: a heading line, a drawn hairline, a counted figure. */
+  line: 0.85,
+  rule: 0.9,
+  count: 1.1,
 } as const;
 
 /** Pixels a revealing element travels. Small — the fade carries the effect. */

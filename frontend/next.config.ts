@@ -137,8 +137,11 @@ const nextConfig: NextConfig = {
     // YouTube-backed dispatches fall back to YouTube's own thumbnail when the
     // article ships no local poster. Only the thumbnail host — the player is a
     // click-to-load iframe on youtube-nocookie.com, never an <Image>.
+    // The site's own origin: building images are root-relative API paths that
+    // `resolveImageSrc` (entities/building) makes absolute.
     remotePatterns: [
       { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
+      ...(config.public.siteUrl ? [new URL("/**", config.public.siteUrl)] : []),
     ],
   },
   async rewrites() {

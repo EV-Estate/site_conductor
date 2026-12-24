@@ -5,6 +5,8 @@
       true,
       {
         "importFrom": [
+          "node_modules/@evinvest/uikit/styles/theme.css",
+          "node_modules/@evinvest/uikit/styles/ev.css",
           {
             "customProperties": {
               "--font-inter": "Inter, sans-serif",
