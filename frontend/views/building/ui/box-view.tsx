@@ -1,7 +1,7 @@
 "use client";
 
 import { animate, useReducedMotion } from "motion/react";
-import { useEffect, useRef, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, type PointerEvent } from "react";
 
 import { DUR, EASE } from "@/shared/ui/motion";
 
@@ -15,11 +15,14 @@ export function BoxView({
   picture,
   from,
   onStep,
+  origin,
 }: {
   picture: BoxPicture;
   /** The side the picture arrives from; 0 for no travel. */
   from: number;
   onStep?: (by: 1 | -1) => void;
+  /** Where the opening picture flies from. */
+  origin?: DOMRect;
 }) {
   const slide = useRef<HTMLDivElement>(null);
   const start = useRef<number | null>(null);
@@ -34,6 +37,28 @@ export function BoxView({
     );
     return () => run.complete();
   }, [from, calm]);
+
+  useLayoutEffect(() => {
+    const node = slide.current;
+    if (!node || from || !origin || calm) return;
+    const view = node.getBoundingClientRect();
+    // The picture is contained: its drawn width follows the tighter side.
+    const drawn = Math.min(
+      view.width,
+      (view.height * origin.width) / origin.height
+    );
+    if (!drawn) return;
+    const run = animate(
+      node,
+      {
+        x: [origin.x + origin.width / 2 - view.x - view.width / 2, 0],
+        y: [origin.y + origin.height / 2 - view.y - view.height / 2, 0],
+        scale: [origin.width / drawn, 1],
+      },
+      { duration: 0.6, ease: EASE.survey }
+    );
+    return () => run.complete();
+  }, [from, origin, calm]);
 
   const drag = (e: PointerEvent) => {
     if (start.current === null || !onStep || calm || !slide.current) return;

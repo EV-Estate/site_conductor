@@ -40,7 +40,7 @@ const OG_LOCALES: Record<Locale, string> = {
  * The `og:locale` / `og:locale:alternate` pair for a page.
  *
  * Exported because the homepage cannot go through {@link pageMetadata} — its
- * title is the root `title.default` ("EV Investment: …"), not a page title the
+ * title is the root `title.default` ("EV Estate: …"), not a page title the
  * template appends the brand to — but it still needs these two fields to differ
  * per locale. Without it every `/xx` homepage shipped `og:locale=en_US`, telling
  * every social crawler that the German homepage is English.
@@ -110,7 +110,7 @@ export function pageMetadata({
 }: PageMetadataInput): Metadata {
   // The template only applies to the document <title>; og:title is a plain
   // string, so mirror the resolved form by hand or social cards lose the brand.
-  const resolvedTitle = `${title} | ${SITE.name}`;
+  const resolvedTitle = `${title} | ${SITE.product}`;
 
   const resolved: Locale = isLocale(locale) ? locale : DEFAULT_LOCALE;
 
@@ -144,7 +144,7 @@ export function pageMetadata({
     alternates: { canonical: url, ...(languages ? { languages } : {}) },
     openGraph: {
       type,
-      siteName: SITE.name,
+      siteName: SITE.product,
       title: resolvedTitle,
       description,
       url,

@@ -14,7 +14,7 @@ export function FooterSheetCells({ asOf }: { asOf?: string }) {
   const date = asOf && (
     <FooterCell
       label={t("footer.stamp.asOf", "Figures as of")}
-      className={sheet ? "" : "col-span-3"}
+      className={sheet ? undefined : "ftr-row"}
     >
       {asOf}
     </FooterCell>
@@ -22,14 +22,17 @@ export function FooterSheetCells({ asOf }: { asOf?: string }) {
   if (!sheet) return date;
   return (
     <>
-      <FooterCell label={t("footer.stamp.drawing", "Drawing")}>
+      <FooterCell
+        label={t("footer.stamp.drawing", "Drawing")}
+        className="ftr-first"
+      >
         {sheet === "home"
           ? t("footer.stamp.sitePlan", "Site plan")
           : t("footer.stamp.buildingSheet", "Building sheet")}
       </FooterCell>
       <FooterCell
         label={t("footer.stamp.scale", "Scale")}
-        className={asOf ? "" : "col-span-2"}
+        className={asOf ? undefined : "ftr-two"}
       >
         {t("footer.stamp.notToScale", "Not to scale")}
       </FooterCell>

@@ -48,7 +48,7 @@ npm run i18n:check           # en generated from code + translation drift
 npm run redirects:check      # /en/* collapse and the English rewrite
 ```
 
-> The site calls only its own backend (vacancies / applications / contact / newsletter)
+> The site calls only its own backend (vacancies / applications / contact)
 > through the generated client in `shared/api` — there is no hub API client here.
 
 ### Behaviour tests

@@ -30,11 +30,14 @@ export function Box({
   labels,
   index,
   onIndex,
+  origin,
 }: {
   pictures: BoxPicture[];
   labels: BoxLabels;
   index: number | null;
   onIndex: (index: number | null) => void;
+  /** Where the clicked picture sits on the page. */
+  origin?: DOMRect;
 }) {
   // The last shown picture stays in place while the dialog fades out.
   const [seen, setSeen] = useState({ at: 0, from: 0 });
@@ -100,6 +103,7 @@ export function Box({
           key={picture.id}
           picture={picture}
           from={seen.from}
+          origin={origin}
           onStep={many ? step : undefined}
         />
         <p className="cap">

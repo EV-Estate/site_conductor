@@ -1,5 +1,5 @@
 // Renders public/opengraph-image.png — the social preview card — from SITE copy,
-// the brand tokens and the shared logo, so it can no longer drift from the site
+// the brand tokens and the site's monogram, so it can no longer drift from the site
 // the way the hand-exported Figma PNG it replaces did. Wired into prebuild and
 // the flake's image buildPhase; the output is committed so a checkout serves the
 // card without a build.
@@ -15,8 +15,7 @@
 //
 // The card's charset is fixed English copy, so the site's much wider coverage
 // (Vietnamese, Greek, Cyrillic) is deliberately not carried here.
-//
-// The geometry constants below were fitted against the Figma export.
+
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -28,184 +27,68 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const font = (file: string) =>
   readFileSync(path.join(root, "scripts/og-fonts", file));
 
-const MIST = SITE.theme.mist;
-const ACCENT = SITE.theme.accent;
-const HAIRLINE = "rgba(230,225,211,0.09)";
+const INK = "#0d0d0f";
+const HAIRLINE = "rgba(13,13,15,0.28)";
+const headline = SITE.tagline.charAt(0).toUpperCase() + SITE.tagline.slice(1);
 
-// The words the card's headline sets in the accent colour.
-const ACCENTED = "China+1";
-const [lead, trail] = SITE.tagline.split(ACCENTED);
-if (trail === undefined)
-  throw new Error(`SITE.tagline no longer contains "${ACCENTED}"`);
+// The site's monogram (shared/ui/brand-mark.tsx): satori draws SVG only from an
+// image source, so it cannot take the component.
+const mark = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 307 132" fill="${INK}"><path d="M192 130.678 125.5.5h38.784l51 100.5 51-100.5h39l-66.5 130.178H192Z"/><path d="M.5 130.678h167.216L155.109 106H34.216V75h105.057l-11.749-23H34.216V25.5l79.515-.5L101.216.5H.5v130.178Z"/></svg>`;
 
-// The lockup ships black — the site paints it through a CSS mask; satori draws
-// SVG as-is, so recolour it here.
-const logo = readFileSync(
-  path.join(root, "public/assets/logo.svg"),
-  "utf8"
-).replaceAll('"black"', `"${MIST}"`);
-
+// A sheet of the site: paper, one ruled frame, ink.
 const card = (
   <div
     style={{
       display: "flex",
-      flexDirection: "column",
       width: 1200,
       height: 630,
-      padding: "71px 92px 0",
-      backgroundColor: SITE.theme.black,
-      backgroundImage: `radial-gradient(1250px 1000px at 1180px 520px, #154a5c 0%, ${SITE.theme.black} 80%)`,
+      padding: 40,
+      backgroundColor: SITE.theme.mist,
       fontFamily: "Inter",
-      color: MIST,
+      color: INK,
     }}
   >
     <div
       style={{
-        position: "absolute",
-        left: 0,
-        top: 0,
-        width: 8,
-        height: 630,
-        backgroundImage: "linear-gradient(180deg, #3cc7b6, #1c6a61)",
-      }}
-    />
-    <div
-      style={{
-        position: "absolute",
-        left: 26,
-        top: 26,
-        width: 1146,
-        height: 576,
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        flexGrow: 1,
+        padding: "48px 52px",
         border: `1px solid ${HAIRLINE}`,
-        borderRadius: 18,
       }}
-    />
-
-    <div style={{ display: "flex" }}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- satori rasterises <img>, not next/image */}
-      <img
-        src={`data:image/svg+xml;base64,${Buffer.from(logo).toString("base64")}`}
-        height={88}
-        width={102}
-        alt=""
-      />
+    >
+      <div style={{ display: "flex", alignItems: "center" }}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- satori rasterises <img>, not next/image */}
+        <img
+          src={`data:image/svg+xml;base64,${Buffer.from(mark).toString("base64")}`}
+          width={112}
+          height={48}
+          alt=""
+        />
+        <div style={{ marginLeft: 24, fontSize: 48 }}>Estate</div>
+      </div>
       <div
         style={{
           display: "flex",
-          flexDirection: "column",
-          marginLeft: 14,
-          marginTop: 9,
+          width: 900,
+          fontSize: 68,
+          fontWeight: 700,
+          letterSpacing: -2,
+          lineHeight: 1.08,
         }}
       >
-        <div
-          style={{
-            fontSize: 41,
-            fontWeight: 700,
-            letterSpacing: 2.2,
-            lineHeight: 1,
-          }}
-        >
-          {SITE.name.toUpperCase()}
-        </div>
-        <div
-          style={{
-            marginTop: 14,
-            fontSize: 19,
-            fontWeight: 500,
-            letterSpacing: 6,
-            lineHeight: 1,
-            color: ACCENT,
-          }}
-        >
-          {SITE.alternateName.toUpperCase()}
-        </div>
+        {headline}
       </div>
-    </div>
-
-    <div
-      style={{
-        marginTop: 122,
-        fontSize: 19,
-        fontWeight: 600,
-        letterSpacing: 5.1,
-        lineHeight: 1,
-        color: ACCENT,
-      }}
-    >
-      PREMIUM REAL ESTATE FUND
-    </div>
-
-    <div
-      style={{
-        display: "flex",
-        marginTop: 17,
-        fontWeight: 700,
-        letterSpacing: -2,
-        fontSize: 68,
-        lineHeight: 1,
-        whiteSpace: "pre",
-      }}
-    >
-      <span>{lead}</span>
-      <span style={{ color: ACCENT }}>{ACCENTED}</span>
-      <span>{trail}</span>
-    </div>
-
-    <div
-      style={{
-        marginTop: 35,
-        width: 850,
-        fontSize: 28,
-        lineHeight: 1.393,
-        color: "#b9c2d0",
-      }}
-    >
-      {SITE.description}
-    </div>
-
-    <div style={{ display: "flex", flexGrow: 1 }} />
-
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        marginBottom: 33,
-        paddingTop: 28,
-        borderTop: `1px solid ${HAIRLINE}`,
-      }}
-    >
-      <div style={{ display: "flex" }}>
-        {["Bank transfer", "Crypto"].map(rail => (
-          <div
-            key={rail}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              height: 40,
-              marginRight: 28,
-              padding: "0 19px",
-              borderRadius: 20,
-              border: "1px solid rgba(42,157,143,0.5)",
-              fontSize: 20,
-              color: "#cdd5e1",
-            }}
-          >
-            <div
-              style={{
-                width: 8,
-                height: 8,
-                marginRight: 10,
-                borderRadius: 4,
-                backgroundColor: ACCENT,
-              }}
-            />
-            {rail}
-          </div>
-        ))}
-      </div>
-      <div style={{ fontSize: 20, letterSpacing: 1.8, color: "#8a96ac" }}>
-        Quy Nhon · Vietnam
+      <div
+        style={{
+          display: "flex",
+          width: 880,
+          fontSize: 27,
+          lineHeight: 1.4,
+        }}
+      >
+        {SITE.description}
       </div>
     </div>
   </div>

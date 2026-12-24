@@ -21,13 +21,16 @@ export const CABINET_URL = "https://invest.evinvest.ltd/cabinet";
 
 export const SITE = {
   url: SITE_URL,
+  /** The company: the legal texts and the Organization data. */
   name: "EV Investment",
+  /** This site's product, the name a visitor sees on tabs and shared links. */
+  product: "EV Estate",
   alternateName: "Quy Nhon Fund",
-  tagline: "Invest in China+1 narrative",
+  tagline: "coastal rental property in Quy Nhon, by the unit",
   // Reused as the default meta description, the Organization / WebSite
   // description, and the OG image alt.
   description:
-    "Through Vietnam, with Quy-Nhon based fund, - we have direct pulse on Real Estate and tourist flows. Follow the money.",
+    "EV Estate is a fund that buys coastal rental property in Quy Nhon, Vietnam. Buy units at the posted NAV and follow them in an online cabinet.",
   // Brand palette (mirrors @evinvest/uikit tokens). manifest theme_color and the
   // generated OG/icon art use raw hex (manifest forbids oklch).
   theme: {

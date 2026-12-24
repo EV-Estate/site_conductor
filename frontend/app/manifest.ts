@@ -7,13 +7,13 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${SITE.name} — ${SITE.tagline}`,
-    short_name: SITE.name,
+    name: `${SITE.product}: ${SITE.tagline}`,
+    short_name: SITE.product,
     description: SITE.description,
     start_url: "/",
     display: "browser",
-    background_color: SITE.theme.black,
-    theme_color: SITE.theme.black,
+    background_color: SITE.theme.mist,
+    theme_color: SITE.theme.mist,
     icons: [
       {
         src: "/assets/logo.svg",

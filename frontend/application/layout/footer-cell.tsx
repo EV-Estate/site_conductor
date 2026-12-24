@@ -1,19 +1,29 @@
 import type { ReactNode } from "react";
 
-/** One ruled cell of the footer's title block. The grid's gap draws the rules. */
+/** One cell of the footer's title block, with the two rules that draw itself. */
 export function FooterCell({
   label,
-  className = "",
+  labelHidden = false,
+  className,
   children,
 }: {
-  label?: string;
+  label: string;
+  /** The label names the cell for a screen reader only. */
+  labelHidden?: boolean;
   className?: string;
   children: ReactNode;
 }) {
   return (
-    <div className={`bg-ink px-2.5 py-2.5 md:px-5 md:py-3 ${className}`}>
-      {label && <p className="mb-0.5 text-xs text-muted/75">{label}</p>}
-      {children}
+    <div className={className ? `ftr-cell ${className}` : "ftr-cell"}>
+      <i className="hr" />
+      <i className="vr" />
+      <dt
+        className={labelHidden ? "sr-only" : undefined}
+        data-rise={labelHidden ? undefined : true}
+      >
+        {label}
+      </dt>
+      <dd data-rise>{children}</dd>
     </div>
   );
 }

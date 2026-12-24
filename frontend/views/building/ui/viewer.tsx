@@ -26,8 +26,10 @@ export function Viewer({
 }) {
   const [index, setIndex] = useState<number | null>(null);
   const opener = useRef<HTMLElement | null>(null);
+  const [origin, setOrigin] = useState<DOMRect>();
   const open = (id: string, element: HTMLElement) => {
     opener.current = element;
+    setOrigin(element.querySelector("img")?.getBoundingClientRect());
     setIndex(
       Math.max(
         0,
@@ -48,6 +50,7 @@ export function Viewer({
         pictures={pictures}
         labels={labels}
         index={index}
+        origin={origin}
         onIndex={setIndex}
       />
     </OpenContext.Provider>

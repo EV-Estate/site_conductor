@@ -1,5 +1,5 @@
 /*
- * The header bar and the footer's tide. The bar is dark by default and turns
+ * The header bar. The bar is dark by default and turns
  * into a wash of paper on the survey routes (`light`, header-shell.tsx).
  */
 @layer components {
@@ -50,56 +50,9 @@
     background: linear-gradient(var(--background) 62%, transparent);
   }
 
-  .tide {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: calc(100% - 1px);
-    height: 34px;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
-  .tide svg {
-    display: block;
-    width: 200%;
-    max-width: none;
-    height: 100%;
-    fill: none;
-    stroke: var(--primary);
-    stroke-width: 1.2;
-  }
-
-  .tide path {
-    vector-effect: non-scaling-stroke;
-    animation: tide 26s linear infinite;
-  }
-
-  .tide .crest {
-    stroke: var(--ink);
-    animation-duration: 19s;
-    animation-direction: reverse;
-  }
-
-  .tide .water {
-    fill: var(--ink);
-    stroke: none;
-    animation-duration: 34s;
-  }
-
-  @keyframes tide {
-    to {
-      transform: translateX(-480px);
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .hdr-bar {
       transition: none;
-    }
-
-    .tide path {
-      animation: none;
     }
   }
 }

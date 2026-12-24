@@ -11,11 +11,11 @@ import { SITE } from "@/shared/config/site";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name}: ${SITE.tagline}`,
-    template: `%s | ${SITE.name}`,
+    default: `${SITE.product}: ${SITE.tagline}`,
+    template: `%s | ${SITE.product}`,
   },
   description: SITE.description,
-  applicationName: SITE.name,
+  applicationName: SITE.product,
   // No `alternates` here: a root-level canonical cascades into every page that
   // doesn't define its own (noindexed /apps/*, the 404) and
   // stamps them canonical-to-homepage — a contradictory signal pair. Each
@@ -34,8 +34,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: SITE.name,
-    title: `${SITE.name}: ${SITE.tagline}`,
+    siteName: SITE.product,
+    title: `${SITE.product}: ${SITE.tagline}`,
     description: SITE.description,
     url: "/",
     locale: "en_US",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name}: ${SITE.tagline}`,
+    title: `${SITE.product}: ${SITE.tagline}`,
     description: SITE.description,
     ...(SITE.twitterHandle
       ? { site: SITE.twitterHandle, creator: SITE.twitterHandle }
@@ -67,5 +67,5 @@ export const viewport: Viewport = {
   // zooming the viewport when a focused control's text is under 16px — is now
   // fixed at the cause: every free-text input is `text-base` on phones (see
   // shared/ui/control.ts), so the zoom never fires and readers keep theirs.
-  themeColor: SITE.theme.black,
+  themeColor: SITE.theme.mist,
 };

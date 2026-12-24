@@ -26,9 +26,9 @@ export interface LocalizedNavEntry {
 }
 
 // Header navigation. The bar carries the home page's sections (root-relative
-// anchors, so they work from any route) and the whitepaper; the drawer adds the
-// company pages, which on a wide screen are reached from the footer. The cabinet
-// entry is rendered separately, from `cabinetLink` below (header-cta.tsx).
+// anchors, so they work from any route) and the whitepaper, the same four the
+// footer repeats; the drawer adds the
+// company pages. The cabinet entry is rendered separately, from `cabinetLink` below (header-cta.tsx).
 const BUILDINGS: NavEntry = {
   label: t => t("nav.buildings", "Buildings"),
   href: "/#buildings",
@@ -68,61 +68,6 @@ export const MENU_ITEMS: readonly NavEntry[] = [
   TEAM,
   HIRING,
   CONTACT,
-];
-
-// Footer sitemap columns (EV-Main/site_conductor#34). Company = dedicated pages; Explore =
-// homepage sections + research surfaces; Investors = the way into the cabinet
-// plus the reports. Crawlable internal links from every page, so each
-// destination is one hop from anywhere on the site.
-export const FOOTER_NAV: readonly {
-  heading: (t: Translate) => string;
-  links: readonly NavEntry[];
-}[] = [
-  {
-    heading: t => t("footer.explore", "Explore"),
-    links: [
-      BUILDINGS,
-      HOW,
-      FIGURES,
-      {
-        label: t => t("footer.fieldNotes", "Field Notes & Research"),
-        href: "/publications",
-      },
-      WHITEPAPER,
-    ],
-  },
-  {
-    heading: t => t("footer.company", "Company"),
-    links: [
-      { label: t => t("nav.home", "Home"), href: "/" },
-      TEAM,
-      HIRING,
-      CONTACT,
-    ],
-  },
-  {
-    heading: t => t("footer.investors", "Investors"),
-    links: [
-      {
-        label: t => t("footer.cabinet", "Cabinet"),
-        href: CABINET_URL,
-        hard: true,
-      },
-      { label: t => t("footer.reports", "Reports"), href: "/publications" },
-    ],
-  },
-];
-
-// The footer's legal row (EV-Main/site_conductor#204): the three documents the cabinet's
-// documents config will also point at. Same NavEntry shape so the footer
-// localises them with the sitemap columns and needs no second path builder.
-export const LEGAL_NAV: readonly NavEntry[] = [
-  { label: t => t("footer.legal.terms", "Terms"), href: "/terms" },
-  { label: t => t("footer.legal.privacy", "Privacy"), href: "/privacy" },
-  {
-    label: t => t("footer.legal.risk", "Risk disclosure"),
-    href: "/risk",
-  },
 ];
 
 // One place that turns the nav into what a given locale renders: translated

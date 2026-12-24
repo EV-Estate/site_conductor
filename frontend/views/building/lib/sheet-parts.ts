@@ -36,6 +36,11 @@ export function draw(svg: Element) {
         ease: EASE.inOut,
       }
     ),
+    animate(
+      svg.querySelectorAll(".slab:not([data-floor]), .hatch, .scale, .zone"),
+      { opacity: [0, 1] },
+      { duration: DUR.slow, delay: 1.3 }
+    ),
     // The floors rise from the ground, one after another.
     ...floors.map(f =>
       animate(
@@ -64,11 +69,27 @@ export function pin(figure: Element) {
         { duration: DUR.line, ease: EASE.survey }
       )
     );
+  const frame = figure.querySelector(".frame");
+  if (frame)
+    runs.push(animate(frame, { opacity: [0, 1] }, { duration: DUR.base }));
+  // Callouts follow the picture, each label rising off its stem.
+  figure.querySelectorAll(".mk").forEach((mark, i) => {
+    const timing = { delay: 1 + i * 0.12, ease: EASE.survey };
+    const label = mark.querySelector("b");
+    runs.push(animate(mark, { opacity: [0, 1] }, { ...timing, duration: 0.3 }));
+    if (label)
+      runs.push(animate(label, { y: [14, 0] }, { ...timing, duration: 0.6 }));
+  });
   if (img && wipe) {
     // The wipe hides the whole picture, and a clipped lazy image is never fetched.
     img.loading = "eager";
     const go = () => {
       runs.push(
+        animate(
+          img,
+          { transform: ["scale(1.1)", "scale(1)"] },
+          { duration: 1.5, delay: 0.1, ease: EASE.survey }
+        ),
         animate(
           wipe,
           { clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"] },

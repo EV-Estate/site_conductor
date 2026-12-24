@@ -695,98 +695,6 @@
     "en": "Download {title} as PDF",
     "t": "Télécharger {title} en PDF"
   },
-  "footer.cabinet": {
-    "en": "Cabinet",
-    "t": "Mon espace"
-  },
-  "footer.company": {
-    "en": "Company",
-    "t": "Société"
-  },
-  "footer.description": {
-    "en": "EV Investment is a registered real estate advisory and investment management fund specializing in premium coastal developments in Quy Nhon, Binh Dinh province, Vietnam.",
-    "t": "EV Investment est un fonds agréé de conseil immobilier et de gestion d'investissements, spécialisé dans les programmes côtiers haut de gamme à Quy Nhon, province de Binh Dinh, au Vietnam."
-  },
-  "footer.explore": {
-    "en": "Explore",
-    "t": "Explorer"
-  },
-  "footer.fieldNotes": {
-    "en": "Field Notes & Research",
-    "t": "Notes de terrain & Recherche"
-  },
-  "footer.investors": {
-    "en": "Investors",
-    "t": "Investisseurs"
-  },
-  "footer.legal.privacy": {
-    "en": "Privacy",
-    "t": "Confidentialité"
-  },
-  "footer.legal.risk": {
-    "en": "Risk disclosure",
-    "t": "Information sur les risques"
-  },
-  "footer.legal.terms": {
-    "en": "Terms",
-    "t": "Conditions"
-  },
-  "footer.newsletter.blurb": {
-    "en": "Subscribe, to receive our macro reports",
-    "t": "Abonnez-vous pour recevoir nos rapports macroéconomiques"
-  },
-  "footer.newsletter.duplicate": {
-    "en": "You're already on the list.",
-    "t": "Vous êtes déjà inscrit."
-  },
-  "footer.newsletter.error": {
-    "en": "Something went wrong — please try again.",
-    "t": "Une erreur est survenue — veuillez réessayer."
-  },
-  "footer.newsletter.invalidEmail": {
-    "en": "Enter a valid email address.",
-    "t": "Saisissez une adresse e-mail valide."
-  },
-  "footer.newsletter.join": {
-    "en": "Join",
-    "t": "S'abonner"
-  },
-  "footer.newsletter.networkError": {
-    "en": "Network error — please try again.",
-    "t": "Erreur réseau — veuillez réessayer."
-  },
-  "footer.newsletter.placeholder": {
-    "en": "Institutional Email",
-    "t": "E-mail institutionnel"
-  },
-  "footer.newsletter.success": {
-    "en": "You're on the list — welcome.",
-    "t": "Vous êtes inscrit — bienvenue."
-  },
-  "footer.office.hcmc.address": {
-    "en": "Deutsches Haus, 33 Le Duan Blvd, District 1, Ho Chi Minh City, Vietnam",
-    "t": "Deutsches Haus, 33 boulevard Le Duan, District 1, Hô Chi Minh-Ville, Vietnam"
-  },
-  "footer.office.hcmc.name": {
-    "en": "Ho Chi Minh Representative",
-    "t": "Bureau de représentation de Hô Chi Minh"
-  },
-  "footer.office.hq.address": {
-    "en": "102 An Duong Vuong St, Nguyen Van Cu Ward, Quy Nhon City, Vietnam",
-    "t": "102 rue An Duong Vuong, quartier Nguyen Van Cu, Quy Nhon, Vietnam"
-  },
-  "footer.office.hq.name": {
-    "en": "Quy Nhon Head Office",
-    "t": "Siège de Quy Nhon"
-  },
-  "footer.reports": {
-    "en": "Reports",
-    "t": "Rapports"
-  },
-  "footer.rights": {
-    "en": "All rights reserved.",
-    "t": "Tous droits réservés."
-  },
   "footer.stamp.asOf": {
     "en": "Figures as of",
     "t": "Chiffres au"
@@ -802,6 +710,14 @@
   "footer.stamp.notToScale": {
     "en": "Not to scale",
     "t": "Pas à l’échelle"
+  },
+  "footer.stamp.pages": {
+    "en": "Pages",
+    "t": "Pages"
+  },
+  "footer.stamp.project": {
+    "en": "Project",
+    "t": "Projet"
   },
   "footer.stamp.risk": {
     "en": "Risk",
@@ -1624,12 +1540,12 @@
     "t": "Recrutement"
   },
   "meta.home.description": {
-    "en": "Through Vietnam, with Quy-Nhon based fund, - we have direct pulse on Real Estate and tourist flows. Follow the money.",
-    "t": "Par le Vietnam, avec un fonds basé à Quy Nhon — nous avons le pouls direct de l’immobilier et des flux touristiques. Suivez l’argent."
+    "en": "EV Estate is a fund that buys coastal rental property in Quy Nhon, Vietnam. Buy units at the posted NAV and follow them in an online cabinet.",
+    "t": "EV Estate est un fonds qui achète de l’immobilier locatif côtier à Quy Nhon, au Vietnam. Achetez des parts à la VL publiée et suivez-les dans un espace en ligne."
   },
   "meta.home.tagline": {
-    "en": "Invest in China+1 narrative",
-    "t": "Investir dans la stratégie Chine+1"
+    "en": "coastal rental property in Quy Nhon, by the unit",
+    "t": "l’immobilier locatif côtier à Quy Nhon, part par part"
   },
   "meta.privacy.description": {
     "en": "What personal data EV Investment collects, why, who processes it, and your rights over it.",
@@ -1706,10 +1622,6 @@
   "nav.hiring": {
     "en": "Hiring",
     "t": "Carrières"
-  },
-  "nav.home": {
-    "en": "Home",
-    "t": "Accueil"
   },
   "nav.how": {
     "en": "How it works",
