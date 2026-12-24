@@ -3,6 +3,7 @@ import { DEFAULT_LOCALE, localePath, type Locale } from "@evinvest/i18n";
 import { SITE, ROUTES } from "@/shared/config/site";
 import { alternateLocales, hreflangAlternates } from "@/shared/seo/hreflang";
 import { ASSETS } from "@/shared/config/assets";
+import { BUILDING_SLUGS } from "@/entities/building";
 import { allPublications, documentLocales } from "@/entities/publication";
 import { listVacancies, vacancyCacheOptions } from "@/entities/vacancy";
 
@@ -142,5 +143,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }))
   );
 
-  return [...staticEntries, ...articleEntries, ...vacancyEntries];
+  const buildingEntries: MetadataRoute.Sitemap = BUILDING_SLUGS.flatMap(slug =>
+    perLocale(`/buildings/${slug}`, () => ({
+      changeFrequency: "monthly",
+      priority: 0.6,
+    }))
+  );
+
+  return [
+    ...staticEntries,
+    ...buildingEntries,
+    ...articleEntries,
+    ...vacancyEntries,
+  ];
 }

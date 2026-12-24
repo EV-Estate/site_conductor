@@ -10,6 +10,7 @@
 @import "tw-animate-css";
 @import "@evinvest/uikit/styles/tokens.css";
 @import "./survey.css";
+@import "./building.css";
 
 /* `prose` typography for document microfrontends rendered in light DOM
    (research articles — see shared/mfe/RemoteDocument). */
