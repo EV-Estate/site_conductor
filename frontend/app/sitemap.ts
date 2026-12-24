@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { DEFAULT_LOCALE, localePath, type Locale } from "@evinvest/i18n";
+import { localePath, type Locale } from "@evinvest/i18n";
 import { SITE, ROUTES } from "@/shared/config/site";
 import { alternateLocales, hreflangAlternates } from "@/shared/seo/hreflang";
 import { BUILDING_SLUGS } from "@/entities/building";
