@@ -1,6 +1,6 @@
-import { animate, inView, scroll } from "motion";
+import { animate, inView } from "motion";
 
-import { heading, rise, rules } from "@/shared/ui/motion";
+import { heading, rise, rules, scrollLinked } from "@/shared/ui/motion";
 
 import { draw, pin } from "./sheet-parts";
 
@@ -58,7 +58,7 @@ export function playSheet(root: HTMLElement): () => void {
   const frame = lead?.closest<HTMLElement>("[data-print]");
   if (lead && frame && window.matchMedia("(min-width: 900px)").matches)
     cleanups.push(
-      scroll(
+      scrollLinked(
         animate(
           lead,
           { y: ["-2.6%", "2.6%"], scale: [1.06, 1.06] },

@@ -29,6 +29,7 @@ export { SplitText, type SplitTextProps } from "./split-text";
 export { CountUp, type CountUpProps } from "./count-up";
 export { lines } from "./lines";
 export { reducedMotion } from "./reduced-motion";
+export { scrollLinked } from "./scroll-linked";
 export { countUp, type CountUpOptions } from "./count-up-text";
 export {
   heading,

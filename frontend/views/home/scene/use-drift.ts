@@ -1,7 +1,9 @@
 "use client";
 
-import { animate, scroll } from "motion";
+import { animate } from "motion";
 import { useEffect, type RefObject } from "react";
+
+import { scrollLinked } from "@/shared/ui/motion";
 
 import { useWide } from "./use-media";
 
@@ -38,7 +40,10 @@ export function useDrift(anchor: RefObject<HTMLElement | null>, calm: boolean) {
       const section = root.querySelector(`[data-survey="${target}"]`);
       if (!node || !section) return [];
       const animation = animate(node, { y: [...y] }, { ease: "linear" });
-      const stop = scroll(animation, { target: section, offset: [...offset] });
+      const stop = scrollLinked(animation, {
+        target: section,
+        offset: [...offset],
+      });
       return [
         () => {
           stop();
