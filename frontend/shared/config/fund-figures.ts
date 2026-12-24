@@ -1,13 +1,13 @@
 // The fund's headline figures — the ONLY place a number about the fund is typed.
 //
-// Every surface that quotes the fund (the hero ribbon in both A/B variants, and
-// whatever closing block or trust line lands next) reads these, so a figure can
+// Every surface that quotes the fund (the home page's figures, the footer's
+// "as of" date) reads these, so a figure can
 // never be updated in one section and left stale in another. Formatting per
 // locale lives in `shared/lib/fund-figures.ts`; nothing renders a raw value.
 //
 // SHARED WITH THE CABINET. banking's login page (`cabinet/frontend/views/login/
 // ui/brand-panel.tsx`, currently "18.4 % / $120M+") must show the SAME values —
-// a visitor who clicks through from the hero must not watch the fund contradict
+// a visitor who clicks through from this site must not watch the fund contradict
 // itself one page later (site_conductor #204, banking #385). The two repos do
 // not share code; until this object moves into an `@evinvest/*` package, the
 // cabinet mirrors it field for field, and a change here is a change there.
@@ -25,7 +25,7 @@ export interface FundFigures {
   /**
    * ISO 8601 calendar date the figures were last confirmed on. `undefined`
    * means nobody has confirmed them yet and the "as of" line MUST NOT render —
-   * a placeholder date on the hero reads as a fact.
+   * a placeholder date on the page reads as a fact.
    */
   readonly asOf: string | undefined;
   /**

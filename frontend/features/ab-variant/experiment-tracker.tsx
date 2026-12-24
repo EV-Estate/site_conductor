@@ -31,9 +31,9 @@ export { useExperimentEvent } from "@evinvest/experiments/react";
  * @example
  * ```tsx
  * export async function Hero() {
- *   const variant = await getVariant("hero");
+ *   const variant = await getVariant("team_office");
  *   return (
- *     <ExperimentTracker experiment="hero" variant={variant}>
+ *     <ExperimentTracker experiment="team_office" variant={variant}>
  *       {match(variant, { a: <HeroA />, b: <HeroB /> })}
  *     </ExperimentTracker>
  *   );
