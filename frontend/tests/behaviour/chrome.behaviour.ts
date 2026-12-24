@@ -180,9 +180,7 @@ test.describe("on a phone", () => {
   }
 });
 
-// Known defect: the approved prototype starts with a "Skip to content" link, the
-// site has none. Remove `test.fail` when it is added.
-test.fail("the first tab stop skips to the content", async ({ page }) => {
+test("the first tab stop skips to the content", async ({ page }) => {
   await open(page, "/");
 
   await page.keyboard.press("Tab");

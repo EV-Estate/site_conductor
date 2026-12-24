@@ -15,6 +15,10 @@
     "en": "Site menu",
     "t": "Menu trang web"
   },
+  "a11y.skipToContent": {
+    "en": "Skip to content",
+    "t": "Chuyển đến nội dung"
+  },
   "apply.form.email.placeholder": {
     "en": "jane@fund.com",
     "t": "an@fund.com"

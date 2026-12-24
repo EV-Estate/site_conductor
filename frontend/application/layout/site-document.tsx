@@ -2,7 +2,7 @@ import { Suspense, type ReactNode } from "react";
 import Script from "next/script";
 import type { Locale } from "@evinvest/i18n";
 import { I18nProvider } from "@evinvest/i18n/react";
-import { messagesFor } from "@/shared/config/i18n";
+import { messagesFor, translate } from "@/shared/config/i18n";
 import { fontInter } from "@/application/styles/fonts";
 import { Providers } from "@/application/providers";
 import { ErrorMonitoringProvider } from "@/features/error-monitoring";
@@ -31,6 +31,7 @@ export function SiteDocument({
   locale: Locale;
   children: ReactNode;
 }) {
+  const t = translate(locale);
   return (
     <html
       lang={locale}
@@ -39,6 +40,13 @@ export function SiteDocument({
     >
       <body>
         <DarkReaderHydrationFilter />
+        {/* First in the tab order; off screen until it has the focus. */}
+        <a
+          href="#content"
+          className="fixed top-2.5 left-2.5 z-[70] -translate-y-[200%] bg-ink px-4.5 py-3 text-background focus:translate-y-0"
+        >
+          {t("a11y.skipToContent", "Skip to content")}
+        </a>
         <ErrorMonitoringProvider>
           {/* English is authored inline at each call site, so an `en` reader
               needs no catalogue serialised into the RSC payload at all. */}
@@ -62,7 +70,9 @@ export function SiteDocument({
                   <PostHogPageView />
                 </Suspense>
                 <Header locale={locale} />
-                {children}
+                <div id="content" tabIndex={-1} className="outline-none">
+                  {children}
+                </div>
                 <Footer locale={locale} />
               </PostHogProvider>
               <DevAbPanel />

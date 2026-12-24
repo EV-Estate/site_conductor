@@ -15,6 +15,10 @@
     "en": "Site menu",
     "t": "Меню сайта"
   },
+  "a11y.skipToContent": {
+    "en": "Skip to content",
+    "t": "Перейти к содержимому"
+  },
   "apply.form.email.placeholder": {
     "en": "jane@fund.com",
     "t": "ivan@fund.com"
