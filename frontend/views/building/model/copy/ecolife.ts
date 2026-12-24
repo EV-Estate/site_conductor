@@ -34,6 +34,17 @@ export const ecolife = (t: Translate): BuildingCopy => ({
         "Image: developer’s materials, via quynhonhomes.vn"
       ),
     },
+    advert: {
+      alt: t(
+        "building.ecolife.advert.alt",
+        "Advertising picture of the white tower against a painted sky with birds."
+      ),
+      caption: t(
+        "building.ecolife.advert.caption",
+        "A retouched picture, not a plain photo."
+      ),
+      credit: t("building.credit.own", "Image: developer’s materials"),
+    },
     "plan-floor": {
       alt: t(
         "building.ecolife.plan-floor.alt",

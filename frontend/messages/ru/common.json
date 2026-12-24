@@ -211,6 +211,14 @@
     "en": "Điện Biên Phủ street, Quy Nhơn",
     "t": "Улица Дьен Бьен Фу, Куинён"
   },
+  "building.ecolife.advert.alt": {
+    "en": "Advertising picture of the white tower against a painted sky with birds.",
+    "t": "Рекламная картинка белой башни на фоне нарисованного неба с птицами."
+  },
+  "building.ecolife.advert.caption": {
+    "en": "A retouched picture, not a plain photo.",
+    "t": "Это отретушированная картинка, а не обычная фотография."
+  },
   "building.ecolife.aerial.alt": {
     "en": "Daytime aerial photo of a white tower on a city street, with a river, a bridge and a lagoon behind it.",
     "t": "Дневной снимок с воздуха: белая башня на городской улице, за ней река, мост и лагуна."
@@ -582,6 +590,14 @@
   "building.vina2.plan-floor.caption": {
     "en": "Floors 5 to 16. Blue marks a studio, pink a one-bedroom home and green a two-bedroom home.",
     "t": "Этажи с 5 по 16. Синий — студия, розовый — квартира с одной спальней, зелёный — с двумя."
+  },
+  "building.vina2.river.alt": {
+    "en": "Render of a white tower with a rounded corner and a patterned dark podium, above a line of trees and water.",
+    "t": "Рендер белой башни со скруглённым углом и узорчатым тёмным основанием над линией деревьев и водой."
+  },
+  "building.vina2.river.caption": {
+    "en": "The tower from across the water.",
+    "t": "Башня с другого берега."
   },
   "building.vina2.street.alt": {
     "en": "Render of the tower from the street, with people, trees and a pond. An agency logo lies over the picture.",

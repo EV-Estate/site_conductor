@@ -13,7 +13,7 @@
         "Floors 4 to 28 hold apartments. The five-star rooms on floors 29 to 41 are run as the Grand Hyams Hotel, and there is a sky bar at the top.",
         "Construction started in 2017, and the building has operated since 2022. Ownership certificates are still being issued."
       ],
-      "as_of": "2026-11-17",
+      "as_of": "2026-06-23",
       "images": [
         {
           "id": "aerial",
@@ -42,7 +42,7 @@
         "The plot covers 5,246 m². The plan combines tourism apartments and a hotel to a five-star standard, operated to the Wyndham standard, with smart-home systems.",
         "Construction started in June 2022. The building is not handed over yet, and the number of floors is to be confirmed."
       ],
-      "as_of": "2026-11-17",
+      "as_of": "2026-06-20",
       "images": [
         {
           "id": "exterior",
@@ -95,7 +95,7 @@
         "The buildings follow a four-star standard for seafront tourism apartments, with shops at street level.",
         "The structure reached its full height in 2021. The project was completed in December 2023 and handed over in early 2024."
       ],
-      "as_of": "2026-11-17",
+      "as_of": "2026-06-20",
       "images": [
         {
           "id": "exterior",
@@ -124,7 +124,7 @@
         "The project launched in 2025. The specification is not final yet, so details on this sheet can change.",
         "The building is under construction and is not handed over. We will add photos when we have them."
       ],
-      "as_of": "2026-11-17",
+      "as_of": "2026-06-20",
       "images": [
         {
           "id": "interior",
@@ -153,7 +153,7 @@
         "It stands between the hills and the sea, so homes look to the mountains, the water or the city. They have one to three bedrooms, above a podium with shophouses.",
         "The building is completed, and ownership certificates are available. Armo, the developer, is based in Bình Định."
       ],
-      "as_of": "2026-11-17",
+      "as_of": "2026-06-20",
       "images": [
         {
           "id": "exterior",
@@ -218,7 +218,7 @@
         "Capital House, the developer, is a Hà Nội company that specialises in green buildings. It is behind the Ecolife and Ecohome brands.",
         "The building is completed and handed over. Ownership certificates are issued."
       ],
-      "as_of": "2026-11-17",
+      "as_of": "2026-06-20",
       "images": [
         {
           "id": "aerial",
@@ -231,6 +231,18 @@
           "width": 1280,
           "height": 720,
           "cover": true
+        },
+        {
+          "id": "advert",
+          "src": "/mfe/analytics/seed/ecolife/advert.jpg",
+          "kind": "render",
+          "medium": "render",
+          "alt": "Advertising picture of the white tower against a painted sky with birds.",
+          "caption": "A retouched picture, not a plain photo.",
+          "credit": "Image: developer’s materials",
+          "width": 600,
+          "height": 556,
+          "cover": false
         },
         {
           "id": "plan-floor",
@@ -259,8 +271,20 @@
         "It has a pool and a podium of shophouses. Homes range from studios to three bedrooms and look to the Hà Thanh river and the Thị Nại lagoon.",
         "VINA2 built and developed the project. It was handed over from early 2024, and residents live there now."
       ],
-      "as_of": "2026-11-17",
+      "as_of": "2026-06-20",
       "images": [
+        {
+          "id": "river",
+          "src": "/mfe/analytics/seed/vina2_panorama/river.jpg",
+          "kind": "render",
+          "medium": "render",
+          "alt": "Render of a white tower with a rounded corner and a patterned dark podium, above a line of trees and water.",
+          "caption": "The tower from across the water.",
+          "credit": "Image: developer’s materials, via quynhonhomes.vn",
+          "width": 1134,
+          "height": 665,
+          "cover": true
+        },
         {
           "id": "street",
           "src": "/mfe/analytics/seed/vina2_panorama/real.jpg",
@@ -271,7 +295,7 @@
           "credit": "Image: developer’s materials, via quynhonhomes.vn",
           "width": 1995,
           "height": 1026,
-          "cover": true
+          "cover": false
         },
         {
           "id": "plan-floor",

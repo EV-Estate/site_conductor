@@ -211,6 +211,14 @@
     "en": "Điện Biên Phủ street, Quy Nhơn",
     "t": "Đường Điện Biên Phủ, Quy Nhơn"
   },
+  "building.ecolife.advert.alt": {
+    "en": "Advertising picture of the white tower against a painted sky with birds.",
+    "t": "Hình quảng cáo toà tháp trắng trên nền trời vẽ có chim bay."
+  },
+  "building.ecolife.advert.caption": {
+    "en": "A retouched picture, not a plain photo.",
+    "t": "Đây là hình đã chỉnh sửa, không phải ảnh chụp thông thường."
+  },
   "building.ecolife.aerial.alt": {
     "en": "Daytime aerial photo of a white tower on a city street, with a river, a bridge and a lagoon behind it.",
     "t": "Ảnh chụp từ trên cao ban ngày: tòa tháp trắng trên phố, phía sau là sông, cầu và đầm."
@@ -582,6 +590,14 @@
   "building.vina2.plan-floor.caption": {
     "en": "Floors 5 to 16. Blue marks a studio, pink a one-bedroom home and green a two-bedroom home.",
     "t": "Tầng 5 đến 16. Xanh dương là studio, hồng là căn một phòng ngủ, xanh lá là căn hai phòng ngủ."
+  },
+  "building.vina2.river.alt": {
+    "en": "Render of a white tower with a rounded corner and a patterned dark podium, above a line of trees and water.",
+    "t": "Phối cảnh toà tháp trắng với góc bo tròn và khối đế sẫm màu có hoa văn, phía trên hàng cây và mặt nước."
+  },
+  "building.vina2.river.caption": {
+    "en": "The tower from across the water.",
+    "t": "Toà tháp nhìn từ bên kia mặt nước."
   },
   "building.vina2.street.alt": {
     "en": "Render of the tower from the street, with people, trees and a pond. An agency logo lies over the picture.",

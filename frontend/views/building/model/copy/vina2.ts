@@ -20,6 +20,20 @@ export const vina2 = (t: Translate): BuildingCopy => ({
     ),
   ],
   images: {
+    river: {
+      alt: t(
+        "building.vina2.river.alt",
+        "Render of a white tower with a rounded corner and a patterned dark podium, above a line of trees and water."
+      ),
+      caption: t(
+        "building.vina2.river.caption",
+        "The tower from across the water."
+      ),
+      credit: t(
+        "building.credit.agency",
+        "Image: developer’s materials, via quynhonhomes.vn"
+      ),
+    },
     street: {
       alt: t(
         "building.vina2.street.alt",
