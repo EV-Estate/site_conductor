@@ -11,7 +11,7 @@ const eslintConfig = [
   {
     // shared/api/generated is an auto-generated artifact (npm run gen:api);
     // it's already prettier-formatted by codegen, so keep it out of lint churn.
-    ignores: [".next/**", "node_modules/**", "dist/**", "shared/api/generated/**", "test-results/", "playwright-report/"], // the latter two rewritten by a concurrent `visual` particle
+    ignores: [".next/**", "node_modules/**", "dist/**", "scripts/**/*.cjs", "shared/api/generated/**", "test-results/", "playwright-report/"], // the latter two rewritten by a concurrent `visual` particle
   },
   {
     rules: {

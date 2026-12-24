@@ -33,7 +33,7 @@ export function LegalPage({
               placeholder text for binding terms; it drops out on its own once
               the model sets status: "final". */}
           {status === "draft" && (
-            <Alert variant="info" className="mb-10">
+            <Alert tone="info" className="mb-10">
               <AlertTitle>
                 {t("legal.draft.title", "Draft — pending legal review")}
               </AlertTitle>
