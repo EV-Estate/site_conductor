@@ -4,7 +4,7 @@ export interface DocumentCardProps {
   /** Already formatted for display, e.g. `May 2026`. */
   date: string;
   title: string;
-  /** Optional Playfair-italic pull-quote — the card's one typographic accent. */
+  /** Optional italic serif-role pull-quote — the card's one typographic accent. */
   quote?: string;
   /** Runs longer than a media card's: this card's job is to give space to text. */
   excerpt: string;

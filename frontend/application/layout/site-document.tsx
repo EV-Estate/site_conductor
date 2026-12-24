@@ -3,7 +3,7 @@ import Script from "next/script";
 import type { Locale } from "@evinvest/i18n";
 import { I18nProvider } from "@evinvest/i18n/react";
 import { messagesFor } from "@/shared/config/i18n";
-import { fontInter, fontPlayfair } from "@/application/styles/fonts";
+import { fontInter } from "@/application/styles/fonts";
 import { Providers } from "@/application/providers";
 import { ErrorMonitoringProvider } from "@/features/error-monitoring";
 import { PostHogProvider, PostHogPageView } from "@/features/analytics";
@@ -34,7 +34,7 @@ export function SiteDocument({
   return (
     <html
       lang={locale}
-      className={`dark ${fontInter.variable} ${fontPlayfair.variable}`}
+      className={`dark ${fontInter.variable}`}
       suppressHydrationWarning
     >
       <body>

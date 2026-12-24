@@ -1,36 +1,30 @@
 # Fonts
 
-Four subset `.woff2` faces, loaded by [`./index.ts`](./index.ts) through
+Two subset `.woff2` faces, loaded by [`./index.ts`](./index.ts) through
 `next/font/local`. They are committed as real bytes (not LFS — see
 [`.gitattributes`](./.gitattributes)) because `next build` reads them and the
 production image builds hermetically under Nix.
 
 ## Why they are subset
 
-The upstream variable TTFs are **5.0 MB** across the four faces, and `next/font`
-emits a `<link rel=preload>` for _every_ `src` entry. On a cold visit the hero's
-96px Playfair headline therefore painted in the fallback face for most of a
-second before swapping — the flicker this pipeline exists to remove.
+The upstream variable TTFs are large, and `next/font` emits a
+`<link rel=preload>` for _every_ `src` entry.
 
-| Face            | Upstream `.ttf` | Subset `.woff2` |
-| --------------- | --------------: | --------------: |
-| Inter           |          854 KB |          239 KB |
-| Inter Italic    |          883 KB |          264 KB |
-| Playfair        |        1 620 KB |          178 KB |
-| Playfair Italic |        1 732 KB |          209 KB |
-| **Total**       |    **5 089 KB** |      **890 KB** |
+| Face         | Upstream `.ttf` | Subset `.woff2` |
+| ------------ | --------------: | --------------: |
+| Inter        |          854 KB |          239 KB |
+| Inter Italic |          883 KB |          264 KB |
+| **Total**    |    **1 737 KB** |      **503 KB** |
 
 ## Coverage
 
 Latin-1, Latin Extended-A/B, combining marks, Vietnamese (`U+1EA0–1EF9` plus the
 horned/barred letters — Quy Nhơn, Đà Nẵng and friends appear in copy), Greek,
 punctuation, currency, letterlike, arrows, math operators, geometric shapes and
-dingbats. Inter additionally carries Cyrillic (`U+0400–04FF`) for the
-concept-interface toast in `shared/lib/utils.ts`; Playfair does not — headings
-are never Cyrillic.
+dingbats, and Cyrillic (`U+0400–04FF`) for the Russian locale.
 
-The ranges are not guesswork: **the analytics overview tile is part of the
-corpus.** It mounts in light DOM on the homepage, in our fonts, and sets financial
+The ranges are not guesswork: **the analytics dashboard is part of the
+corpus.** It mounts in light DOM on `/analytics`, in our fonts, and sets financial
 notation in Greek (`Δ`, `Σ`, `ρ`, `γ`) and marks rows with `✓` / `★`, none of which
 appear anywhere in this repo's own sources (its copy lives in EV-Estate/analytics).
 Re-scan the shipped bytes and that repo's sources, not just `app/`+`views/`, before
@@ -48,22 +42,16 @@ print(''.join(sorted(c)))
 PY
 ```
 
-Playfair genuinely has no `✓ ★ γ ρ Σ` upstream — those are Inter's, and every
-place they render is sans. `ℹ` is absent from Inter upstream but only ever goes
-to `console.log`.
+`ℹ` is absent from Inter upstream but only ever goes to `console.log`.
 
-Both families keep their `opsz` axis: browsers apply `font-optical-sizing: auto`
-by default, and it is doing real work at the hero's 96px. Playfair's `wdth` axis
-is instanced out at its default `112.5` — nothing sets `font-stretch`, and the
-axis cost ~30% of the file.
+Inter keeps its `opsz` axis: browsers apply `font-optical-sizing: auto` by
+default, and it is doing real work on the large headlines.
 
 ## Regenerating
 
 Upstream sources are the Google Fonts releases —
-[Inter](https://github.com/googlefonts/inter/releases),
-[Playfair](https://github.com/googlefonts/playfair) (the redesigned
-`opsz,wdth,wght` family, _not_ Playfair Display). Drop the four variable TTFs in
-this folder, then:
+[Inter](https://github.com/googlefonts/inter/releases). Drop the two variable
+TTFs in this folder, then:
 
 ```sh
 pip install fonttools brotli
@@ -74,19 +62,11 @@ sub() { python -m fontTools.subset "$1" --output-file="$2" --flavor=woff2 \
   --unicodes="$3" --layout-features="$FEAT" --name-IDs='*' --name-legacy \
   --notdef-outline --recalc-bounds --drop-tables+=DSIG; }
 
-# Playfair: pin wdth to its default first, then subset.
-for s in '' '-Italic'; do
-  python -m fontTools.varLib.instancer \
-    "Playfair${s}-VariableFont_opsz,wdth,wght.ttf" wdth=112.5 -o "pf${s}.ttf"
-done
-sub pf.ttf        Playfair-Variable.woff2        "$BASE"
-sub pf-Italic.ttf Playfair-Italic-Variable.woff2 "$BASE"
 sub 'Inter-VariableFont_opsz,wght.ttf'        Inter-Variable.woff2        "$BASE,U+0400-04FF"
 sub 'Inter-Italic-VariableFont_opsz,wght.ttf' Inter-Italic-Variable.woff2 "$BASE,U+0400-04FF"
 
-rm -f pf.ttf pf-Italic.ttf *VariableFont*.ttf
+rm -f *VariableFont*.ttf
 ```
 
-Widening `BASE` is cheap for Inter and expensive for Playfair — measure before
-adding a range, and drop anything that only ever appears in source comments (the
+Measure before widening `BASE`, and drop anything that only ever appears in source comments (the
 box-drawing rules, for one).

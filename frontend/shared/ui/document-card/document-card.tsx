@@ -8,7 +8,7 @@ import type { DocumentCardProps } from "./types";
  * aspect-ratio box anywhere, so nothing on this card can look like an image that
  * failed to load. It is a filled page instead: a teal spine on the left edge,
  * and the space a plate spends on a photograph spent on type — kind/date, a
- * Playfair title, a pull-quote, and a longer excerpt than a media card carries.
+ * serif-role title, a pull-quote, and a longer excerpt than a media card carries.
  *
  * `h-full` is safe: the excerpt grows, so the footer pins to the bottom and the
  * card lines up with media cards sharing its grid row.

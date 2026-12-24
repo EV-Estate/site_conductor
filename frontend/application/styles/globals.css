@@ -28,6 +28,13 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* One family. uikit's Oldschool theme, this site's default
+   (scripts/postcss-default-theme.cjs), sets its serif role to Playfair, which the
+   app does not load: every `font-serif` call site reads this instead. */
+:root {
+  --brand-font-serif: var(--font-inter);
+}
+
 :root {
   /* The brand mark uikit's `Logo` masks. The kit ships no artwork, so these two
      are the whole contract: the lockup itself (staged into public/assets from the
