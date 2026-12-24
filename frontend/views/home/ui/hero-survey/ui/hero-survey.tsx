@@ -3,6 +3,7 @@ import { Button } from "@evinvest/uikit";
 import Link from "next/link";
 import type { FC } from "react";
 
+import { CtaTracker } from "@/features/analytics";
 import { translate } from "@/shared/config/i18n";
 import { CABINET_URL } from "@/shared/config/site";
 
@@ -27,22 +28,31 @@ export const HeroSurvey: FC<{ locale: Locale }> = ({ locale }) => {
             )}
           </p>
           <div className="sv-actions">
-            <Button
-              href={CABINET_URL}
-              size="lg"
-              className="sv-cta h-13 rounded-none px-6.5"
+            {/* The names the funnel already has for the hero row. */}
+            <CtaTracker
+              event="hero_cta_clicked"
+              props={{ location: "hero", variant: "a" }}
+              names={{ cabinet: "open_cabinet" }}
             >
-              {t("home.survey.cta", "Open the cabinet")}
-              <Arrow />
-            </Button>
-            <Link
-              href={localePath(locale, "/publications/whitepaper")}
-              className="sv-link"
-            >
-              <span>
-                {t("home.survey.whitepaperLink", "Read the whitepaper")}
-              </span>
-            </Link>
+              <Button
+                href={CABINET_URL}
+                data-cta="cabinet"
+                size="lg"
+                className="sv-cta h-13 rounded-none px-6.5"
+              >
+                {t("home.survey.cta", "Open the cabinet")}
+                <Arrow />
+              </Button>
+              <Link
+                href={localePath(locale, "/publications/whitepaper")}
+                data-cta="whitepaper"
+                className="sv-link"
+              >
+                <span>
+                  {t("home.survey.whitepaperLink", "Read the whitepaper")}
+                </span>
+              </Link>
+            </CtaTracker>
           </div>
           <p className="sv-quiet">
             {t(

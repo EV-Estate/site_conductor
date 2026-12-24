@@ -83,6 +83,10 @@ export async function generateMetadata({
   };
 }
 
+// The buildings are read from analytics: BUILDINGS_REVALIDATE_SECONDS, which
+// segment config can only take as a literal.
+export const revalidate = 3600;
+
 export default async function Page({
   params,
 }: {

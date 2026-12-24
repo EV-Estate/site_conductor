@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { FC } from "react";
 
 import type { Building } from "@/entities/building";
+import { CtaTracker } from "@/features/analytics";
 import { translate } from "@/shared/config/i18n";
 import { CABINET_URL } from "@/shared/config/site";
 
@@ -35,14 +36,20 @@ export const SitePlan: FC<{ locale: Locale; buildings: Building[] }> = ({
                 )}
               </p>
               <div className="sv-actions" data-rise>
-                <Button
-                  href={CABINET_URL}
-                  size="lg"
-                  className="sv-cta h-13 rounded-none px-6.5"
+                <CtaTracker
+                  event="cta_clicked"
+                  props={{ location: "close", variant: "control" }}
                 >
-                  {t("home.survey.cta", "Open the cabinet")}
-                  <Arrow />
-                </Button>
+                  <Button
+                    href={CABINET_URL}
+                    data-cta="cabinet"
+                    size="lg"
+                    className="sv-cta h-13 rounded-none px-6.5"
+                  >
+                    {t("home.survey.cta", "Open the cabinet")}
+                    <Arrow />
+                  </Button>
+                </CtaTracker>
                 <Link
                   href={localePath(locale, "/publications/whitepaper")}
                   className="sv-link"
