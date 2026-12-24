@@ -4,8 +4,8 @@
     "t": "Đóng menu"
   },
   "a11y.homeLink": {
-    "en": "EV Investment — home",
-    "t": "EV Investment — trang chủ"
+    "en": "EV Estate — home",
+    "t": "EV Estate — trang chủ"
   },
   "a11y.openMenu": {
     "en": "Open menu",
@@ -87,6 +87,526 @@
     "en": "Which of these describe you?",
     "t": "Điều nào dưới đây đúng với bạn?"
   },
+  "building.about": {
+    "en": "About this building",
+    "t": "Về tòa nhà này"
+  },
+  "building.all": {
+    "en": "All buildings",
+    "t": "Tất cả tòa nhà"
+  },
+  "building.calla.about.1": {
+    "en": "A 29-floor tower, about 100 m tall, in the Vũng Chua green urban area. The beach is about 800 m away.",
+    "t": "Tòa tháp 29 tầng, cao khoảng 100 m, trong khu đô thị xanh Vũng Chua. Bãi biển cách đó khoảng 800 m."
+  },
+  "building.calla.about.2": {
+    "en": "It stands between the hills and the sea, so homes look to the mountains, the water or the city. They have one to three bedrooms, above a podium with shophouses.",
+    "t": "Tòa nhà nằm giữa đồi và biển, nên các căn hộ nhìn ra núi, biển hoặc thành phố. Căn hộ có từ một đến ba phòng ngủ, phía trên khối đế có shophouse."
+  },
+  "building.calla.about.3": {
+    "en": "The building is completed, and ownership certificates are available. Armo, the developer, is based in Bình Định.",
+    "t": "Tòa nhà đã hoàn thành và đã có giấy chứng nhận sở hữu. Chủ đầu tư Armo có trụ sở tại Bình Định."
+  },
+  "building.calla.address": {
+    "en": "Vũng Chua green urban area, road QL1D, Ghềnh Ráng",
+    "t": "Khu đô thị xanh Vũng Chua, đường QL1D, Ghềnh Ráng"
+  },
+  "building.calla.exterior.alt": {
+    "en": "Render of a white tower with two angled wings at dusk, above a dark shop podium.",
+    "t": "Phối cảnh tòa tháp trắng với hai cánh xiên lúc chạng vạng, phía trên khối đế thương mại màu tối."
+  },
+  "building.calla.exterior.caption": {
+    "en": "The tower at dusk, beside a shopping centre.",
+    "t": "Tòa tháp lúc chạng vạng, bên cạnh trung tâm mua sắm."
+  },
+  "building.calla.interior.alt": {
+    "en": "Render of a narrow living room with a brown sofa, a small table, a plant and long curtains.",
+    "t": "Phối cảnh phòng khách hẹp với sofa nâu, bàn nhỏ, cây xanh và rèm dài."
+  },
+  "building.calla.interior.caption": {
+    "en": "A typical living room, as the developer drew it.",
+    "t": "Phòng khách điển hình theo bản vẽ của chủ đầu tư."
+  },
+  "building.calla.look": {
+    "en": "Shops at street level, homes above",
+    "t": "Cửa hàng ở tầng trệt, căn hộ phía trên"
+  },
+  "building.calla.mark.centre": {
+    "en": "Shopping centre",
+    "t": "Trung tâm mua sắm"
+  },
+  "building.calla.mark.shops": {
+    "en": "Shops",
+    "t": "Cửa hàng"
+  },
+  "building.calla.plan-floor.alt": {
+    "en": "Coloured plan of a typical floor with two wings of homes and the lifts in the corner between the wings.",
+    "t": "Mặt bằng tầng điển hình có tô màu, với hai cánh căn hộ và thang máy ở góc giữa hai cánh."
+  },
+  "building.calla.plan-floor.caption": {
+    "en": "Most floors from 5 to 27. Colours show the home type: yellow has three bedrooms, pink and orange have two, and cream has one.",
+    "t": "Đa số các tầng từ 5 đến 27. Màu thể hiện loại căn: vàng là ba phòng ngủ, hồng và cam là hai, kem là một."
+  },
+  "building.calla.plan-home.alt": {
+    "en": "Plan and cutaway view of a home with three bedrooms, two bathrooms, a living room and a balcony.",
+    "t": "Mặt bằng và phối cảnh cắt của căn ba phòng ngủ, hai phòng tắm, phòng khách và ban công."
+  },
+  "building.calla.plan-home.caption": {
+    "en": "A typical home with three bedrooms and two bathrooms. The small key plan shows its place on the floor.",
+    "t": "Căn điển hình ba phòng ngủ, hai phòng tắm. Sơ đồ nhỏ cho biết vị trí căn trên tầng."
+  },
+  "building.calla.type": {
+    "en": "Apartments and shophouses",
+    "t": "Căn hộ và shophouse"
+  },
+  "building.credit.agency": {
+    "en": "Image: developer’s materials, via quynhonhomes.vn",
+    "t": "Ảnh: tài liệu của chủ đầu tư, qua quynhonhomes.vn"
+  },
+  "building.credit.ai": {
+    "en": "Image: project marketing material, with the mark of an AI image tool",
+    "t": "Ảnh: tài liệu quảng bá dự án, có dấu của một công cụ tạo ảnh AI"
+  },
+  "building.credit.own": {
+    "en": "Image: developer’s materials",
+    "t": "Ảnh: tài liệu của chủ đầu tư"
+  },
+  "building.drawing.floors": {
+    "en": "Simplified front view of {name}, {floors} floors. Not to scale.",
+    "t": "Hình chiếu đứng đơn giản hóa của {name}, {floors} tầng. Không theo tỷ lệ."
+  },
+  "building.drawing.plain": {
+    "en": "Simplified front view of {name}. Not to scale.",
+    "t": "Hình chiếu đứng đơn giản hóa của {name}. Không theo tỷ lệ."
+  },
+  "building.drawn.label": {
+    "en": "Our own drawing",
+    "t": "Bản vẽ của chúng tôi"
+  },
+  "building.drawn.note": {
+    "en": "This is a simplified drawing that EV Estate made. It is not the architect’s design.",
+    "t": "Đây là bản vẽ đơn giản hóa do EV Estate thực hiện, không phải thiết kế của kiến trúc sư."
+  },
+  "building.drawn.title": {
+    "en": "No exterior picture yet.",
+    "t": "Chưa có ảnh ngoại thất."
+  },
+  "building.ecolife.about.1": {
+    "en": "A 27-floor building on Điện Biên Phủ street, along the Hà Thanh river.",
+    "t": "Tòa nhà 27 tầng trên đường Điện Biên Phủ, dọc sông Hà Thanh."
+  },
+  "building.ecolife.about.2": {
+    "en": "Capital House, the developer, is a Hà Nội company that specialises in green buildings. It is behind the Ecolife and Ecohome brands.",
+    "t": "Chủ đầu tư Capital House là công ty Hà Nội chuyên về công trình xanh, đứng sau thương hiệu Ecolife và Ecohome."
+  },
+  "building.ecolife.about.3": {
+    "en": "The building is completed and handed over. Ownership certificates are issued.",
+    "t": "Tòa nhà đã hoàn thành và bàn giao. Giấy chứng nhận sở hữu đã được cấp."
+  },
+  "building.ecolife.address": {
+    "en": "Điện Biên Phủ street, Quy Nhơn",
+    "t": "Đường Điện Biên Phủ, Quy Nhơn"
+  },
+  "building.ecolife.aerial.alt": {
+    "en": "Daytime aerial photo of a white tower on a city street, with a river, a bridge and a lagoon behind it.",
+    "t": "Ảnh chụp từ trên cao ban ngày: tòa tháp trắng trên phố, phía sau là sông, cầu và đầm."
+  },
+  "building.ecolife.aerial.caption": {
+    "en": "The completed tower and the Hà Thanh river. The logo belongs to the agency that published the photo.",
+    "t": "Tòa tháp đã hoàn thành và sông Hà Thanh. Logo thuộc về đơn vị đã đăng ảnh."
+  },
+  "building.ecolife.look": {
+    "en": "Beside the river, from the air",
+    "t": "Bên sông, nhìn từ trên cao"
+  },
+  "building.ecolife.mark.lagoon": {
+    "en": "Lagoon",
+    "t": "Đầm"
+  },
+  "building.ecolife.mark.river": {
+    "en": "Hà Thanh river",
+    "t": "Sông Hà Thanh"
+  },
+  "building.ecolife.mark.tower": {
+    "en": "Ecolife Riverside",
+    "t": "Ecolife Riverside"
+  },
+  "building.ecolife.plan-floor.alt": {
+    "en": "Coloured plan of a typical floor: a long corridor joins two mirrored blocks, CT1 and CT2.",
+    "t": "Mặt bằng tầng điển hình có tô màu: hành lang dài nối hai khối đối xứng CT1 và CT2."
+  },
+  "building.ecolife.plan-floor.caption": {
+    "en": "A typical floor with two joined blocks, CT1 and CT2. Colours mark the home types.",
+    "t": "Tầng điển hình với hai khối liền CT1 và CT2. Màu đánh dấu loại căn."
+  },
+  "building.ecolife.type": {
+    "en": "Apartments",
+    "t": "Căn hộ"
+  },
+  "building.fact.address": {
+    "en": "Address",
+    "t": "Địa chỉ"
+  },
+  "building.fact.developer": {
+    "en": "Developer",
+    "t": "Chủ đầu tư"
+  },
+  "building.fact.floors": {
+    "en": "Floors",
+    "t": "Số tầng"
+  },
+  "building.fact.status": {
+    "en": "Status",
+    "t": "Tình trạng"
+  },
+  "building.fact.type": {
+    "en": "Type",
+    "t": "Loại hình"
+  },
+  "building.label.ai": {
+    "en": "AI-generated image",
+    "t": "Ảnh do AI tạo"
+  },
+  "building.label.drawing": {
+    "en": "Drawing",
+    "t": "Bản vẽ"
+  },
+  "building.label.interiorRender": {
+    "en": "Interior render",
+    "t": "Phối cảnh nội thất"
+  },
+  "building.label.photo": {
+    "en": "Photo",
+    "t": "Ảnh chụp"
+  },
+  "building.label.plan": {
+    "en": "Floor plan",
+    "t": "Mặt bằng tầng"
+  },
+  "building.label.render": {
+    "en": "Developer’s render",
+    "t": "Phối cảnh của chủ đầu tư"
+  },
+  "building.melody.about.1": {
+    "en": "Two 35-floor towers on the An Dương Vương and Chương Dương beachfront. They are named Tropical and Flamenco.",
+    "t": "Hai tòa tháp 35 tầng trên mặt biển An Dương Vương và Chương Dương, có tên Tropical và Flamenco."
+  },
+  "building.melody.about.2": {
+    "en": "The buildings follow a four-star standard for seafront tourism apartments, with shops at street level.",
+    "t": "Công trình theo tiêu chuẩn bốn sao cho căn hộ du lịch ven biển, có cửa hàng ở tầng trệt."
+  },
+  "building.melody.about.3": {
+    "en": "The structure reached its full height in 2021. The project was completed in December 2023 and handed over in early 2024.",
+    "t": "Phần thô đạt đủ chiều cao năm 2021. Dự án hoàn thành tháng 12/2023 và bàn giao đầu năm 2024."
+  },
+  "building.melody.address": {
+    "en": "An Dương Vương and Chương Dương streets, Quy Nhơn",
+    "t": "Đường An Dương Vương và Chương Dương, Quy Nhơn"
+  },
+  "building.melody.exterior.alt": {
+    "en": "Aerial render of two towers, marked Tropical and Flamenco and shown with a gold glow, near a long beach.",
+    "t": "Phối cảnh từ trên cao hai tòa tháp ghi tên Tropical và Flamenco, có quầng sáng vàng, gần bãi biển dài."
+  },
+  "building.melody.exterior.caption": {
+    "en": "The gold glow and the tower names are part of the developer’s image.",
+    "t": "Quầng sáng vàng và tên tháp là một phần hình ảnh của chủ đầu tư."
+  },
+  "building.melody.look": {
+    "en": "Two towers, a short walk from the sand",
+    "t": "Hai tòa tháp, đi bộ một đoạn ngắn ra bãi cát"
+  },
+  "building.melody.mark.beach": {
+    "en": "Beach",
+    "t": "Bãi biển"
+  },
+  "building.melody.mark.pool": {
+    "en": "Podium pool",
+    "t": "Hồ bơi khối đế"
+  },
+  "building.melody.type": {
+    "en": "Apartments and shops",
+    "t": "Căn hộ và cửa hàng"
+  },
+  "building.next": {
+    "en": "Next building",
+    "t": "Tòa nhà tiếp theo"
+  },
+  "building.open": {
+    "en": "Open full screen: {alt}",
+    "t": "Mở toàn màn hình: {alt}"
+  },
+  "building.others": {
+    "en": "Other buildings",
+    "t": "Các tòa nhà khác"
+  },
+  "building.part.cta": {
+    "en": "Open the cabinet",
+    "t": "Mở cabinet"
+  },
+  "building.part.pipeline": {
+    "en": "This building is one of seven in the fund’s pipeline.",
+    "t": "Tòa nhà này là một trong bảy dự án trong danh mục dự kiến của quỹ."
+  },
+  "building.part.title": {
+    "en": "How you take part",
+    "t": "Cách bạn tham gia"
+  },
+  "building.part.units": {
+    "en": "You buy units of the fund at the posted NAV, the net asset value of one unit. You hold units in the fund, not an apartment in {name}.",
+    "t": "Bạn mua đơn vị quỹ theo NAV đã công bố, tức giá trị tài sản ròng của một đơn vị. Bạn sở hữu đơn vị quỹ, không phải một căn hộ tại {name}."
+  },
+  "building.plan.choose": {
+    "en": "Choose a plan",
+    "t": "Chọn mặt bằng"
+  },
+  "building.plan.desk": {
+    "en": "Floor plan. Use plus and minus to zoom, arrow keys to move, 0 to reset.",
+    "t": "Mặt bằng tầng. Dùng dấu cộng, trừ để thu phóng, phím mũi tên để di chuyển, 0 để đặt lại."
+  },
+  "building.plan.floor": {
+    "en": "Typical floor",
+    "t": "Tầng điển hình"
+  },
+  "building.plan.heading": {
+    "en": "A typical floor",
+    "t": "Một tầng điển hình"
+  },
+  "building.plan.headingBoth": {
+    "en": "The floor, and one home on it",
+    "t": "Tầng và một căn trên tầng"
+  },
+  "building.plan.home": {
+    "en": "Three-bedroom home",
+    "t": "Căn ba phòng ngủ"
+  },
+  "building.plan.other": {
+    "en": "Plan {n}",
+    "t": "Mặt bằng {n}"
+  },
+  "building.plan.vietnamese": {
+    "en": "Labels are in Vietnamese.",
+    "t": "Chú thích bằng tiếng Việt."
+  },
+  "building.previous": {
+    "en": "Previous building",
+    "t": "Tòa nhà trước"
+  },
+  "building.q1.about.1": {
+    "en": "A beachfront building at 1 Ngô Mây, also marketed as Cadia Quy Nhơn. It faces Quy Nhơn beach and Nguyễn Tất Thành square.",
+    "t": "Tòa nhà ven biển tại số 1 Ngô Mây, còn được giới thiệu là Cadia Quy Nhơn. Tòa nhà hướng ra bãi biển Quy Nhơn và quảng trường Nguyễn Tất Thành."
+  },
+  "building.q1.about.2": {
+    "en": "The plot covers 5,246 m². The plan combines tourism apartments and a hotel to a five-star standard, operated to the Wyndham standard, with smart-home systems.",
+    "t": "Khu đất rộng 5.246 m². Dự án kết hợp căn hộ du lịch và khách sạn chuẩn năm sao, vận hành theo tiêu chuẩn Wyndham, có hệ thống nhà thông minh."
+  },
+  "building.q1.about.3": {
+    "en": "Construction started in June 2022. The building is not handed over yet, and the number of floors is to be confirmed.",
+    "t": "Khởi công tháng 6/2022. Tòa nhà chưa bàn giao và số tầng còn chờ xác nhận."
+  },
+  "building.q1.address": {
+    "en": "1 Ngô Mây, Quy Nhơn",
+    "t": "1 Ngô Mây, Quy Nhơn"
+  },
+  "building.q1.exterior.alt": {
+    "en": "Render of two tall towers with wavy white balconies beside a beach and a wide public square.",
+    "t": "Phối cảnh hai tòa tháp cao với ban công trắng lượn sóng, bên bãi biển và quảng trường rộng."
+  },
+  "building.q1.exterior.caption": {
+    "en": "The two towers beside Quy Nhơn beach and the square.",
+    "t": "Hai tòa tháp bên bãi biển Quy Nhơn và quảng trường."
+  },
+  "building.q1.interior.alt": {
+    "en": "Render of a living room with a sofa, a round dining table and a glass wall that looks to the sea.",
+    "t": "Phối cảnh phòng khách với sofa, bàn ăn tròn và vách kính nhìn ra biển."
+  },
+  "building.q1.interior.caption": {
+    "en": "A planned living room with a view of the sea.",
+    "t": "Phòng khách dự kiến có tầm nhìn ra biển."
+  },
+  "building.q1.look": {
+    "en": "How the two towers are planned to look",
+    "t": "Phương án thiết kế hai tòa tháp"
+  },
+  "building.q1.square.alt": {
+    "en": "Render of the same two towers from the landward side, with a round garden and the sea behind.",
+    "t": "Phối cảnh hai tòa tháp nhìn từ phía đất liền, có vườn tròn và biển phía sau."
+  },
+  "building.q1.square.caption": {
+    "en": "The towers from above the road, with pools on the podium and on an upper floor.",
+    "t": "Hai tòa tháp nhìn từ trên đường, có hồ bơi ở khối đế và ở tầng cao."
+  },
+  "building.q1.type": {
+    "en": "Hotel and tourist apartments",
+    "t": "Khách sạn và căn hộ du lịch"
+  },
+  "building.status.building": {
+    "en": "Under construction",
+    "t": "Đang xây dựng"
+  },
+  "building.status.completed": {
+    "en": "Completed",
+    "t": "Đã hoàn thành"
+  },
+  "building.tms.about.1": {
+    "en": "A 42-floor beachfront tower at 28 Nguyễn Huệ, about 240 m from the city beach.",
+    "t": "Tòa tháp 42 tầng ven biển tại 28 Nguyễn Huệ, cách bãi biển thành phố khoảng 240 m."
+  },
+  "building.tms.about.2": {
+    "en": "Floors 4 to 28 hold apartments. The five-star rooms on floors 29 to 41 are run as the Grand Hyams Hotel, and there is a sky bar at the top.",
+    "t": "Tầng 4 đến 28 là căn hộ. Phòng năm sao từ tầng 29 đến 41 được vận hành dưới tên khách sạn Grand Hyams, trên đỉnh có sky bar."
+  },
+  "building.tms.about.3": {
+    "en": "Construction started in 2017, and the building has operated since 2022. Ownership certificates are still being issued.",
+    "t": "Khởi công năm 2017 và tòa nhà hoạt động từ năm 2022. Giấy chứng nhận sở hữu vẫn đang được cấp."
+  },
+  "building.tms.address": {
+    "en": "28 Nguyễn Huệ, Quy Nhơn",
+    "t": "28 Nguyễn Huệ, Quy Nhơn"
+  },
+  "building.tms.aerial.alt": {
+    "en": "Night aerial photo of Quy Nhơn. The TMS tower is lit red and stands behind the city beach, with a lagoon and hills beyond.",
+    "t": "Ảnh đêm Quy Nhơn từ trên cao. Tháp TMS sáng đèn đỏ, đứng sau bãi biển thành phố, xa hơn là đầm và đồi."
+  },
+  "building.tms.aerial.caption": {
+    "en": "The city at night, with the lit tower behind the beach.",
+    "t": "Thành phố về đêm, tòa tháp sáng đèn phía sau bãi biển."
+  },
+  "building.tms.look": {
+    "en": "The tower, seen from the sea",
+    "t": "Tòa tháp nhìn từ biển"
+  },
+  "building.tms.mark.beach": {
+    "en": "City beach",
+    "t": "Bãi biển thành phố"
+  },
+  "building.tms.mark.lagoon": {
+    "en": "Lagoon",
+    "t": "Đầm"
+  },
+  "building.tms.mark.tower": {
+    "en": "TMS tower",
+    "t": "Tháp TMS"
+  },
+  "building.tms.type": {
+    "en": "Hotel and tourist apartments",
+    "t": "Khách sạn và căn hộ du lịch"
+  },
+  "building.tms.zone.homes": {
+    "en": "Apartments",
+    "t": "Căn hộ"
+  },
+  "building.tms.zone.hotel": {
+    "en": "Hotel",
+    "t": "Khách sạn"
+  },
+  "building.triton.about.1": {
+    "en": "A planned 48-storey tower with four basement levels at 72B Tây Sơn, on a central main road.",
+    "t": "Tòa tháp dự kiến 48 tầng và bốn tầng hầm tại 72B Tây Sơn, trên trục đường chính ở trung tâm."
+  },
+  "building.triton.about.2": {
+    "en": "The project launched in 2025. The specification is not final yet, so details on this sheet can change.",
+    "t": "Dự án công bố năm 2025. Thông số chưa chốt nên chi tiết trên bản này có thể thay đổi."
+  },
+  "building.triton.about.3": {
+    "en": "The building is under construction and is not handed over. We will add photos when we have them.",
+    "t": "Tòa nhà đang xây dựng và chưa bàn giao. Chúng tôi sẽ bổ sung ảnh khi có."
+  },
+  "building.triton.address": {
+    "en": "72B Tây Sơn, Quy Nhơn Nam",
+    "t": "72B Tây Sơn, Quy Nhơn Nam"
+  },
+  "building.triton.interior.alt": {
+    "en": "Computer-generated living room with marble panels, a curved sofa and tall windows.",
+    "t": "Phòng khách dựng máy tính với vách ốp đá cẩm thạch, sofa cong và cửa sổ cao."
+  },
+  "building.triton.interior.caption": {
+    "en": "It shows a mood, not a finished or planned apartment.",
+    "t": "Ảnh chỉ gợi không khí, không phải căn hộ đã hoàn thiện hay đã thiết kế."
+  },
+  "building.triton.look": {
+    "en": "One interior image so far",
+    "t": "Hiện mới có một ảnh nội thất"
+  },
+  "building.viewer.close": {
+    "en": "Close",
+    "t": "Đóng"
+  },
+  "building.viewer.count": {
+    "en": "{n} of {total}",
+    "t": "{n} / {total}"
+  },
+  "building.viewer.next": {
+    "en": "Next picture",
+    "t": "Ảnh tiếp theo"
+  },
+  "building.viewer.previous": {
+    "en": "Previous picture",
+    "t": "Ảnh trước"
+  },
+  "building.viewer.title": {
+    "en": "Pictures of {name}",
+    "t": "Hình ảnh của {name}"
+  },
+  "building.vina2.about.1": {
+    "en": "A 20-floor riverside building in the Đê Đông area of Nhơn Bình.",
+    "t": "Tòa nhà 20 tầng ven sông tại khu Đê Đông, Nhơn Bình."
+  },
+  "building.vina2.about.2": {
+    "en": "It has a pool and a podium of shophouses. Homes range from studios to three bedrooms and look to the Hà Thanh river and the Thị Nại lagoon.",
+    "t": "Tòa nhà có hồ bơi và khối đế shophouse. Căn hộ từ studio đến ba phòng ngủ, nhìn ra sông Hà Thanh và đầm Thị Nại."
+  },
+  "building.vina2.about.3": {
+    "en": "VINA2 built and developed the project. It was handed over from early 2024, and residents live there now.",
+    "t": "VINA2 xây dựng và phát triển dự án. Bàn giao từ đầu năm 2024, hiện đã có cư dân sinh sống."
+  },
+  "building.vina2.address": {
+    "en": "Đê Đông area, Nhơn Bình, Quy Nhơn",
+    "t": "Khu Đê Đông, Nhơn Bình, Quy Nhơn"
+  },
+  "building.vina2.look": {
+    "en": "A rounded corner above the water",
+    "t": "Góc bo tròn bên mặt nước"
+  },
+  "building.vina2.plan-floor.alt": {
+    "en": "Coloured plan of a triangular floor with homes around a central core with lifts.",
+    "t": "Mặt bằng tầng hình tam giác có tô màu, các căn quanh lõi thang máy ở giữa."
+  },
+  "building.vina2.plan-floor.caption": {
+    "en": "Floors 5 to 16. Blue marks a studio, pink a one-bedroom home and green a two-bedroom home.",
+    "t": "Tầng 5 đến 16. Xanh dương là studio, hồng là căn một phòng ngủ, xanh lá là căn hai phòng ngủ."
+  },
+  "building.vina2.street.alt": {
+    "en": "Render of the tower from the street, with people, trees and a pond. An agency logo lies over the picture.",
+    "t": "Phối cảnh tòa tháp nhìn từ đường, có người, cây và hồ nước. Logo của một đơn vị môi giới đè lên ảnh."
+  },
+  "building.vina2.street.caption": {
+    "en": "The tower from the street. The logo belongs to the agency that published the image.",
+    "t": "Tòa tháp nhìn từ đường. Logo thuộc về đơn vị đã đăng ảnh."
+  },
+  "building.vina2.type": {
+    "en": "Apartments, studio to 3 bedrooms",
+    "t": "Căn hộ từ studio đến 3 phòng ngủ"
+  },
+  "building.zone.range": {
+    "en": "{from} to {to}",
+    "t": "{from} đến {to}"
+  },
+  "building.zoom": {
+    "en": "Zoom",
+    "t": "Thu phóng"
+  },
+  "building.zoom.in": {
+    "en": "Zoom in",
+    "t": "Phóng to"
+  },
+  "building.zoom.out": {
+    "en": "Zoom out",
+    "t": "Thu nhỏ"
+  },
+  "building.zoom.reset": {
+    "en": "Reset",
+    "t": "Đặt lại"
+  },
   "contact.channel.general": {
     "en": "Email",
     "t": "Email"
@@ -154,10 +674,6 @@
   "footer.cabinet": {
     "en": "Cabinet",
     "t": "Cabinet"
-  },
-  "footer.calculator": {
-    "en": "Investment Calculator",
-    "t": "Công cụ tính đầu tư"
   },
   "footer.company": {
     "en": "Company",
@@ -247,9 +763,37 @@
     "en": "All rights reserved.",
     "t": "Bảo lưu mọi quyền."
   },
-  "footer.tagline": {
-    "en": "Quy Nhon Fund",
-    "t": "Quỹ Quy Nhơn"
+  "footer.stamp.asOf": {
+    "en": "Figures as of",
+    "t": "Số liệu tại ngày"
+  },
+  "footer.stamp.buildingSheet": {
+    "en": "Building sheet",
+    "t": "Bản vẽ tòa nhà"
+  },
+  "footer.stamp.drawing": {
+    "en": "Drawing",
+    "t": "Bản vẽ"
+  },
+  "footer.stamp.notToScale": {
+    "en": "Not to scale",
+    "t": "Không theo tỷ lệ"
+  },
+  "footer.stamp.risk": {
+    "en": "Risk",
+    "t": "Rủi ro"
+  },
+  "footer.stamp.riskText": {
+    "en": "You can lose money when you invest. The target IRR is a target, not a promise. Drawings and diagrams are illustrations.",
+    "t": "Bạn có thể mất tiền khi đầu tư. IRR mục tiêu là mục tiêu, không phải lời hứa. Bản vẽ và sơ đồ chỉ mang tính minh họa."
+  },
+  "footer.stamp.scale": {
+    "en": "Scale",
+    "t": "Tỷ lệ"
+  },
+  "footer.stamp.sitePlan": {
+    "en": "Site plan",
+    "t": "Mặt bằng tổng thể"
   },
   "footer.whitepaper": {
     "en": "Whitepaper",
@@ -463,229 +1007,413 @@
     "en": "Aligned upside",
     "t": "Lợi ích song hành"
   },
-  "home.cabinetTour.caption": {
-    "en": "Screens from the live cabinet, demo data",
-    "t": "Màn hình từ cabinet thật, dữ liệu demo"
+  "home.figures.as_of": {
+    "en": "As of",
+    "t": "Tại ngày"
   },
-  "home.cabinetTour.cta": {
-    "en": "See your cabinet",
-    "t": "Xem cabinet của bạn"
+  "home.figures.closing": {
+    "en": "Fund closing",
+    "t": "Quy mô đóng quỹ"
   },
-  "home.cabinetTour.eyebrow": {
-    "en": "Inside the investor cabinet",
-    "t": "Bên trong cabinet nhà đầu tư"
+  "home.figures.closing.note": {
+    "en": "The size at which the fund closes.",
+    "t": "Quy mô mà tại đó quỹ sẽ đóng."
   },
-  "home.cabinetTour.intro": {
-    "en": "The cabinet is where the fund reports to you: what you hold, how it has been valued, where you stand on verification and what is in your wallet — funded in crypto today, with a fiat on-ramp to follow. These are its actual screens.",
-    "t": "Cabinet là nơi quỹ báo cáo với bạn: bạn đang nắm giữ gì, được định giá ra sao, xác minh đến đâu và ví có gì — hiện nạp bằng tiền mã hoá, kênh nạp tiền pháp định sẽ có sau. Đây là những màn hình thật của nó."
+  "home.figures.closing.spoken": {
+    "en": "{value} million US dollars",
+    "t": "{value} triệu đô la Mỹ"
   },
-  "home.cabinetTour.shot.home": {
-    "en": "Cabinet home: portfolio value, NAV history with your own participation drawn on it, and recent activity (demo data)",
-    "t": "Trang chủ cabinet: giá trị danh mục, lịch sử NAV với phần tham gia của bạn và hoạt động gần đây (dữ liệu demo)"
-  },
-  "home.cabinetTour.shot.invest": {
-    "en": "Invest: the product catalogue with your units, value and P&L per fund (demo data)",
-    "t": "Đầu tư: danh mục sản phẩm với số đơn vị, giá trị và P&L của bạn theo từng quỹ (dữ liệu demo)"
-  },
-  "home.cabinetTour.shot.profile": {
-    "en": "Profile: verified identity, account standing and the devices signed in (demo data)",
-    "t": "Hồ sơ: danh tính đã xác minh, tình trạng tài khoản và các thiết bị đã đăng nhập (dữ liệu demo)"
-  },
-  "home.cabinetTour.step.follow": {
-    "en": "Follow NAV, reports and payouts in the cabinet",
-    "t": "Theo dõi NAV, báo cáo và chi trả trong cabinet"
-  },
-  "home.cabinetTour.step.subscribe": {
-    "en": "Subscribe to allocation units at the posted NAV",
-    "t": "Đăng ký đơn vị phân bổ theo NAV đã công bố"
-  },
-  "home.cabinetTour.step.verify": {
-    "en": "Sign in with Google and verify your identity",
-    "t": "Đăng nhập bằng Google và xác minh danh tính"
-  },
-  "home.cabinetTour.title": {
-    "en": "Your investment, *in full view*",
-    "t": "Khoản đầu tư của bạn, *rõ ràng trước mắt*"
-  },
-  "home.fieldNotes.all": {
-    "en": "All field notes",
-    "t": "Tất cả ghi chép thực địa"
-  },
-  "home.fieldNotes.eyebrow": {
-    "en": "From the ground",
-    "t": "Từ thực địa"
-  },
-  "home.fieldNotes.intro": {
-    "en": "Research explains the thesis. Field notes show you the place — our people on the ground, filming the districts we underwrite, the roads being built, and what daily life actually costs.",
-    "t": "Nghiên cứu giải thích luận điểm. Ghi chép thực địa cho bạn thấy chính nơi đó — đội ngũ của chúng tôi quay lại các khu vực đang thẩm định, những con đường đang xây và chi phí sinh hoạt thực tế."
-  },
-  "home.fieldNotes.latest": {
-    "en": "Latest dispatch",
-    "t": "Bản tin mới nhất"
-  },
-  "home.fieldNotes.more": {
-    "en": "More from the field",
-    "t": "Thêm từ thực địa"
-  },
-  "home.fieldNotes.previous": {
-    "en": "Previous",
-    "t": "Trước đó"
-  },
-  "home.fieldNotes.title": {
-    "en": "Field Notes from *Quy Nhơn*",
-    "t": "Ghi chép thực địa từ *Quy Nhơn*"
-  },
-  "home.hero.b.aum": {
-    "en": "AUM Under Advisory",
-    "t": "Tài sản tư vấn quản lý"
-  },
-  "home.hero.b.coastline": {
-    "en": "Coastline",
-    "t": "Đường bờ biển"
-  },
-  "home.hero.b.copy": {
-    "en": "EV Investment bridges the gap between premium coastal real estate development and sophisticated investors. Experience high-yield real estate assets in Vietnam's fastest-growing coastal hub.",
-    "t": "EV Investment kết nối hoạt động phát triển bất động sản ven biển cao cấp với các nhà đầu tư chuyên nghiệp. Tiếp cận những tài sản sinh lợi cao tại trung tâm ven biển tăng trưởng nhanh nhất Việt Nam."
-  },
-  "home.hero.b.eyebrow": {
-    "en": "Institutional Real Estate • Quy Nhon",
-    "t": "Bất động sản tổ chức • Quy Nhơn"
-  },
-  "home.hero.b.headline": {
-    "en": "Invest in *Quy Nhon*\nThrough Institutional Vision.",
-    "t": "Đầu tư vào *Quy Nhơn*\nvới tầm nhìn tổ chức."
-  },
-  "home.hero.b.photoAlt": {
-    "en": "Quy Nhon coastal development",
-    "t": "Dự án ven biển tại Quy Nhơn"
-  },
-  "home.hero.copy.edge": {
-    "en": "our visarun branch lets us keep a pulse on regional trends in foreign purchases.",
-    "t": "mảng visa-run của chúng tôi giúp nắm bắt xu hướng mua bất động sản của người nước ngoài trong khu vực."
-  },
-  "home.hero.copy.edgeLabel": {
-    "en": "Edge",
-    "t": "Lợi thế"
-  },
-  "home.hero.copy.line1": {
-    "en": "Invest in Emergent Markets through Vietnam.",
-    "t": "Đầu tư vào các thị trường mới nổi thông qua Việt Nam."
-  },
-  "home.hero.copy.line2": {
-    "en": "See why and how to invest directly. China+1 narrative ensures consistently increasing FDI inflows.",
-    "t": "Tìm hiểu vì sao và cách đầu tư trực tiếp. Xu hướng Trung Quốc+1 bảo đảm dòng vốn FDI tăng đều đặn."
-  },
-  "home.hero.cta.explore": {
-    "en": "Explore Assets",
-    "t": "Khám phá tài sản"
-  },
-  "home.hero.cta.start": {
-    "en": "Start investing",
-    "t": "Bắt đầu đầu tư"
-  },
-  "home.hero.cta.whitepaper": {
-    "en": "Whitepaper",
-    "t": "Sách trắng"
-  },
-  "home.hero.headline.a": {
-    "en": "Invest in *China+1*\nThrough *Vietnam*",
-    "t": "Đầu tư vào *Trung Quốc+1*\nthông qua *Việt Nam*"
-  },
-  "home.hero.headline.b": {
-    "en": "Invest in *Vietnam*\nThrough Institutional Vision.",
-    "t": "Đầu tư vào *Việt Nam*\nvới tầm nhìn tổ chức."
-  },
-  "home.hero.scrollHint": {
-    "en": "Follow the money",
-    "t": "Lần theo dòng tiền"
-  },
-  "home.hero.stat.asOf": {
-    "en": "Figures as of {date}",
-    "t": "Số liệu tính đến {date}"
-  },
-  "home.hero.stat.aumCap": {
-    "en": "Closing at",
-    "t": "Đóng ở mức"
-  },
-  "home.hero.stat.currentCity": {
-    "en": "Highest EV City",
-    "t": "Thành phố có EV cao nhất"
-  },
-  "home.hero.stat.specialization": {
-    "en": "Specialization",
-    "t": "Chuyên môn"
-  },
-  "home.hero.stat.specializationValue": {
-    "en": "Rentals",
-    "t": "Cho thuê"
-  },
-  "home.hero.stat.targetIrr": {
+  "home.figures.irr": {
     "en": "Target IRR",
     "t": "IRR mục tiêu"
   },
-  "home.partners.eyebrow": {
-    "en": "What your money runs on",
-    "t": "Tiền của bạn vận hành trên gì"
+  "home.figures.irr.note": {
+    "en": "IRR is a yearly rate of return that counts when money goes in and when it comes out. This is a target, not a promise.",
+    "t": "IRR là tỷ suất sinh lời hằng năm có tính đến thời điểm tiền vào và tiền ra. Đây là mục tiêu, không phải lời hứa."
   },
-  "home.partners.github": {
-    "en": "See the code on GitHub",
-    "t": "Xem mã nguồn trên GitHub"
+  "home.figures.irr.spoken": {
+    "en": "{value} percent or more",
+    "t": "{value} phần trăm trở lên"
   },
-  "home.partners.intro": {
-    "en": "Custody by Turnkey, identity verification by Didit, Google sign-in, every balance on a TigerBeetle ledger, errors and product analytics through Sentry and PostHog. Our client-facing products — the investor cabinet and this site — are developed in the open on GitHub.",
-    "t": "Lưu ký bởi Turnkey, xác minh danh tính bởi Didit, đăng nhập bằng Google, mọi số dư nằm trong sổ cái TigerBeetle, lỗi và phân tích sản phẩm qua Sentry và PostHog. Các sản phẩm dành cho khách hàng của chúng tôi — khu vực nhà đầu tư và trang web này — được phát triển công khai trên GitHub."
+  "home.figures.location": {
+    "en": "Location",
+    "t": "Vị trí"
   },
-  "home.partners.title": {
-    "en": "The stack behind *the numbers*",
-    "t": "Hạ tầng đằng sau *những con số*"
+  "home.figures.location.value": {
+    "en": "Quy Nhon, Vietnam",
+    "t": "Quy Nhơn, Việt Nam"
   },
-  "home.research.department": {
-    "en": "EV Research Department",
-    "t": "Bộ phận Nghiên cứu EV"
+  "home.figures.property": {
+    "en": "Property",
+    "t": "Bất động sản"
   },
-  "home.research.download": {
-    "en": "Download",
-    "t": "Tải về"
+  "home.figures.property.value": {
+    "en": "Coastal rental",
+    "t": "Cho thuê ven biển"
   },
-  "home.research.downloadFull": {
-    "en": "Download Full Report",
-    "t": "Tải toàn bộ báo cáo"
+  "home.figures.title": {
+    "en": "Two figures to start from",
+    "t": "Hai con số để bắt đầu"
   },
-  "home.research.eyebrow": {
-    "en": "Academic Rigor",
-    "t": "Chuẩn mực học thuật"
+  "home.how.dot": {
+    "en": "Show step {step} of 3",
+    "t": "Xem bước {step} trên 3"
   },
-  "home.research.intro": {
-    "en": "We believe in deep macroeconomic analysis. Our research team produces exhaustive monthly reports on Vietnam’s economic landscape, urbanization trends, and Quy Nhon’s real estate cycles.",
-    "t": "Chúng tôi tin vào phân tích vĩ mô chuyên sâu. Đội ngũ nghiên cứu công bố báo cáo hằng tháng đầy đủ về bức tranh kinh tế Việt Nam, xu hướng đô thị hóa và chu kỳ bất động sản Quy Nhơn."
+  "home.how.hint": {
+    "en": "Hover or tap the drawings",
+    "t": "Di chuột hoặc chạm vào hình vẽ"
   },
-  "home.research.leadAuthor": {
-    "en": "Lead Author: Dr. Nguyen An, Chief Economist",
-    "t": "Tác giả chính: TS. Nguyễn An, Kinh tế trưởng"
+  "home.how.id.check": {
+    "en": "Identity check: the fund must know who its investors are.",
+    "t": "Xác minh danh tính: quỹ phải biết nhà đầu tư của mình là ai."
   },
-  "home.research.read": {
-    "en": "Read",
-    "t": "Đọc"
+  "home.how.id.key": {
+    "en": "Sign-in key: a passkey stays on your device. No password to type.",
+    "t": "Khóa đăng nhập: passkey nằm trên thiết bị của bạn. Không cần gõ mật khẩu."
   },
-  "home.research.readAria": {
-    "en": "Read full report: {title}",
-    "t": "Đọc toàn bộ báo cáo: {title}"
+  "home.how.id.label": {
+    "en": "Drawing of an identity card and a key. Use the arrow keys to explore its parts.",
+    "t": "Hình vẽ thẻ căn cước và chìa khóa. Dùng phím mũi tên để xem từng phần."
   },
-  "home.research.readFull": {
-    "en": "Read Full Report",
-    "t": "Đọc toàn bộ báo cáo"
+  "home.how.id.ready": {
+    "en": "Ready: after the check, you can add funds and buy units.",
+    "t": "Sẵn sàng: sau khi xác minh, bạn có thể nạp tiền và mua đơn vị quỹ."
   },
-  "home.research.title": {
-    "en": "Data-Driven *Research & Insights*",
-    "t": "*Nghiên cứu & phân tích* dựa trên dữ liệu"
+  "home.how.id.rest": {
+    "en": "Use email, a passkey, Google or GitHub, then confirm who you are.",
+    "t": "Dùng email, passkey, Google hoặc GitHub, rồi xác minh danh tính."
   },
-  "home.team.placeholder.hiring.sub": {
-    "en": "Investment Analyst",
-    "t": "Chuyên viên phân tích đầu tư"
+  "home.how.id.title": {
+    "en": "Sign in and confirm who you are",
+    "t": "Đăng nhập và xác minh danh tính"
   },
-  "home.team.placeholder.ir.sub": {
-    "en": "Investor Relations (IR)",
-    "t": "Quan hệ nhà đầu tư (IR)"
+  "home.how.nav.axis": {
+    "en": "NAV",
+    "t": "NAV"
+  },
+  "home.how.nav.label": {
+    "en": "Drawing of a line over time. Left and right arrows move the pen, up and down explore the parts.",
+    "t": "Hình vẽ một đường theo thời gian. Mũi tên trái, phải di chuyển bút; lên, xuống để xem từng phần."
+  },
+  "home.how.nav.line": {
+    "en": "NAV line: the value of one unit over time.",
+    "t": "Đường NAV: giá trị một đơn vị quỹ theo thời gian."
+  },
+  "home.how.nav.payout": {
+    "en": "Payout: cash that the fund pays to unit holders.",
+    "t": "Chi trả: tiền quỹ trả cho người nắm giữ đơn vị."
+  },
+  "home.how.nav.payout_label": {
+    "en": "Payout",
+    "t": "Chi trả"
+  },
+  "home.how.nav.report": {
+    "en": "Report: the fund’s periodic statement.",
+    "t": "Báo cáo: bản công bố định kỳ của quỹ."
+  },
+  "home.how.nav.report_label": {
+    "en": "Report",
+    "t": "Báo cáo"
+  },
+  "home.how.nav.rest": {
+    "en": "Follow your units’ value, the fund’s reports and your payouts.",
+    "t": "Theo dõi giá trị đơn vị của bạn, báo cáo của quỹ và các khoản chi trả."
+  },
+  "home.how.nav.title": {
+    "en": "Follow NAV, reports and payouts",
+    "t": "Theo dõi NAV, báo cáo và chi trả"
+  },
+  "home.how.schematic": {
+    "en": "Diagrams are schematic and show no real values.",
+    "t": "Sơ đồ chỉ mang tính minh họa, không thể hiện giá trị thực."
+  },
+  "home.how.title": {
+    "en": "From sign-in to your first report",
+    "t": "Từ đăng nhập đến báo cáo đầu tiên"
+  },
+  "home.how.units.label": {
+    "en": "Drawing of a floor divided into 28 units. Left and right arrows change the number of units, up and down explore the parts.",
+    "t": "Hình vẽ một tầng chia thành 28 đơn vị. Mũi tên trái, phải đổi số đơn vị; lên, xuống để xem từng phần."
+  },
+  "home.how.units.nav": {
+    "en": "Posted NAV: the fund’s price for one unit on a posting date.",
+    "t": "NAV đã công bố: giá một đơn vị của quỹ tại ngày công bố."
+  },
+  "home.how.units.nav_label": {
+    "en": "Posted NAV",
+    "t": "NAV công bố"
+  },
+  "home.how.units.rest": {
+    "en": "Add funds in crypto, then buy units at the posted NAV.",
+    "t": "Nạp tiền bằng tiền mã hóa, rồi mua đơn vị theo NAV đã công bố."
+  },
+  "home.how.units.said": {
+    "en": "{count, plural, one {# unit} other {# units}}",
+    "t": "{count, plural, other {# đơn vị}}"
+  },
+  "home.how.units.sub": {
+    "en": "Subscription: your cash is held, then the fund issues units to you.",
+    "t": "Đăng ký mua: tiền của bạn được giữ lại, sau đó quỹ phát hành đơn vị cho bạn."
+  },
+  "home.how.units.tag": {
+    "en": "Units",
+    "t": "Đơn vị"
+  },
+  "home.how.units.title": {
+    "en": "Add funds and buy units",
+    "t": "Nạp tiền và mua đơn vị"
+  },
+  "home.how.units.unit": {
+    "en": "Unit: a share of the fund, not an apartment.",
+    "t": "Đơn vị: phần vốn trong quỹ, không phải căn hộ."
+  },
+  "home.survey.buildings.floorsUnit": {
+    "en": "floors",
+    "t": "tầng"
+  },
+  "home.survey.buildings.floorsUnknown": {
+    "en": "Floors to be confirmed",
+    "t": "Số tầng chờ xác nhận"
+  },
+  "home.survey.buildings.list": {
+    "en": "Select a building",
+    "t": "Chọn một tòa nhà"
+  },
+  "home.survey.buildings.tbcShort": {
+    "en": "TBC",
+    "t": "TBC"
+  },
+  "home.survey.buildings.title": {
+    "en": "Seven buildings in the pipeline",
+    "t": "Bảy tòa nhà trong danh mục dự kiến"
+  },
+  "home.survey.card.degrees": {
+    "en": "{n} degrees",
+    "t": "{n} độ"
+  },
+  "home.survey.card.details": {
+    "en": "Building details",
+    "t": "Chi tiết tòa nhà"
+  },
+  "home.survey.card.developer": {
+    "en": "Developer",
+    "t": "Chủ đầu tư"
+  },
+  "home.survey.card.drag": {
+    "en": "Drag to turn",
+    "t": "Kéo để xoay"
+  },
+  "home.survey.card.elevation": {
+    "en": "Front elevation of {name}, schematic",
+    "t": "Mặt đứng của {name}, sơ đồ"
+  },
+  "home.survey.card.floors": {
+    "en": "Floors",
+    "t": "Số tầng"
+  },
+  "home.survey.card.label": {
+    "en": "Selected building",
+    "t": "Tòa nhà đã chọn"
+  },
+  "home.survey.card.next": {
+    "en": "Next building",
+    "t": "Tòa nhà tiếp theo"
+  },
+  "home.survey.card.open": {
+    "en": "Open building sheet",
+    "t": "Mở bản vẽ tòa nhà"
+  },
+  "home.survey.card.openShort": {
+    "en": "Open sheet",
+    "t": "Mở bản vẽ"
+  },
+  "home.survey.card.previous": {
+    "en": "Previous building",
+    "t": "Tòa nhà trước"
+  },
+  "home.survey.card.reset": {
+    "en": "Reset",
+    "t": "Đặt lại"
+  },
+  "home.survey.card.tbc": {
+    "en": "To be confirmed",
+    "t": "Chờ xác nhận"
+  },
+  "home.survey.card.turn": {
+    "en": "Turn the drawing",
+    "t": "Xoay bản vẽ"
+  },
+  "home.survey.card.type": {
+    "en": "Type",
+    "t": "Loại hình"
+  },
+  "home.survey.close.text": {
+    "en": "Sign in and complete the identity check to begin.",
+    "t": "Đăng nhập và hoàn tất xác minh danh tính để bắt đầu."
+  },
+  "home.survey.close.title": {
+    "en": "See the posted NAV in your own cabinet.",
+    "t": "Xem NAV đã công bố trong cabinet của bạn."
+  },
+  "home.survey.cta": {
+    "en": "Open the cabinet",
+    "t": "Mở cabinet"
+  },
+  "home.survey.drawing.crown": {
+    "en": "{floors}, {status}",
+    "t": "{floors}, {status}"
+  },
+  "home.survey.drawing.floors": {
+    "en": "{n} floors",
+    "t": "{n} tầng"
+  },
+  "home.survey.drawing.label": {
+    "en": "Line drawing of the Quy Nhon seafront with seven buildings, a few houses, palms, hills and the sea. As you scroll, one tower rises floor by floor, one floor opens into units, and three units turn green.",
+    "t": "Bản vẽ nét bờ biển Quy Nhơn với bảy tòa nhà, vài ngôi nhà, hàng cọ, đồi và biển. Khi bạn cuộn, một tòa tháp dựng lên từng tầng, một tầng mở thành các đơn vị và ba đơn vị chuyển màu xanh."
+  },
+  "home.survey.drawing.level": {
+    "en": "Level {n}",
+    "t": "Tầng {n}"
+  },
+  "home.survey.drawing.select": {
+    "en": "Select {name}",
+    "t": "Chọn {name}"
+  },
+  "home.survey.drawing.yourUnits": {
+    "en": "Your units",
+    "t": "Đơn vị của bạn"
+  },
+  "home.survey.hero.lead": {
+    "en": "EV Estate is a fund that buys rental property on the coast of Quy Nhon, Vietnam. You buy units in the fund, then follow their value, reports and payouts online.",
+    "t": "EV Estate là quỹ mua bất động sản cho thuê ven biển Quy Nhơn, Việt Nam. Bạn mua đơn vị quỹ, rồi theo dõi giá trị, báo cáo và các khoản chi trả trực tuyến."
+  },
+  "home.survey.hero.note": {
+    "en": "Illustration, simplified and not to scale",
+    "t": "Hình minh họa, đơn giản hóa và không theo tỷ lệ"
+  },
+  "home.survey.hero.title": {
+    "en": "Coastal buildings, divided into units you can hold.",
+    "t": "Những tòa nhà ven biển, chia thành đơn vị bạn có thể sở hữu."
+  },
+  "home.survey.status.completed": {
+    "en": "Completed",
+    "t": "Đã hoàn thành"
+  },
+  "home.survey.status.underConstruction": {
+    "en": "Under construction",
+    "t": "Đang xây dựng"
+  },
+  "home.survey.story.buildingText": {
+    "en": "The fund buys coastal rental property in Quy Nhon. Here is {name}, a {floors}-floor tower in the pipeline.",
+    "t": "Quỹ mua bất động sản cho thuê ven biển tại Quy Nhơn. Đây là {name}, tòa tháp {floors} tầng trong danh mục dự kiến."
+  },
+  "home.survey.story.buildingTextPlain": {
+    "en": "The fund buys coastal rental property in Quy Nhon.",
+    "t": "Quỹ mua bất động sản cho thuê ven biển tại Quy Nhơn."
+  },
+  "home.survey.story.buildingTitle": {
+    "en": "Start with a building.",
+    "t": "Bắt đầu từ một tòa nhà."
+  },
+  "home.survey.story.label": {
+    "en": "How a building becomes units",
+    "t": "Tòa nhà được chia thành đơn vị thế nào"
+  },
+  "home.survey.story.unitsText": {
+    "en": "The fund issues allocation units. Each unit has a posted price, called NAV: the net asset value of one unit.",
+    "t": "Quỹ phát hành đơn vị quỹ. Mỗi đơn vị có giá công bố, gọi là NAV: giá trị tài sản ròng của một đơn vị."
+  },
+  "home.survey.story.unitsTitle": {
+    "en": "Divide it into units.",
+    "t": "Chia thành đơn vị."
+  },
+  "home.survey.story.yoursText": {
+    "en": "You buy units at the posted NAV. You hold units in the fund, not a specific apartment. The green ones show one investor’s holding.",
+    "t": "Bạn mua đơn vị theo NAV đã công bố. Bạn sở hữu đơn vị quỹ, không phải một căn hộ cụ thể. Các ô xanh thể hiện phần nắm giữ của một nhà đầu tư."
+  },
+  "home.survey.story.yoursTitle": {
+    "en": "Some of them are yours.",
+    "t": "Một số là của bạn."
+  },
+  "home.survey.whitepaperLink": {
+    "en": "Read the whitepaper",
+    "t": "Đọc sách trắng"
+  },
+  "home.whitepaper.body": {
+    "en": "The whitepaper asks what made Singapore and similar economies grow, tests countries on the same factors, and explains the case for Quy Nhon.",
+    "t": "Sách trắng tìm hiểu điều gì giúp Singapore và các nền kinh tế tương tự tăng trưởng, kiểm chứng các quốc gia theo cùng những yếu tố đó và giải thích vì sao là Quy Nhơn."
+  },
+  "home.whitepaper.book.against": {
+    "en": "Quy Nhon against Da Nang-then",
+    "t": "Quy Nhơn so với Đà Nẵng khi ấy"
+  },
+  "home.whitepaper.book.composite": {
+    "en": "Composite construction and scope",
+    "t": "Cấu trúc tổng hợp và phạm vi"
+  },
+  "home.whitepaper.book.contents": {
+    "en": "Contents",
+    "t": "Mục lục"
+  },
+  "home.whitepaper.book.contrarian": {
+    "en": "Contrarian validation and conclusion",
+    "t": "Phản biện và kết luận"
+  },
+  "home.whitepaper.book.factors": {
+    "en": "Predictive factors",
+    "t": "Các yếu tố dự báo"
+  },
+  "home.whitepaper.book.field": {
+    "en": "The candidate field",
+    "t": "Nhóm ứng viên"
+  },
+  "home.whitepaper.book.gate": {
+    "en": "Vietnam clears every gate",
+    "t": "Việt Nam vượt qua mọi tiêu chí"
+  },
+  "home.whitepaper.book.label": {
+    "en": "The report, a drawing: Macro Opportunity of the Decade. Open or close it.",
+    "t": "Báo cáo, hình vẽ: Macro Opportunity of the Decade. Mở hoặc đóng."
+  },
+  "home.whitepaper.book.portfolio": {
+    "en": "Portfolio construction",
+    "t": "Xây dựng danh mục"
+  },
+  "home.whitepaper.book.subtitle": {
+    "en": "EV Investment whitepaper",
+    "t": "Sách trắng của EV Investment"
+  },
+  "home.whitepaper.book.test": {
+    "en": "The empirical test",
+    "t": "Kiểm định thực nghiệm"
+  },
+  "home.whitepaper.book.thesis": {
+    "en": "Thesis and approach",
+    "t": "Luận điểm và cách tiếp cận"
+  },
+  "home.whitepaper.book.title": {
+    "en": "Macro Opportunity of the Decade",
+    "t": "Cơ hội vĩ mô của thập kỷ"
+  },
+  "home.whitepaper.book.validated": {
+    "en": "From candidates to validated factors",
+    "t": "Từ ứng viên đến yếu tố đã kiểm chứng"
+  },
+  "home.whitepaper.book.verdict": {
+    "en": "The verdict",
+    "t": "Kết luận"
+  },
+  "home.whitepaper.pdf": {
+    "en": "PDF",
+    "t": "PDF"
+  },
+  "home.whitepaper.read": {
+    "en": "Read the whitepaper",
+    "t": "Đọc sách trắng"
+  },
+  "home.whitepaper.title": {
+    "en": "Read why the fund looks at Vietnam",
+    "t": "Vì sao quỹ hướng tới Việt Nam"
   },
   "legal.contactUs": {
     "en": "Contact us",
@@ -851,6 +1579,10 @@
     "en": "Identity verification",
     "t": "Xác minh danh tính"
   },
+  "meta.building.description": {
+    "en": "{name} in Quy Nhơn: pictures and facts about a building in the EV Estate pipeline.",
+    "t": "{name} tại Quy Nhơn: hình ảnh và thông tin về một tòa nhà trong danh mục dự kiến của EV Estate."
+  },
   "meta.contact.description": {
     "en": "Get in touch with EV Investment — hiring, investment, and our coastal developments in Quy Nhơn, Vietnam.",
     "t": "Liên hệ với EV Investment — tuyển dụng, đầu tư và các dự án ven biển của chúng tôi tại Quy Nhơn, Việt Nam."
@@ -935,9 +1667,17 @@
     "en": "Whitepaper",
     "t": "Sách trắng"
   },
+  "nav.buildings": {
+    "en": "Buildings",
+    "t": "Tòa nhà"
+  },
   "nav.contact": {
     "en": "Contact",
     "t": "Liên hệ"
+  },
+  "nav.figures": {
+    "en": "Figures",
+    "t": "Số liệu"
   },
   "nav.hiring": {
     "en": "Hiring",
@@ -947,17 +1687,13 @@
     "en": "Home",
     "t": "Trang chủ"
   },
-  "nav.portfolio": {
-    "en": "Portfolio",
-    "t": "Danh mục đầu tư"
+  "nav.how": {
+    "en": "How it works",
+    "t": "Cách hoạt động"
   },
   "nav.publications": {
     "en": "Publications",
     "t": "Ấn phẩm"
-  },
-  "nav.research": {
-    "en": "Research",
-    "t": "Nghiên cứu"
   },
   "nav.team": {
     "en": "Team",
