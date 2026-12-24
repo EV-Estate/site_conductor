@@ -1,0 +1,338 @@
+/* The report as an object: a stack of leaves on one spine, seen from above. */
+@layer components {
+  .survey .paper {
+    display: grid;
+    gap: 1.75rem;
+    align-content: center;
+    padding: var(--band) var(--px);
+    overflow-x: clip;
+    background: var(--sheet);
+  }
+
+  .survey .paper-text p {
+    max-width: 31rem;
+    margin: 1.125rem 0 0.875rem;
+    font-size: var(--lead);
+    line-height: 1.5;
+  }
+
+  .survey .paper .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.75rem;
+  }
+
+  .survey .paper .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    font-weight: 500;
+  }
+
+  .survey .paper .link span {
+    padding-bottom: 2px;
+    background: linear-gradient(currentcolor, currentcolor) no-repeat 0 100% /
+      100% 1px;
+  }
+
+  .survey .paper .arr {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.4;
+  }
+
+  .survey .paper :is(.link, .book):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+  }
+
+  .survey .book {
+    --w: min(12.25rem, 50vw);
+    --h: calc(var(--w) * 1.38);
+
+    position: relative;
+    display: block;
+    justify-self: center;
+    width: 100%;
+    max-width: 35rem;
+    height: 24.375rem;
+    perspective: 1900px;
+    text-align: left;
+    font-size: var(--text-min, 0.75rem);
+    line-height: 1.2;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .survey .book :is(.tilt, .leaf, .face, .shade, .block3, .edge) {
+    position: absolute;
+    display: block;
+  }
+
+  .survey .book :is(.tilt, .leaf) {
+    transform-style: preserve-3d;
+  }
+
+  .survey .book .tilt {
+    --open: 0;
+    --sx: 0deg;
+    --sy: 0px;
+    --tx: 0deg;
+    --ty: 0deg;
+
+    left: 50%;
+    bottom: 4.125rem;
+    width: var(--w);
+    height: var(--h);
+    margin-left: calc(var(--w) * -0.5);
+    transform: translateX(calc(var(--w) * 0.36 * var(--open)))
+      translateY(var(--sy))
+      rotateX(calc(14deg + 14deg * var(--open) + var(--tx) + var(--sx)))
+      rotateY(var(--ty)) rotateZ(-5deg);
+  }
+
+  .survey .book .leaf {
+    inset: 0;
+    transform-origin: 0 50%;
+  }
+
+  .survey .book .face {
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0.6875rem;
+    background: var(--card);
+    border: 1px solid var(--ink);
+    backface-visibility: hidden;
+  }
+
+  .survey .book .back {
+    transform: rotateY(180deg);
+  }
+
+  .survey .book b {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .survey .book em {
+    font-style: normal;
+    color: var(--ink-mid);
+  }
+
+  .survey .book .lines {
+    flex: 1;
+    margin-top: 0.75rem;
+    background: repeating-linear-gradient(
+      color-mix(in srgb, var(--ink) 30%, transparent) 0 1px,
+      transparent 1px 9px
+    );
+    clip-path: polygon(0 0, 100% 0, 100% 78%, 64% 78%, 64% 100%, 0 100%);
+  }
+
+  .survey .book .toc {
+    display: grid;
+    gap: 0.1875rem;
+    margin-top: 0.375rem;
+    line-height: 1.15;
+  }
+
+  .survey .book .toc span {
+    display: flex;
+    gap: 0.25rem;
+    padding-top: 0.125rem;
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .survey .book .toc i {
+    width: 0.5625rem;
+    flex: none;
+    font-style: normal;
+    font-weight: 600;
+    color: var(--primary-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .survey .book :is(.block3, .shade) {
+    inset: 0;
+  }
+
+  .survey .book .block3 {
+    background: var(--card);
+    border: 1px solid var(--ink);
+    transform: translateZ(-15px);
+  }
+
+  .survey .book .edge {
+    --dir: 0deg;
+
+    background: repeating-linear-gradient(
+      var(--dir),
+      color-mix(in srgb, var(--ink) 55%, transparent) 0 1px,
+      var(--card) 1px 3px
+    );
+    border: 1px solid var(--ink);
+  }
+
+  .survey .book .e-front {
+    left: 0;
+    top: 100%;
+    width: 100%;
+    height: 15px;
+    transform-origin: 50% 0;
+    transform: rotateX(-90deg);
+  }
+
+  .survey .book .e-side {
+    --dir: 90deg;
+
+    left: 100%;
+    top: 0;
+    width: 15px;
+    height: 100%;
+    transform-origin: 0 50%;
+    transform: rotateY(90deg);
+  }
+
+  .survey .book .shade {
+    transform: translateZ(-15px) translate(-26px, 22px);
+    background: repeating-linear-gradient(
+      118deg,
+      color-mix(in srgb, var(--ink) 40%, transparent) 0 1px,
+      transparent 1px 6px
+    );
+  }
+
+  .survey .book .book-logo {
+    width: 2.75rem;
+    height: auto;
+    aspect-ratio: 387 / 335;
+    align-self: flex-start;
+  }
+
+  .survey .book .cover svg {
+    position: absolute;
+    left: 0;
+    top: 21%;
+    width: 100%;
+    max-width: none;
+    height: 44%;
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 1;
+  }
+
+  .survey .book .cover path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .survey .book strong {
+    margin-top: auto;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+
+  .survey .book small {
+    margin-top: 0.4375rem;
+    color: var(--ink-mid);
+  }
+
+  .survey .book .dim {
+    position: absolute;
+    left: 50%;
+    bottom: 0.625rem;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    width: var(--w);
+    margin-left: calc(var(--w) * -0.5);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transform: rotate(-5deg);
+  }
+
+  .survey .book .dim i {
+    flex: 1;
+    height: 9px;
+    background: linear-gradient(var(--ink), var(--ink)) 0 50% / 100% 1px
+      no-repeat;
+  }
+
+  .survey .book .dim i:first-child {
+    border-left: 1px solid var(--ink);
+  }
+
+  .survey .book .dim i:last-child {
+    border-right: 1px solid var(--ink);
+  }
+
+  @media (min-width: 900px) {
+    .survey .paper {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 0 var(--gap);
+      align-items: center;
+    }
+
+    .survey .paper-text {
+      grid-column: 1 / 6;
+    }
+
+    .survey .book {
+      --w: 18.75rem;
+
+      grid-column: 6 / 13;
+      max-width: none;
+      height: 37.5rem;
+      font-size: 0.8125rem;
+      line-height: 1.45;
+    }
+
+    .survey .book .tilt {
+      bottom: 5.25rem;
+    }
+
+    .survey .book .face {
+      padding: 1.5rem;
+    }
+
+    .survey .book b {
+      font-size: 1.0625rem;
+    }
+
+    .survey .book .toc {
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .survey .book .toc span {
+      gap: 0.5rem;
+      padding-top: 0.4375rem;
+    }
+
+    .survey .book .toc i {
+      width: 0.75rem;
+    }
+
+    .survey .book .cover .face {
+      padding: 1.625rem;
+    }
+
+    .survey .book .book-logo {
+      width: 3.5rem;
+    }
+
+    .survey .book strong {
+      font-size: 1.75rem;
+    }
+  }
+}
