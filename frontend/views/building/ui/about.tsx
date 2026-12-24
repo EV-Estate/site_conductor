@@ -3,6 +3,7 @@ import { Button } from "@evinvest/uikit";
 import { ArrowRight } from "lucide-react";
 
 import type { Building } from "@/entities/building";
+import { CtaTracker } from "@/features/analytics";
 import { CABINET_URL } from "@/shared/config/site";
 
 export function About({ building, t }: { building: Building; t: Translate }) {
@@ -36,10 +37,15 @@ export function About({ building, t }: { building: Building; t: Translate }) {
               "This building is one of seven in the fund’s pipeline."
             )}
           </p>
-          <Button href={CABINET_URL} size="lg" data-pop data-cta="cabinet">
-            {t("building.part.cta", "Open the cabinet")}
-            <ArrowRight aria-hidden />
-          </Button>
+          <CtaTracker
+            event="cta_clicked"
+            props={{ location: "building", variant: "control" }}
+          >
+            <Button href={CABINET_URL} size="lg" data-pop data-cta="cabinet">
+              {t("building.part.cta", "Open the cabinet")}
+              <ArrowRight aria-hidden />
+            </Button>
+          </CtaTracker>
         </div>
       </section>
     </>
