@@ -320,10 +320,21 @@ Two traps live there:
   closed drawer out of the tab order and the accessibility tree with no `inert`
   bookkeeping and no JS.
 
-### Visual tests
+### Hidden until it plays
 
-`tests/sections.spec.ts` waits for opacity **and** for `document.getAnimations()`
-to have nothing one-shot still running — Playwright's `animations: "disabled"`
-only freezes CSS animations, and `motion` drives these through the WAAPI. Adding
-a reveal to a section needs no test change; adding a _looping_ decoration does
-(it is excluded by its infinite iteration count).
+A block that fades in on scroll is hidden first. Under reduced motion do not hide
+it: check `reducedMotion()` and leave the markup as the server sent it.
+
+Tie an animation to a section's scroll position with `scrollLinked()`, not
+`scroll(animation, …)`. The second form reads the wrong progress for a target
+(see `shared/ui/motion/scroll-linked.ts`).
+
+### Behaviour and visual tests
+
+`tests/behaviour/` checks what a reader can do, with motion as each test sets
+it. A test that depends on an entrance waits for the result, not for a time.
+
+`tests/sections.spec.ts` takes its screenshots under reduced motion, with the 3D
+drawing hidden and the clock fixed. A new section needs its entry in the `HOME`
+list there. A block that stays hidden under reduced motion shows as an empty
+screenshot, so fix the block, not the test.

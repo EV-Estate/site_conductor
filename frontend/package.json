@@ -9,6 +9,7 @@
     "prebuild": "npm install --no-audit --no-fund && npm run i18n:check && tsx scripts/build-og.tsx",
     "build": "stylelint \"application/styles/**/*.css\" && tsx scripts/css-conflict-check.mts && next build",
     "start": "next start",
+    "test:behaviour": "playwright test -c tests/playwright.behaviour.config.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "gen:api": "openapi-ts",
