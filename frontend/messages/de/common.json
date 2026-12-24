@@ -695,98 +695,6 @@
     "en": "Download {title} as PDF",
     "t": "{title} als PDF herunterladen"
   },
-  "footer.cabinet": {
-    "en": "Cabinet",
-    "t": "Cabinet"
-  },
-  "footer.company": {
-    "en": "Company",
-    "t": "Unternehmen"
-  },
-  "footer.description": {
-    "en": "EV Investment is a registered real estate advisory and investment management fund specializing in premium coastal developments in Quy Nhon, Binh Dinh province, Vietnam.",
-    "t": "EV Investment ist ein registrierter Fonds für Immobilienberatung und Investmentmanagement mit Schwerpunkt auf hochwertigen Küstenprojekten in Quy Nhon, Provinz Binh Dinh, Vietnam."
-  },
-  "footer.explore": {
-    "en": "Explore",
-    "t": "Entdecken"
-  },
-  "footer.fieldNotes": {
-    "en": "Field Notes & Research",
-    "t": "Notizen & Analysen"
-  },
-  "footer.investors": {
-    "en": "Investors",
-    "t": "Investoren"
-  },
-  "footer.legal.privacy": {
-    "en": "Privacy",
-    "t": "Datenschutz"
-  },
-  "footer.legal.risk": {
-    "en": "Risk disclosure",
-    "t": "Risikohinweise"
-  },
-  "footer.legal.terms": {
-    "en": "Terms",
-    "t": "AGB"
-  },
-  "footer.newsletter.blurb": {
-    "en": "Subscribe, to receive our macro reports",
-    "t": "Abonnieren Sie, um unsere Makroberichte zu erhalten"
-  },
-  "footer.newsletter.duplicate": {
-    "en": "You're already on the list.",
-    "t": "Sie stehen bereits auf der Liste."
-  },
-  "footer.newsletter.error": {
-    "en": "Something went wrong — please try again.",
-    "t": "Etwas ist schiefgelaufen — bitte erneut versuchen."
-  },
-  "footer.newsletter.invalidEmail": {
-    "en": "Enter a valid email address.",
-    "t": "Bitte geben Sie eine gültige E-Mail-Adresse ein."
-  },
-  "footer.newsletter.join": {
-    "en": "Join",
-    "t": "Abonnieren"
-  },
-  "footer.newsletter.networkError": {
-    "en": "Network error — please try again.",
-    "t": "Netzwerkfehler — bitte erneut versuchen."
-  },
-  "footer.newsletter.placeholder": {
-    "en": "Institutional Email",
-    "t": "Institutionelle E-Mail"
-  },
-  "footer.newsletter.success": {
-    "en": "You're on the list — welcome.",
-    "t": "Sie stehen auf der Liste — willkommen."
-  },
-  "footer.office.hcmc.address": {
-    "en": "Deutsches Haus, 33 Le Duan Blvd, District 1, Ho Chi Minh City, Vietnam",
-    "t": "Deutsches Haus, Le Duan Blvd. 33, Distrikt 1, Ho-Chi-Minh-Stadt, Vietnam"
-  },
-  "footer.office.hcmc.name": {
-    "en": "Ho Chi Minh Representative",
-    "t": "Repräsentanz Ho-Chi-Minh-Stadt"
-  },
-  "footer.office.hq.address": {
-    "en": "102 An Duong Vuong St, Nguyen Van Cu Ward, Quy Nhon City, Vietnam",
-    "t": "An Duong Vuong Str. 102, Bezirk Nguyen Van Cu, Quy Nhon, Vietnam"
-  },
-  "footer.office.hq.name": {
-    "en": "Quy Nhon Head Office",
-    "t": "Hauptsitz Quy Nhon"
-  },
-  "footer.reports": {
-    "en": "Reports",
-    "t": "Berichte"
-  },
-  "footer.rights": {
-    "en": "All rights reserved.",
-    "t": "Alle Rechte vorbehalten."
-  },
   "footer.stamp.asOf": {
     "en": "Figures as of",
     "t": "Stand der Zahlen"
@@ -802,6 +710,14 @@
   "footer.stamp.notToScale": {
     "en": "Not to scale",
     "t": "Nicht maßstabsgetreu"
+  },
+  "footer.stamp.pages": {
+    "en": "Pages",
+    "t": "Seiten"
+  },
+  "footer.stamp.project": {
+    "en": "Project",
+    "t": "Projekt"
   },
   "footer.stamp.risk": {
     "en": "Risk",
@@ -1706,10 +1622,6 @@
   "nav.hiring": {
     "en": "Hiring",
     "t": "Karriere"
-  },
-  "nav.home": {
-    "en": "Home",
-    "t": "Startseite"
   },
   "nav.how": {
     "en": "How it works",

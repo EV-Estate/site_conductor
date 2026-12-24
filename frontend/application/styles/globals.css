@@ -10,6 +10,7 @@
 @import "tw-animate-css";
 @import "@evinvest/uikit/styles/tokens.css";
 @import "./chrome.css";
+@import "./footer.css";
 @import "./survey.css";
 @import "./survey-scene.css";
 @import "./how-it-works.css";
