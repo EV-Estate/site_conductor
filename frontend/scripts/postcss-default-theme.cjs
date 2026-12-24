@@ -3,8 +3,10 @@
 // `.light` wrapper (the survey sheet) inside an attributed `<html>` would take
 // Oldschool too. Adding `:root` to the rule that uikit ships keeps its values
 // the single source.
-const OLDSCHOOL = ':where([data-theme="oldschool"]';
-const PALETTE = '[data-brand="ev"]';
+// Quotes are optional: the production build minifies the sheet before this
+// plugin sees it, and `[data-theme=oldschool]` then has none.
+const OLDSCHOOL = /^:where\(\[data-theme=["']?oldschool["']?\]/;
+const PALETTE = /\[data-brand=["']?ev["']?\]/;
 
 /** @type {import('postcss').PluginCreator<void>} */
 module.exports = () => ({
@@ -13,8 +15,8 @@ module.exports = () => ({
     let patched = 0;
     let hasPalette = false;
     root.walkRules(rule => {
-      if (rule.selector.includes(PALETTE)) hasPalette = true;
-      if (!rule.selector.startsWith(OLDSCHOOL)) return;
+      if (PALETTE.test(rule.selector)) hasPalette = true;
+      if (!OLDSCHOOL.test(rule.selector)) return;
       rule.selector = rule.selector.replace(":where(", ":where(:root, ");
       patched += 1;
     });
