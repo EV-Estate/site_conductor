@@ -65,6 +65,8 @@ const DEV_CHROME =
 const NO_HEADER =
   "header, a[href='#content'] { visibility: hidden !important; }";
 
+// A CI runner has no GPU: the page walk alone can outlast the default 30 s.
+test.describe.configure({ timeout: 90_000 });
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 
 test.beforeEach(async ({ context, page }) => {
