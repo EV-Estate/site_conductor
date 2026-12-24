@@ -13,6 +13,7 @@
 @import "./how-it-works.css";
 @import "./figures.css";
 @import "./whitepaper.css";
+@import "./building.css";
 
 /* `prose` typography for document microfrontends rendered in light DOM
    (research articles — see shared/mfe/RemoteDocument). */
