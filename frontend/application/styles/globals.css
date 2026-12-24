@@ -17,6 +17,7 @@
 @import "./figures.css";
 @import "./whitepaper.css";
 @import "./building.css";
+@import "./interactions.css";
 
 /* `prose` typography for document microfrontends rendered in light DOM
    (research articles — see shared/mfe/RemoteDocument). */

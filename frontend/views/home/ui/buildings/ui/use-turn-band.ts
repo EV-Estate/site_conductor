@@ -1,7 +1,7 @@
 "use client";
 
 // The band is a ruler of degrees that runs under a fixed index.
-import { animate, type AnimationPlaybackControls } from "motion";
+import { animate, inView, type AnimationPlaybackControls } from "motion";
 import { useCallback, useEffect, useRef } from "react";
 
 import { HOME_TURN, useSurveyStore } from "../../../scene/store";
@@ -48,7 +48,9 @@ export function useTurnBand(label: string, degrees: (n: number) => string) {
       paint();
       store().set({ turn: { value: v, from: "band" } });
     };
+    let used = false;
     const busy = (on: boolean) => {
+      used ||= on;
       turning = on;
       node.closest(".sv-orbit")?.toggleAttribute("data-turning", on);
       paint();
@@ -180,11 +182,41 @@ export function useTurnBand(label: string, degrees: (n: number) => string) {
     const unsubscribe = useSurveyStore.subscribe((next, previous) => {
       if (next.turn === previous.turn || next.turn.from !== "scene") return;
       stop();
+      used = true;
       v = aim = next.turn.value;
       busy(false);
     });
+    // Once, a small swing shows that the band can be dragged.
+    let hint = 0;
+    const unwatch = still
+      ? undefined
+      : inView(
+          node,
+          () => {
+            unwatch?.();
+            hint = window.setTimeout(() => {
+              if (used || run) return;
+              const mine = (run = animate(
+                v,
+                [HOME_TURN, HOME_TURN + 8, HOME_TURN - 5, HOME_TURN],
+                {
+                  duration: 1.9,
+                  times: [0, 0.35, 0.7, 1],
+                  ease: "easeInOut",
+                  onUpdate: set,
+                }
+              ));
+              void mine.then(() => {
+                if (run === mine) run = null;
+              });
+            }, 1200);
+          },
+          { amount: 1 }
+        );
     paint();
     return () => {
+      unwatch?.();
+      window.clearTimeout(hint);
       off.abort();
       unsubscribe();
       stop();
