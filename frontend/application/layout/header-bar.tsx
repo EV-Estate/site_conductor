@@ -29,16 +29,11 @@ export function HeaderBar({
       <Container className="flex h-full items-center justify-between gap-3">
         <L
           href={homeHref}
-          className="flex min-h-11 items-center gap-2.5"
+          className="flex min-h-11 min-w-11 items-center"
           data-slot="header-logo"
           aria-label={homeLabel}
         >
           <BrandMark className="h-[1.125rem] w-auto text-ink" />
-          {/* Mark only below 360px, where the word, the cabinet button and the
-              burger do not fit one row. */}
-          <span className="text-[1.1875rem] font-medium tracking-tight max-[359px]:hidden">
-            Estate
-          </span>
         </L>
 
         {/* The underline is a scaled pseudo-element, not a border: scaling a

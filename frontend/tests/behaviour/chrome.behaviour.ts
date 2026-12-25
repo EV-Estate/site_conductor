@@ -45,8 +45,7 @@ async function paintedContrast(page: Page, selector: string) {
   }, png.toString("base64"));
 }
 
-// The wordmark, not the mark beside it: the mark is a masked image from public/.
-const LOGO = 'header [data-slot="header-logo"] span:text-is("Estate")';
+const LOGO = 'header [data-slot="header-logo"] svg';
 const NAV_LINK = "header nav a[href$='#how']";
 
 for (const path of ["/", "/buildings/tms", "/team"]) {
@@ -72,6 +71,20 @@ for (const path of ["/", "/buildings/tms", "/team"]) {
       .toBeGreaterThan(4.5);
   });
 }
+
+test("the header's brand is the mark alone, on a target a thumb can hit", async ({
+  page,
+}) => {
+  await open(page, "/");
+  const brand = page
+    .getByRole("banner")
+    .getByRole("link", { name: "EV Estate — home" });
+
+  await expect(brand).toHaveText("");
+  const box = await brand.boundingBox();
+  expect(box?.width).toBeGreaterThanOrEqual(44);
+  expect(box?.height).toBeGreaterThanOrEqual(44);
+});
 
 test("the header leaves on the way down and returns on the way up", async ({
   page,
